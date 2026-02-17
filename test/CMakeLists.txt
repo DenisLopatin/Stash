@@ -1,8 +1,10 @@
+enable_testing()
+
 find_package(cmocka CONFIG REQUIRED)
 
 file(GLOB UNIT_SRCS "unit/*.c")
 add_executable(unit_tests ${UNIT_SRCS})
-#target_link_libraries(unit_tests PRIVATE cmocka::cmocka stash)
+target_link_libraries(stash PRIVATE cmocka::cmocka unit_tests)
 add_test(NAME unit_tests COMMAND unit_tests)
 
 #file(GLOB FEATURE_SRCS "feature/*.c")

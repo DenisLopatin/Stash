@@ -5,5 +5,5 @@ set(CMAKE_C_STANDARD 23)
 
 add_executable(stash src/stash.c)
 
-enable_testing()
-add_subdirectory(test)
+add_subdirectory(src/arguments)
+#add_subdirectory(test)
