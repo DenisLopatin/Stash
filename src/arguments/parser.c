@@ -3,23 +3,29 @@
 #include <string.h>
 
 #include "parser.h"
-#include "../memory/allocate.h"
+#include "allocate.h"
 
-/**
- * Get current command
- *
- * @file ../../tests/unit/test.c
- */
 char * parser(int const argc, const char * const argv[]) {
+  if (argc <= 1) {
+    char * command = allocate(10 * sizeof(*command));
+    const auto nothing = "nothing";
+
+    strcpy(command, nothing);
+
+    return command;
+  }
+
+  constexpr int space = 1;
+  constexpr int null_terminator = 1;
   constexpr int available_memory = 100;
+
   int counter_memory = available_memory;
-  char * command = allocate((available_memory + 1) * sizeof(*command));
+  char * command = allocate((available_memory + null_terminator) * sizeof(*command));
 
   command[0] = '\0';
 
   for (int i = 1; i < argc; i++) {
     const size_t length = strlen(argv[i]);
-    constexpr int space = 1;
 
     counter_memory = counter_memory - (int)length - space;
 
@@ -31,12 +37,10 @@ char * parser(int const argc, const char * const argv[]) {
       exit(1);
     }
 
-    strncat(command, argv[i], length);
-    strcat(command, " ");
+    strcat(strcat(command, argv[i]), " ");
   }
 
-  command[available_memory] = '\0';
-
+  command[available_memory - counter_memory - space] = '\0';
   printf("%s", command);
 
   return command;

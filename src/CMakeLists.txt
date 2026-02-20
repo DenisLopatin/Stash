@@ -27,3 +27,8 @@ add_library(
     commands/undo.c
     commands/view.c
 )
+
+target_link_libraries(arguments PRIVATE memory)
+target_include_directories(memory PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/memory)
+
+target_include_directories(arguments PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/arguments)
