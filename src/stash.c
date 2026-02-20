@@ -1,7 +1,8 @@
 #include <stdio.h>
+#include "arguments/parser.h"
 
-int main(int argc, char *argv[])
-{
-    printf("Hello, World!\n");
-    return 0;
+int main(int const argc, char * argv[]) {
+  char * command = parser(argc, (const char **)argv);
+
+  return 0;
 }

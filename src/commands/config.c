@@ -2,4 +2,4 @@
 // Created by dan on 18.02.2026.
 //
 
-#include "reading.h"
+#include "config.h"

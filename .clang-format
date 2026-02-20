@@ -6,10 +6,10 @@ Standard: Latest
 IndentWidth: 2
 TabWidth: 2
 UseTab: Never
-ColumnLimit: 80
+ColumnLimit: 120
 
 DerivePointerAlignment: false
-PointerAlignment: Right
+PointerAlignment: Middle
 
 BreakBeforeBraces: Attach
 AllowShortFunctionsOnASingleLine: None
@@ -28,4 +28,5 @@ SpaceAfterCStyleCast: false
 SpaceInEmptyParentheses: false
 SpacesInCStyleCastParentheses: false
 SpacesInParentheses: false
+InsertNewlineAtEOF: true
 ...

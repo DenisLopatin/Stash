@@ -9,15 +9,14 @@ add_subdirectory(src)
 add_subdirectory(tests)
 
 target_link_libraries(
-    stash PRIVATE
-        archivist
-        arguments
-        autocomplete
-        commands
-        config
-        interactors
-        io
-        memory
-        presentation
-        spellchecking
+  stash PRIVATE
+    archivist
+    arguments
+    autocomplete
+    commander
+    commands
+    config
+    memory
+    presentation
+    spellchecking
 )
