@@ -4,44 +4,41 @@
 
 #include "parser.h"
 #include "allocate.h"
+#include "distribute.h"
+#include "repay.h"
 
 char * parser(int const argc, const char * const argv[]) {
   if (argc <= 1) {
     char * command = allocate(10 * sizeof(*command));
-    const auto nothing = "nothing";
+    const char * const nothing = "nothing";
 
     strcpy(command, nothing);
 
     return command;
   }
 
-  constexpr int space = 1;
   constexpr int null_terminator = 1;
   constexpr int available_memory = 100;
 
   int counter_memory = available_memory;
-  char * command = allocate((available_memory + null_terminator) * sizeof(*command));
-
-  command[0] = '\0';
+  char * command = distribute((available_memory + null_terminator), sizeof(*command));
 
   for (int i = 1; i < argc; i++) {
+    constexpr int space = 1;
     const size_t length = strlen(argv[i]);
 
     counter_memory = counter_memory - (int)length - space;
 
     if (counter_memory < 0) {
-      const auto message = "Error: The argument length limit (%d symbols) has been exceeded";
+      const char * const message = "Error: The argument length limit (%ul symbols) has been exceeded";
       fprintf(stderr, message, available_memory);
 
-      free(command);
-      exit(1);
+      repay((void **)&command);
+      exit(71);
     }
 
     strcat(strcat(command, argv[i]), " ");
   }
-
-  command[available_memory - counter_memory - space] = '\0';
-  printf("%s", command);
 
   return command;
 }

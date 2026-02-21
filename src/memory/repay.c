@@ -1,5 +1,11 @@
-//
-// Created by dan on 18.02.2026.
-//
+#include <stdlib.h>
 
 #include "repay.h"
+
+void repay(void ** pointer) {
+  if (pointer != nullptr && *pointer != nullptr) {
+    free(*pointer);
+
+    *pointer = nullptr;
+  }
+}

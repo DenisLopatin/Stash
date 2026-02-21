@@ -25,6 +25,8 @@ add_library(
     commands/rename.c
     commands/restore.c
     commands/undo.c
+    commands/use.c
+    commands/version.c
     commands/view.c
 )
 
