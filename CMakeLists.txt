@@ -16,6 +16,7 @@ target_link_libraries(
     commander
     commands
     config
+    handlers
     memory
     presentation
     spellchecking
