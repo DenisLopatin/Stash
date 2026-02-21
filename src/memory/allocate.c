@@ -7,9 +7,7 @@ void * allocate(size_t const quantity) {
   void * memory = malloc(quantity);
 
   if (memory == NULL) {
-    const auto message = "There is not enough memory to execute the command. It was requested: %i";
-
-    printf(message, quantity);
+    printf("There is not enough memory to execute the command. It was requested: %lu", quantity);
 
     exit(71);
   }
