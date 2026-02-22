@@ -1,3 +1,5 @@
 #pragma once
 
-typedef void(* executor)(int, const char * const *);
+#include "handler.h"
+
+typedef void(* executor)(int, const char * const *, handler);

@@ -4,14 +4,14 @@
 #include <stdlib.h>
 #include <string.h>
 
-static void * on_parser_handler([[maybe_unused]] const char * message, [[maybe_unused]] const int available_memory) {
+static void * on_command_handler([[maybe_unused]] const char * message, [[maybe_unused]] const int available_memory) {
   return nullptr;
 }
 
 static void clean_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 3;
   const char * const argv[100] = {"/user/desktop", "clean", "key"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -22,7 +22,7 @@ static void clean_command_test_success([[maybe_unused]] void ** state) {
 static void config_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[100] = {"/home/user/desktop", "config", "name", "Dan"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -33,7 +33,7 @@ static void config_command_test_success([[maybe_unused]] void ** state) {
 static void create_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 3;
   const char * const argv[100] = {"/home/user/desktop", "create", "place"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -44,7 +44,7 @@ static void create_command_test_success([[maybe_unused]] void ** state) {
 static void delete_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 3;
   const char * const argv[100] = {"/home/user/desktop", "delete", "place"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -55,7 +55,7 @@ static void delete_command_test_success([[maybe_unused]] void ** state) {
 static void drop_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 3;
   const char * const argv[100] = {"/home/user/desktop", "drop", "place"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -67,7 +67,7 @@ static void export_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 5;
   const char * const argv_tar[100] = {"/home/user/desktop", "export", "place", "/home/user/desktop/place", "--tar"};
   const char * const argv_json[100] = {"/home/user/desktop", "export", "place", "/home/user/desktop/place", "--json"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command_tar = parser(argc, argv_tar, parser_handler);
   char * const command_json = parser(argc, argv_json, parser_handler);
@@ -81,7 +81,7 @@ static void export_command_test_success([[maybe_unused]] void ** state) {
 static void get_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 3;
   const char * const argv[100] = {"/home/user/desktop", "get", "key"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -93,7 +93,7 @@ static void help_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 2;
   const char * const argv_help[100] = {"/home/user/desktop", "help"};
   const char * const argv_dash_help[100] = {"/home/user/desktop", "--help"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv_help, parser_handler);
   char * const fallback = parser(argc, argv_dash_help, parser_handler);
@@ -109,7 +109,7 @@ static void info_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc_info_place = 3;
   const char * const argv_info_places[100] = {"/home/user/desktop", "info"};
   const char * const argv_info_place[100] = {"/home/user/desktop", "info", "place"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command_place = parser(argc_info_places, argv_info_places, parser_handler);
   char * const command_places = parser(argc_info_place, argv_info_place, parser_handler);
@@ -123,7 +123,7 @@ static void info_command_test_success([[maybe_unused]] void ** state) {
 static void migrate_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[100] = {"/home/user/desktop", "migrate", "origin_place", "destination_place"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -136,7 +136,7 @@ static void optimize_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc_optimize_place = 3;
   const char * const argv_optimize_places[100] = {"/home/user/desktop", "optimize"};
   const char * const argv_optimize_place[100] = {"/home/user/desktop", "optimize", "place"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command_optimize_places = parser(argc_optimize_places, argv_optimize_places, parser_handler);
   char * const command_optimize_place = parser(argc_optimize_place, argv_optimize_place, parser_handler);
@@ -150,7 +150,7 @@ static void optimize_command_test_success([[maybe_unused]] void ** state) {
 static void put_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[100] = {"/home/user/desktop", "put", "key", "value"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -161,7 +161,7 @@ static void put_command_test_success([[maybe_unused]] void ** state) {
 static void redo_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 2;
   const char * const argv[100] = {"/home/user/desktop", "redo"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -172,7 +172,7 @@ static void redo_command_test_success([[maybe_unused]] void ** state) {
 static void remove_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[100] = {"/home/user/desktop", "remove", "key", "value"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -183,7 +183,7 @@ static void remove_command_test_success([[maybe_unused]] void ** state) {
 static void rename_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[100] = {"/home/user/desktop", "rename", "place_old_name", "place_new_name"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -194,7 +194,7 @@ static void rename_command_test_success([[maybe_unused]] void ** state) {
 static void restore_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 3;
   const char * const argv[100] = {"/home/user/desktop", "restore", "place"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -205,7 +205,7 @@ static void restore_command_test_success([[maybe_unused]] void ** state) {
 static void undo_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 2;
   const char * const argv[100] = {"/home/user/desktop", "undo"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -216,7 +216,7 @@ static void undo_command_test_success([[maybe_unused]] void ** state) {
 static void use_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 3;
   const char * const argv[100] = {"/home/user/desktop", "use", "place"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -229,7 +229,7 @@ static void version_command_test_success([[maybe_unused]] void ** state) {
   const char * const argv_version[100] = {"/home/user/desktop", "version"};
   const char * const argv_fallback[100] = {"/home/user/desktop", "--version"};
   const char * const argv_fallback_short[100] = {"/home/user/desktop", "-v"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command_version = parser(argc, argv_version, parser_handler);
   char * const command_fallback = parser(argc, argv_fallback, parser_handler);
@@ -246,7 +246,7 @@ static void version_command_test_success([[maybe_unused]] void ** state) {
 static void view_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 3;
   const char * const argv[100] = {"/home/user/desktop", "view", "place"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -257,7 +257,7 @@ static void view_command_test_success([[maybe_unused]] void ** state) {
 static void call_without_args_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 1;
   const char * const argv[100] = {"/home/user/desktop"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -268,7 +268,7 @@ static void call_without_args_test_success([[maybe_unused]] void ** state) {
 static void call_with_incorrect_args_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 5;
   const char * const argv[100] = {"/home/user/desktop", "some", "useless", "arguments", "provide"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 
@@ -281,7 +281,7 @@ static void def_overflow_buffer_test_success([[maybe_unused]] void ** state) {
   const char * const argv[100] = {
       "/user/desktop/stash", "put",
       "This is a very long line for a program that will overflow the buffer when trying to assign a given key"};
-  void * (*parser_handler)(const char *, int) = on_parser_handler;
+  void * (*parser_handler)(const char *, int) = on_command_handler;
 
   char * const command = parser(argc, argv, parser_handler);
 

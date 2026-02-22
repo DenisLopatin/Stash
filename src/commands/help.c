@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 
-void help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[]) {
+void help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] handler handler) {
   const char * const message =
       "Example usage:\n\n"
 

@@ -5,4 +5,4 @@
  *
  * @see ../arguments/parser.c
  */
-void * on_parser_handler(const char * message, int code);
+void on_command_handler(const char * message, int code);
