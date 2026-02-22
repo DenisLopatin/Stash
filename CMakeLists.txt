@@ -11,9 +11,8 @@ add_subdirectory(tests)
 target_link_libraries(
   stash PRIVATE
     archivist
-    arguments
+    router
     autocomplete
-    commander
     commands
     config
     handlers

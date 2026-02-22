@@ -1,5 +1,5 @@
-//
-// Created by dan on 18.02.2026.
-//
-
 #include "put.h"
+
+void put(int argc, const char * const argv[]) {
+
+}

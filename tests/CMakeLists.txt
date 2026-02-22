@@ -4,7 +4,7 @@ find_package(cmocka CONFIG REQUIRED)
 
 add_executable(unit_tests unit/parser.c)
 add_test(NAME unit_tests COMMAND unit_tests)
-target_link_libraries(unit_tests PRIVATE cmocka::cmocka memory arguments)
+target_link_libraries(unit_tests PRIVATE cmocka::cmocka router)
 
 #add_executable(feature_tests feature/test.c)
 #add_test(NAME feature_tests COMMAND feature_tests)

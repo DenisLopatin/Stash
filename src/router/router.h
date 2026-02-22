@@ -5,4 +5,4 @@
  *
  * @file ../../tests/unit/parser.c
  */
-char * parser(int argc, const char * const argv[], void * (*handler) (const char*, int));
+void (*router(int argc, const char * const argv[]))(int, const char * const *);
