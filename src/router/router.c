@@ -1,12 +1,10 @@
-#include "router.h"
-
 #include <string.h>
 
-#include "help.h"
-#include "put.h"
-#include "version.h"
+#include "executor.h"
+#include "router.h"
+#include "routes.h"
 
-void (*router(const int argc, const char * const argv[]))(int, const char * const *) {
+executor router(const int argc, const char * const argv[]) {
   if (argc == 0) {
     return version;
   }
@@ -14,8 +12,10 @@ void (*router(const int argc, const char * const argv[]))(int, const char * cons
   constexpr int command_position = 0;
   const char * const command = argv[command_position];
 
-  if (strcmp(command, "put") == 0) {
-    return put;
+  for (int i = 0; i < routes_size; i++) {
+    if (strcmp(command, routes->route) == 0) {
+      return routes->executor;
+    }
   }
 
   return help;

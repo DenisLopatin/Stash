@@ -24,6 +24,7 @@ IncludeCategories:
   - Regex:    '^".*"'
     Priority: 2
 
+AlignArrayOfStructures: Left
 AlignConsecutiveAssignments: false
 AlignConsecutiveDeclarations: false
 AlignOperands: Align

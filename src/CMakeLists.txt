@@ -17,6 +17,7 @@ add_library(
     commands/get.c
     commands/help.c
     commands/info.c
+    commands/inspire.c
     commands/migrate.c
     commands/optimize.c
     commands/put.c
@@ -24,19 +25,16 @@ add_library(
     commands/remove.c
     commands/rename.c
     commands/restore.c
+    commands/show.c
     commands/undo.c
     commands/use.c
     commands/version.c
     commands/view.c
-        commands/show.c
-        commands/show.h
-        commands/inspire.c
-        commands/inspire.h
 )
 
 target_link_libraries(router PRIVATE commands)
 
 target_include_directories(memory PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/memory)
-target_include_directories(router PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/router)
+target_include_directories(router PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/router ${CMAKE_CURRENT_SOURCE_DIR}/types)
 target_include_directories(handlers PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/handlers)
 target_include_directories(commands PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/commands)
