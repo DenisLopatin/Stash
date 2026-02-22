@@ -28,6 +28,10 @@ add_library(
     commands/use.c
     commands/version.c
     commands/view.c
+        commands/show.c
+        commands/show.h
+        commands/inspire.c
+        commands/inspire.h
 )
 
 target_link_libraries(router PRIVATE commands)

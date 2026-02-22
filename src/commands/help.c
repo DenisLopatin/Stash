@@ -27,6 +27,11 @@ void help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[])
       "\t\tstash put [key] [value] — put value by key\n"
       "\t\tstash remove [key] — remove key from table\n\n"
 
+      "\tShow commands:\n"
+
+      "\t\tstash show tables — show all tables\n"
+      "\t\tstash show history — show history logs\n"
+
       "\tRewind commands:\n"
 
       "\t\tstash redo — redo last command\n"
@@ -59,7 +64,8 @@ void help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[])
       "\t\t\tstash --help\n"
       "\t\tstash version — view stash current version\n"
       "\t\t\tstash -v\n"
-      "\t\t\tstash --version\n";
+      "\t\t\tstash --version\n"
+      "\t\tstash inspire — a little philosophy?";
 
   puts(message);
 }
