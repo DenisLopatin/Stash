@@ -15,8 +15,6 @@ target_link_libraries(
     autocomplete
     commands
     config
-    handlers
     memory
-    presentation
     spellchecking
 )

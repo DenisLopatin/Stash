@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 
-void help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] handler handler) {
+void help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], const presenter presenter) {
   const char * const message =
       "Example usage:\n\n"
 
@@ -67,5 +67,5 @@ void help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[],
       "\t\t\tstash --version\n"
       "\t\tstash inspire — a little philosophy?";
 
-  puts(message);
+  presenter(message);
 }

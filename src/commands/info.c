@@ -1,4 +1,4 @@
 #include "info.h"
 
-void info(int argc, const char * const argv[], handler handler) {}
+void info(int argc, const char * const argv[]) {}
 

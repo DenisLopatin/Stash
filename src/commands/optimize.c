@@ -1,3 +1,3 @@
 #include "optimize.h"
 
-void optimize(int argc, const char * const argv[], handler handler) {}
+void optimize(int argc, const char * const argv[]) {}

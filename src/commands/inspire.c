@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void inspire([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] handler) {
+void inspire([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], const presenter presenter) {
   constexpr size_t size = 20;
 
   const char * const quotes[size] = {
@@ -35,5 +35,5 @@ void inspire([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv
   const size_t position = random() % size;
   const char * const quote = quotes[position];
 
-  puts(quote);
+  presenter(quote);
 }
