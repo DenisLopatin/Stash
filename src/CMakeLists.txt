@@ -1,5 +1,5 @@
 add_library(archivist STATIC archivist/json.c archivist/tar.c)
-add_library(router STATIC router/router.c)
+add_library(router STATIC router/router.c router/routes.c)
 add_library(autocomplete STATIC autocomplete/autocomplete.c)
 add_library(config STATIC config/history.c config/preset.c)
 add_library(handlers STATIC handlers/on-command-handler.c)

@@ -1,12 +1,50 @@
-
-
 #include "router.h"
 
 #include <cmocka.h>
 #include <string.h>
 
+#include "clean.h"
+#include "config.h"
+#include "create.h"
+#include "delete.h"
+#include "drop.h"
+#include "executor.h"
+#include "export.h"
+#include "get.h"
+#include "help.h"
+#include "info.h"
+#include "inspire.h"
+#include "migrate.h"
 #include "nullable.h"
-#include "routes.h"
+#include "optimize.h"
+#include "put.h"
+#include "redo.h"
+#include "remove.h"
+#include "rename.h"
+#include "restore.h"
+#include "show.h"
+#include "undo.h"
+#include "use.h"
+#include "version.h"
+#include "view.h"
+
+static void inspire_command_test_success([[maybe_unused]] void ** state) {
+  constexpr int argc = 2;
+  const char * const argv[100] = {"/user/desktop", "inspire"};
+
+  const executor command = router(argc - 1, argv + 1);
+
+  assert_ptr_equal(command, inspire);
+}
+
+static void show_command_test_success([[maybe_unused]] void ** state) {
+  constexpr int argc = 3;
+  const char * const argv[100] = {"/user/desktop", "show", "tables"};
+
+  const executor command = router(argc - 1, argv + 1);
+
+  assert_ptr_equal(command, show);
+}
 
 static void clean_command_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 3;
@@ -32,7 +70,7 @@ static void create_command_test_success([[maybe_unused]] void ** state) {
 
   const executor command = router(argc - 1, argv + 1);
 
-  assert_ptr_equal(command, config);
+  assert_ptr_equal(command, create);
 }
 
 static void delete_command_test_success([[maybe_unused]] void ** state) {
@@ -208,6 +246,7 @@ static void call_with_incorrect_args_test_success([[maybe_unused]] void ** state
 
 int main(void) {
   const struct CMUnitTest commands[] = {
+      cmocka_unit_test(inspire_command_test_success),  cmocka_unit_test(show_command_test_success),
       cmocka_unit_test(clean_command_test_success),    cmocka_unit_test(config_command_test_success),
       cmocka_unit_test(create_command_test_success),   cmocka_unit_test(delete_command_test_success),
       cmocka_unit_test(drop_command_test_success),     cmocka_unit_test(export_command_test_success),

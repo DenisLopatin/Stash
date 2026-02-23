@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "executor.h"
+#include "version.h"
 #include "nullable.h"
 #include "routes.h"
 
