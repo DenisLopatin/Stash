@@ -1,5 +1,5 @@
 #include "put.h"
 
-void put(int argc, const char * const argv[]) {
-
+int put(int argc, const char * const argv[]) {
+  return 0;
 }

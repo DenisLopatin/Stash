@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 
-void version([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[]) {
+int version([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[]) {
   char const * const message = "stash version 0.0.1\n"
     "\tThis is free software: you can modify and distribute it\n"
     "\tThere are NO GUARANTEES within the limits of the current legislation\n\n"
@@ -10,4 +10,6 @@ void version([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv
     "\tSource code: https://github.com/DenisLopatin/stash\n";
 
   puts(message);
+
+  return 0;
 }

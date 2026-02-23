@@ -1,4 +1,6 @@
 #include "show.h"
 
-void show(int argc, const char * const argv[]) {}
+int show(int argc, const char * const argv[]) {
+  return 0;
+}
 

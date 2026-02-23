@@ -1,3 +1,5 @@
 #include "export.h"
 
-void export(int argc, const char * const argv[]) {}
+int export(int argc, const char * const argv[]) {
+  return 0;
+}

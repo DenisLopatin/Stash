@@ -1,3 +1,3 @@
 #pragma once
 
-void config(int argc, const char * const argv[]);
+int config(int argc, const char * const argv[]);

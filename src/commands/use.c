@@ -1,3 +1,5 @@
 #include "use.h"
 
-void use(int argc, const char * const argv[]) {}
+int use(int argc, const char * const argv[]) {
+  return 0;
+}

@@ -1,4 +1,5 @@
 #include "info.h"
 
-void info(int argc, const char * const argv[]) {}
-
+int info(int argc, const char * const argv[]) {
+  return 0;
+}

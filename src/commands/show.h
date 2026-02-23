@@ -1,3 +1,3 @@
 #pragma once
 
-void show(int argc, const char * const argv[]);
+int show(int argc, const char * const argv[]);

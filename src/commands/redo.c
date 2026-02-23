@@ -1,4 +1,6 @@
 #include "redo.h"
 
-void redo(int argc, const char * const argv[]) {}
+int redo(int argc, const char * const argv[]) {
+  return 0;
+}
 

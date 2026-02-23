@@ -1,4 +1,5 @@
 #include "migrate.h"
 
-void migrate(int argc, const char * const argv[]) {}
-
+int migrate(int argc, const char * const argv[]) {
+  return 0;
+}

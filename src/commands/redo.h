@@ -1,3 +1,3 @@
 #pragma once
 
-void redo(int argc, const char * const argv[]);
+int redo(int argc, const char * const argv[]);

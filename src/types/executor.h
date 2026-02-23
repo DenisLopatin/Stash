@@ -1,3 +1,3 @@
 #pragma once
 
-typedef void(* executor)(int, const char * const *);
+typedef int(* executor)(int, const char * const *);

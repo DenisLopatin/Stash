@@ -1,3 +1,5 @@
 #include "drop.h"
 
-void drop(int argc, const char * const argv[]) {}
+int drop(int argc, const char * const argv[]) {
+  return 0;
+}

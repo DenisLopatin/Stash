@@ -1,4 +1,6 @@
 #include "restore.h"
 
-void restore(int argc, const char * const argv[]) {}
+int restore(int argc, const char * const argv[]) {
+  return 0;
+}
 

@@ -1,4 +1,5 @@
 #include "rename.h"
 
-void rename(int argc, const char * const argv[]) {}
-
+int rename(int argc, const char * const argv[]) {
+  return 0;
+}

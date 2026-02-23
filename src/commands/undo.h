@@ -1,3 +1,3 @@
 #pragma once
 
-void undo(int argc, const char * const argv[]);
+int undo(int argc, const char * const argv[]);

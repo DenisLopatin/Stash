@@ -1,3 +1,5 @@
 #include "config.h"
 
-void config(int argc, const char * const argv[]) {}
+int config(int argc, const char * const argv[]) {
+  return 0;
+}

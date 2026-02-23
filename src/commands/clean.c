@@ -1,3 +1,5 @@
 #include "clean.h"
 
-void clean(int argc, const char * const argv[]) {}
+int clean(int argc, const char * const argv[]) {
+  return 0;
+}

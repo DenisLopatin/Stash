@@ -1,3 +1,3 @@
 #pragma once
 
-void inspire(int argc, const char * const argv[]);
+int inspire(int argc, const char * const argv[]);

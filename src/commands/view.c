@@ -1,4 +1,6 @@
 #include "view.h"
 
-void view(int argc, const char * const argv[]) {}
+int view(int argc, const char * const argv[]) {
+  return 0;
+}
 

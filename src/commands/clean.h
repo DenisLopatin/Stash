@@ -1,3 +1,3 @@
 #pragma once
 
-void clean(int argc, const char * const argv[]);
+int clean(int argc, const char * const argv[]);

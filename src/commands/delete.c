@@ -1,3 +1,5 @@
 #include "delete.h"
 
-void delete(int argc, const char * const argv[]) {}
+int delete(int argc, const char * const argv[]) {
+  return 0;
+}
