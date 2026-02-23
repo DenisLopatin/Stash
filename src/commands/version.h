@@ -1,3 +1,5 @@
 #pragma once
 
-void version(int argc, const char * const argv[]);
+#include "handler.h"
+
+void version(int argc, const char * const argv[], handler handler);

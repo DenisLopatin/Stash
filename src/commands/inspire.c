@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void inspire([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[]) {
+void inspire([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] handler) {
   constexpr size_t size = 20;
 
   const char * const quotes[size] = {

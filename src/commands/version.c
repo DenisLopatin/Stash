@@ -2,7 +2,7 @@
 
 #include "version.h"
 
-void version([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[]) {
+void version([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], handler) {
   char const * const message = "stash version 0.0.1\n"
     "\tThis is free software: you can modify and distribute it\n"
     "\tThere are NO GUARANTEES within the limits of the current legislation\n\n"

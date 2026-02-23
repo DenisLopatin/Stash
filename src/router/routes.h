@@ -1,10 +1,27 @@
 #pragma once
 
 #include "clean.h"
-#include "executor.h"
+#include "config.h"
+#include "create.h"
+#include "delete.h"
+#include "drop.h"
+#include "export.h"
+#include "get.h"
 #include "help.h"
+#include "info.h"
+#include "inspire.h"
+#include "migrate.h"
+#include "optimize.h"
 #include "put.h"
+#include "redo.h"
+#include "remove.h"
+#include "rename.h"
+#include "restore.h"
+#include "show.h"
+#include "undo.h"
+#include "use.h"
 #include "version.h"
+#include "view.h"
 
 typedef struct {
   const char * const route;
@@ -12,32 +29,39 @@ typedef struct {
 } Routes;
 
 static const Routes routes[] = {
-    {"clean",     clean   },
-    {"config",    config  },
+    {"use",       use     },
     {"create",    create  },
     {"delete",    delete  },
     {"drop",      drop    },
-    {"export",    export  },
-    {"get",       get     },
-    {"info",      info    },
-    {"inspire",   inspire },
-    {"migrate",   migrate },
-    {"optimize",  optimize},
-    {"put",       put     },
-    {"redo",      redo    },
-    {"remove",    remove  },
-    {"rename",    rename  },
     {"restore",   restore },
-    {"show",      show    },
-    {"undo",      undo    },
-    {"use",       use     },
+    {"rename",    rename  },
+    {"migrate",   migrate },
+    {"info",      info    },
     {"view",      view    },
+
+    {"get",       get     },
+    {"put",       put     },
+    {"remove",    remove  },
+
+    {"show",      show    },
+
+    {"redo",      redo    },
+    {"undo",      undo    },
+
+    {"optimize",  optimize},
+    {"clean",     clean   },
+
+    {"export",    export  },
+
+    {"config",    config  },
+
+    {"help",      help    },
+    {"-h",        help    },
+    {"--help",    help    },
     {"version",   version },
     {"-v",        version },
     {"--version", version },
-    {"help",      help    },
-    {"-h",        help    },
-    {"--help",    help    }
+    {"inspire",   inspire },
 };
 
-static const int routes_size = sizeof(Routes);
+static constexpr int routes_size = sizeof(Routes);
