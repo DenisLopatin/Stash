@@ -2,12 +2,15 @@
 
 #include <stdio.h>
 
+#include "colors.h"
+
 int version([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[]) {
-  char const * const message = "stash version 0.0.1\n"
-    "\tThis is free software: you can modify and distribute it\n"
-    "\tThere are NO GUARANTEES within the limits of the current legislation\n\n"
-    "\tAuthor: Denis Lopatin\n"
-    "\tSource code: https://github.com/DenisLopatin/stash\n";
+  char const * const message =
+      ANSI_COLOR_MAGENTA "stash version 0.0.1\n" ANSI_COLOR_RESET
+                         "\tThis is free software: you can modify and distribute it\n"
+                         "\tThere are NO GUARANTEES within the limits of the current legislation\n\n"
+                         "\tAuthor: Denis Lopatin\n" ANSI_COLOR_CYAN
+                         "\tSource code: https://github.com/DenisLopatin/stash\n" ANSI_COLOR_RESET;
 
   puts(message);
 
