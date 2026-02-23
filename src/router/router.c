@@ -1,7 +1,9 @@
+#include "router.h"
+
 #include <string.h>
 
 #include "executor.h"
-#include "router.h"
+#include "nullable.h"
 #include "routes.h"
 
 executor router(const int argc, const char * const argv[]) {
@@ -13,10 +15,10 @@ executor router(const int argc, const char * const argv[]) {
   const char * const command = argv[command_position];
 
   for (int i = 0; i < routes_size; i++) {
-    if (strcmp(command, routes->route) == 0) {
-      return routes->executor;
+    if (strcmp(command, routes[i].route) == 0) {
+      return routes[i].executor;
     }
   }
 
-  return help;
+  return nullable;
 }

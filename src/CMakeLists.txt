@@ -19,6 +19,7 @@ add_library(
     commands/info.c
     commands/inspire.c
     commands/migrate.c
+    commands/nullable.c
     commands/optimize.c
     commands/put.c
     commands/redo.c

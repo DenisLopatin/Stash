@@ -1,5 +1,3 @@
-//
-// Created by dan on 18.02.2026.
-//
-
 #include "create.h"
+
+void create(int argc, const char * const argv[], handler handler) {}

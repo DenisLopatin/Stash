@@ -1,5 +1,4 @@
-//
-// Created by dan on 18.02.2026.
-//
-
 #include "view.h"
+
+void view(int argc, const char * const argv[], handler handler) {}
+

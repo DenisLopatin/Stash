@@ -64,4 +64,4 @@ static const Routes routes[] = {
     {"inspire",   inspire },
 };
 
-static constexpr int routes_size = sizeof(Routes);
+static constexpr int routes_size = sizeof(routes) / sizeof(Routes);

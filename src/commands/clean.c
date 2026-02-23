@@ -1,5 +1,3 @@
-//
-// Created by dan on 18.02.2026.
-//
-
 #include "clean.h"
+
+void clean(int argc, const char * const argv[], handler handler) {}
