@@ -13,6 +13,7 @@ target_link_libraries(
     archivist
     router
     autocomplete
+    bootstrap
     commands
     config
     memory

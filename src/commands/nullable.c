@@ -1,6 +1,7 @@
 #include "nullable.h"
 
 #include <stdio.h>
+#include <sysexits.h>
 
 #include "colors.h"
 
@@ -11,5 +12,5 @@ int nullable([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv
 
   puts(message);
 
-  return 0;
+  return EX_USAGE;
 }
