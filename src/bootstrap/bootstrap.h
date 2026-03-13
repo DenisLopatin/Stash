@@ -1,6 +1,8 @@
 #pragma once
 
-void bootstrap();
+#include <stdint.h>
+
+int bootstrap();
 
 constexpr char basic_configuration[200] =
     "[User]\n"
@@ -15,3 +17,12 @@ constexpr char basic_configuration[200] =
     "[Location]\n"
     "config_path=/.config/stash/\n"
     "storage_path=/.local/share/stash/";
+
+typedef struct [[gnu::packed]] {
+  uint32_t length;
+  uint32_t active_records;
+  uint32_t remove_records;
+  float memory_usage;
+  uint8_t is_system;
+  char table[4];
+} Scheme;
