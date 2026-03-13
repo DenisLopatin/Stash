@@ -16,6 +16,7 @@ target_link_libraries(
     bootstrap
     commands
     config
+    fs
     memory
     spellchecking
 )
