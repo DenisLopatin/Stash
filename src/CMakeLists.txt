@@ -6,6 +6,7 @@ add_library(config STATIC config/history.c config/preset.c)
 add_library(fs STATIC fs/file.c fs/folder.c)
 add_library(memory STATIC memory/allocate.c memory/distribute.c memory/repay.c)
 add_library(spellchecking STATIC spellchecking/levenshtein.c)
+add_library(tools STATIC tools/concatenate.c)
 add_library(
   commands STATIC
     commands/clean.c
@@ -35,9 +36,11 @@ add_library(
 
 target_link_libraries(router PRIVATE commands)
 target_link_libraries(bootstrap PRIVATE memory fs)
+target_link_libraries(tools PRIVATE memory)
 
 target_include_directories(memory PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/memory)
 target_include_directories(fs PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/fs)
 target_include_directories(bootstrap PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/bootstrap)
+target_include_directories(tools PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/tools)
 target_include_directories(router PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/router ${CMAKE_CURRENT_SOURCE_DIR}/types)
 target_include_directories(commands PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/commands ${CMAKE_CURRENT_SOURCE_DIR}/types)

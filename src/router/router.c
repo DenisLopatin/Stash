@@ -3,9 +3,9 @@
 #include <string.h>
 
 #include "executor.h"
-#include "version.h"
 #include "nullable.h"
 #include "routes.h"
+#include "version.h"
 
 executor router(const int argc, const char * const argv[]) {
   if (argc == 0) {
