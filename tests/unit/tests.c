@@ -27,11 +27,21 @@ int main(void) {
       cmocka_unit_test(concatenate_two_string_success),
       cmocka_unit_test(concatenate_three_string_success),
       cmocka_unit_test(concatenate_empty_string_success),
+      cmocka_unit_test(concatenate_with_empty_string_success),
+      cmocka_unit_test(concatenate_trailing_empty_string_success),
+  };
+
+  const struct CMUnitTest tools_concatenate_unit_test_boundary_cases[] = {
+      cmocka_unit_test(concatenate_allocate_success),
+      cmocka_unit_test(concatenate_with_nullptr_success),
   };
 
   cmocka_run_group_tests_name("Routes return the correct commands [router]", router_unit_test_cases, nullptr, nullptr);
   cmocka_run_group_tests_name("Routes boundary cases [router]", router_unit_test_boundary_cases, nullptr, nullptr);
-  cmocka_run_group_tests_name("Concatenate correct join strings [tools]", router_unit_test_boundary_cases, nullptr, nullptr);
+  cmocka_run_group_tests_name("Concatenate correct join strings [tools]", tools_concatenate_unit_test_cases, nullptr,
+                              nullptr);
+  cmocka_run_group_tests_name("Concatenate boundary cases [tools]", tools_concatenate_unit_test_boundary_cases, nullptr,
+                              nullptr);
 
   return 0;
 }
