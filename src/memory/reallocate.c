@@ -2,13 +2,13 @@
 
 #include <stdio.h>
 
-void* reallocate(void * entity, const size_t size) {
+void* reallocate(void * entity, const size_t size, char ** error) {
   void * pointer = realloc(entity, size);
 
   if (pointer == nullptr) {
-    printf("Cannot reallocate memory for entity. It was requested: %lu", size);
+    *error = "Cannot reallocate memory for entity.";
 
-    exit(71);
+    return nullptr;
   }
 
   return pointer;

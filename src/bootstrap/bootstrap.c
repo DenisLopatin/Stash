@@ -22,11 +22,16 @@ int bootstrap(const Environment environment, char ** error) {
     return EX_OSFILE;
   }
 
-  char * config_path = distribute(PATH_MAX, sizeof(*config_path));
-  char * history_path = distribute(PATH_MAX, sizeof(*history_path));
-  char * tables_path = distribute(PATH_MAX, sizeof(*tables_path));
-  char * main_table = distribute(PATH_MAX, sizeof(*main_table));
-  char * scheme_table = distribute(PATH_MAX, sizeof(*scheme_table));
+  char * config_path = distribute(PATH_MAX, sizeof(*config_path), error);
+  char * history_path = distribute(PATH_MAX, sizeof(*history_path), error);
+  char * tables_path = distribute(PATH_MAX, sizeof(*tables_path), error);
+  char * main_table = distribute(PATH_MAX, sizeof(*main_table), error);
+  char * scheme_table = distribute(PATH_MAX, sizeof(*scheme_table), error);
+
+  if (config_path == nullptr || history_path == nullptr || tables_path == nullptr || main_table == nullptr ||
+      scheme_table == nullptr) {
+    return EX_OSERR;
+  }
 
   snprintf(config_path, PATH_MAX, "%s/%s/config.ini", home, environment.config_path);
   snprintf(history_path, PATH_MAX, "%s/%s/.history", home, environment.config_path);

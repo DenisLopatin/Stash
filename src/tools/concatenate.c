@@ -5,7 +5,7 @@
 #include <stdarg.h>
 #include "distribute.h"
 
-char * concatenate(const size_t parameters, ...) {
+char * concatenate(const size_t parameters, char ** error, ...) {
   constexpr size_t null_terminator = 1;
   constexpr size_t space = 1;
   size_t required_bytes = 0;
@@ -35,7 +35,12 @@ char * concatenate(const size_t parameters, ...) {
 
   va_start(factor, parameters);
 
-  char * result = distribute(required_bytes + null_terminator, sizeof(*result));
+  char * result = distribute(required_bytes + null_terminator, sizeof(*result), error);
+
+  if (result == nullptr) {
+    return nullptr;
+  }
+
   char * pointer = result;
 
   for (int i = 0; i < parameters; i++) {

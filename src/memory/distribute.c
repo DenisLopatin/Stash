@@ -3,13 +3,13 @@
 
 #include "distribute.h"
 
-void * distribute(const size_t quantity, const size_t bytes) {
+void * distribute(const size_t quantity, const size_t bytes, char ** error) {
   void * memory = calloc(quantity, bytes);
 
   if (memory == NULL) {
-    printf("There is not enough memory to execute the command. It was requested: %lu", quantity * bytes);
+    *error = "There is not enough memory to execute the command.";
 
-    exit(71);
+    return nullptr;
   }
 
   return memory;

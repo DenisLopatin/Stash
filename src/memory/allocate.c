@@ -3,13 +3,13 @@
 
 #include "allocate.h"
 
-void * allocate(size_t const quantity) {
+void * allocate(size_t const quantity, char ** error) {
   void * memory = malloc(quantity);
 
   if (memory == NULL) {
-    printf("There is not enough memory to execute the command. It was requested: %lu", quantity);
+    *error = "There is not enough memory to execute the command.";
 
-    exit(71);
+    return nullptr;
   }
 
   return memory;

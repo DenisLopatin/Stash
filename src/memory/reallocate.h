@@ -2,4 +2,4 @@
 
 #include <stdlib.h>
 
-void* reallocate(void * entity, size_t size);
+void* reallocate(void * entity, size_t size, char ** error);

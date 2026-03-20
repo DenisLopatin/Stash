@@ -6,7 +6,7 @@ DIR * folder(const char * directory, char ** error) {
   DIR * stream = opendir(directory);
 
   if (stream == nullptr) {
-    *error = concatenate(2, "Cannot open file:", directory);
+    *error = concatenate(2, error, "Cannot open file:", directory);
 
     return nullptr;
   }
