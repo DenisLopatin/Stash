@@ -1,12 +1,12 @@
 #include "folder.h"
 
-#include <string.h>
+#include "concatenate.h"
 
 DIR * folder(const char * directory, char ** error) {
   DIR * stream = opendir(directory);
 
   if (stream == nullptr) {
-    *error = strcat("Cannot open file", directory);
+    *error = concatenate(2, "Cannot open file:", directory);
 
     return nullptr;
   }

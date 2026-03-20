@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <sysexits.h>
 
 #include "bootstrap.h"
 #include "environment.h"
@@ -15,15 +16,20 @@ int main(int const argc, const char * argv[]) {
     .app_storage_path = "/.local/share/stash/tables/"
   };
 
-  bootstrap(environment, &error);
+  const int initialization_code = bootstrap(environment, &error);
 
-  const executor command = router(argc - 1, argv + 1);
-  const int code = command(argc - 1, argv + 1);
-
-  if (code != 0) {
+  if (initialization_code != EX_OK) {
     puts(error);
-    exit(code);
+    exit(initialization_code);
   }
 
-  return code;
+  const executor command = router(argc - 1, argv + 1);
+  const int execution_code = command(argc - 1, argv + 1);
+
+  if (execution_code != EX_OK) {
+    puts(error);
+    exit(execution_code);
+  }
+
+  return execution_code;
 }
