@@ -15,7 +15,6 @@ add_library(
     bootstrap/creator/entity/schema_migration.c
     bootstrap/creator/entity/schema_migration.h
 )
-add_library(config STATIC config/history.c config/preset.c)
 add_library(fs STATIC fs/file.c fs/folder.c)
 add_library(memory STATIC memory/allocate.c memory/distribute.c memory/repay.c memory/reallocate.c memory/repayment.c)
 add_library(spellchecking STATIC spellchecking/levenshtein.c)

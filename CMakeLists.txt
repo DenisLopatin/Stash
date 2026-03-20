@@ -15,7 +15,6 @@ target_link_libraries(
     autocomplete
     bootstrap
     commands
-    config
     fs
     memory
     spellchecking
