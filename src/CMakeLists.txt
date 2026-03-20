@@ -4,7 +4,7 @@ add_library(autocomplete STATIC autocomplete/autocomplete.c)
 add_library(bootstrap STATIC bootstrap/bootstrap.c)
 add_library(config STATIC config/history.c config/preset.c)
 add_library(fs STATIC fs/file.c fs/folder.c)
-add_library(memory STATIC memory/allocate.c memory/distribute.c memory/repay.c)
+add_library(memory STATIC memory/allocate.c memory/distribute.c memory/repay.c memory/reallocate.c memory/repayment.c)
 add_library(spellchecking STATIC spellchecking/levenshtein.c)
 add_library(tools STATIC tools/concatenate.c)
 add_library(

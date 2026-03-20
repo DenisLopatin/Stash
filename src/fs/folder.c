@@ -1,15 +1,14 @@
 #include "folder.h"
-#include <stdio.h>
-#include <sysexits.h>
-#include <stdlib.h>
 
-DIR * folder(const char * directory) {
+#include <string.h>
+
+DIR * folder(const char * directory, char ** error) {
   DIR * stream = opendir(directory);
 
   if (stream == nullptr) {
-    printf("Cannot open file %s", directory);
+    *error = strcat("Cannot open file", directory);
 
-    exit(EX_IOERR);
+    return nullptr;
   }
 
   return stream;

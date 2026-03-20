@@ -7,99 +7,101 @@
 #include <sys/stat.h>
 #include <sysexits.h>
 
+#include "config.h"
+#include "tables.h"
 #include "distribute.h"
 #include "file.h"
+#include "repayment.h"
 #include "folder.h"
 
-void bootstrap() {
+int bootstrap(const Environment environment, char ** error) {
   const char * const home = getenv("HOME");
 
   if (home == nullptr) {
-    puts("Home directory doesn't exists.");
+    *error = "Home directory doesn't exists.";
 
-    exit(EX_OSFILE);
+    return EX_OSFILE;
   }
 
-  char * const config_path = distribute(PATH_MAX, sizeof(*config_path));
-  char * const history_path = distribute(PATH_MAX, sizeof(*history_path));
-  char * const tables_path = distribute(PATH_MAX, sizeof(*tables_path));
-  char * const main_table = distribute(PATH_MAX, sizeof(*main_table));
-  char * const scheme_table = distribute(PATH_MAX, sizeof(*scheme_table));
+  char * config_path = distribute(PATH_MAX, sizeof(*config_path));
+  char * history_path = distribute(PATH_MAX, sizeof(*history_path));
+  char * tables_path = distribute(PATH_MAX, sizeof(*tables_path));
+  char * main_table = distribute(PATH_MAX, sizeof(*main_table));
+  char * scheme_table = distribute(PATH_MAX, sizeof(*scheme_table));
 
-  strcat(config_path, home);
-  strcat(config_path, "/.config/stash/config.ini");
+  snprintf(config_path, PATH_MAX, "%s/%s/config.ini", home, environment.config_path);
+  snprintf(history_path, PATH_MAX, "%s/%s/.history", home, environment.config_path);
+  snprintf(tables_path, PATH_MAX, "%s/%s", home, environment.app_storage_path);
+  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, environment.app_storage_path);
+  snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, environment.app_storage_path);
 
-  strcat(history_path, home);
-  strcat(history_path, "/.local/share/stash/.history");
-
-  strcat(tables_path, home);
-  strcat(tables_path, "/.local/share/stash/tables/");
-
-  strcat(main_table, tables_path);
-  strcat(main_table, "main.db");
-
-  strcat(scheme_table, tables_path);
-  strcat(scheme_table, "scheme.db");
-
-  FILE * const is_config_exists = fopen(config_path, "r");
+  FILE * const is_config_exists = file(config_path, "r", error);
 
   if (is_config_exists == nullptr) {
-    FILE * const config = fopen(config_path, "a+");
+    FILE * const config_file = file(config_path, "a+", error);
 
-    if (config == nullptr) {
-      strcat(*error, "The configuration path `/.config/stash/` doesn't exists");
-
-      free(config_path);
-      free(history_path);
-      free(tables_path);
-      free(main_table);
-      free(scheme_table);
+    if (config_file == nullptr) {
+      repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
 
       return EX_IOERR;
     }
 
-    fwrite(basic_configuration, strlen(basic_configuration), 1, config);
-    fclose(config);
+    fwrite(config, strlen(config), 1, config_file);
+    fclose(config_file);
   }
 
-  FILE * const is_history_exists = fopen(history_path, "r");
+  FILE * const is_history_exists = file(history_path, "r", error);
 
   if (is_history_exists == nullptr) {
-    FILE * const history = fopen(history_path, "a+");
+    FILE * const history_file = file(history_path, "a+", error);
 
-    fclose(history);
+    if (history_file == nullptr) {
+      repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
+
+      return EX_IOERR;
+    }
+
+    fclose(history_file);
   }
 
-  DIR * is_tables_dir_exists = opendir(tables_path);
+  DIR * is_tables_dir_exists = folder(tables_path, error);
 
   if (is_tables_dir_exists == nullptr) {
-    const int status =  mkdir(tables_path, 0755);
+    const int status = mkdir(tables_path, 0755);
 
     if (status == -1) {
-      strcat(*error, "The standard configuration path `/.local/share/` not exists");
+      *error = "The standard configuration path `/.local/share/` not exists";
 
-      free(config_path);
-      free(history_path);
-      free(tables_path);
-      free(main_table);
-      free(scheme_table);
+      repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
 
       return EX_IOERR;
     }
   }
 
-  FILE * is_main_table_exists = fopen(main_table, "r");
+  FILE * is_main_table_exists = file(main_table, "r", error);
 
   if (is_main_table_exists == nullptr) {
     FILE * const main_table_file = fopen(main_table, "w+b");
 
+    if (main_table_file == nullptr) {
+      repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
+
+      return EX_IOERR;
+    }
+
     fclose(main_table_file);
   }
 
-  FILE * is_scheme_table_exists = fopen(scheme_table, "r");
+  FILE * is_scheme_table_exists = file(scheme_table, "r", error);
 
   if (is_scheme_table_exists == nullptr) {
     FILE * const scheme_table_file = fopen(scheme_table, "w+b");
+
+    if (scheme_table_file == nullptr) {
+      repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
+
+      return EX_IOERR;
+    }
 
     const SystemTableScheme scheme = {
         .length = 21, .active_records = 0, .remove_records = 0, .memory_usage = 0, .is_system = 1};
@@ -129,11 +131,7 @@ void bootstrap() {
     closedir(is_tables_dir_exists);
   }
 
-  free(config_path);
-  free(history_path);
-  free(tables_path);
-  free(main_table);
-  free(scheme_table);
+  repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
 
   return EX_OK;
 }

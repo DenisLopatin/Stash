@@ -1,16 +1,17 @@
-#include <stdlib.h>
-#include <sysexits.h>
-
 #include "file.h"
 
-FILE * file(const char * filename, const char * modes) {
+#include <stdlib.h>
+#include <string.h>
+#include <sysexits.h>
+
+FILE * file(const char * filename, const char * modes, char ** error) {
   FILE * stream = fopen(filename, modes);
 
   if (stream == nullptr) {
-    printf("Cannot open file %s", filename);
+    *error = strcat("Cannot open file", filename);
 
     fclose(stream);
-    exit(EX_IOERR);
+    return nullptr;
   }
 
   return stream;
