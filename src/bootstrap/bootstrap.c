@@ -48,6 +48,8 @@ int bootstrap(const Environment environment, char ** error) {
 
     fwrite(config, strlen(config), 1, config_file);
     fclose(config_file);
+  } else {
+    fclose(is_config_exists);
   }
 
   FILE * const is_history_exists = file(history_path, "r", error);
@@ -62,6 +64,8 @@ int bootstrap(const Environment environment, char ** error) {
     }
 
     fclose(history_file);
+  } else {
+    fclose(is_history_exists);
   }
 
   DIR * is_tables_dir_exists = folder(tables_path, error);
@@ -76,6 +80,8 @@ int bootstrap(const Environment environment, char ** error) {
 
       return EX_IOERR;
     }
+  } else {
+    closedir(is_tables_dir_exists);
   }
 
   FILE * is_main_table_exists = file(main_table, "r", error);
@@ -90,6 +96,8 @@ int bootstrap(const Environment environment, char ** error) {
     }
 
     fclose(main_table_file);
+  } else {
+    fclose(is_main_table_exists);
   }
 
   FILE * is_scheme_table_exists = file(scheme_table, "r", error);
@@ -109,26 +117,8 @@ int bootstrap(const Environment environment, char ** error) {
     fwrite(&scheme, sizeof(scheme), 1, scheme_table_file);
     fwrite("main", 4, 1, scheme_table_file);
     fclose(scheme_table_file);
-  }
-
-  if (is_config_exists != nullptr) {
-    fclose(is_config_exists);
-  }
-
-  if (is_history_exists != nullptr) {
-    fclose(is_history_exists);
-  }
-
-  if (is_main_table_exists != nullptr) {
-    fclose(is_main_table_exists);
-  }
-
-  if (is_scheme_table_exists != nullptr) {
+  } else {
     fclose(is_scheme_table_exists);
-  }
-
-  if (is_tables_dir_exists != nullptr) {
-    closedir(is_tables_dir_exists);
   }
 
   repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
