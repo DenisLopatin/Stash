@@ -3,16 +3,15 @@
 #include <dirent.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-#include <sys/stat.h>
 #include <sysexits.h>
 
-#include "config.h"
-#include "tables.h"
+#include "config_creator.h"
 #include "distribute.h"
-#include "file.h"
+#include "history_creator.h"
+#include "main_migration.h"
 #include "repayment.h"
-#include "folder.h"
+#include "schema_migration.h"
+#include "storage_creator.h"
 
 int bootstrap(const Environment environment, char ** error) {
   const char * const home = getenv("HOME");
@@ -35,90 +34,34 @@ int bootstrap(const Environment environment, char ** error) {
   snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, environment.app_storage_path);
   snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, environment.app_storage_path);
 
-  FILE * const is_config_exists = file(config_path, "r", error);
+  if (config_creator(config_path, error) != EX_OK) {
+    repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
 
-  if (is_config_exists == nullptr) {
-    FILE * const config_file = file(config_path, "a+", error);
-
-    if (config_file == nullptr) {
-      repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
-
-      return EX_IOERR;
-    }
-
-    fwrite(config, strlen(config), 1, config_file);
-    fclose(config_file);
-  } else {
-    fclose(is_config_exists);
+    return EX_IOERR;
   }
 
-  FILE * const is_history_exists = file(history_path, "r", error);
+  if (history_creator(history_path, error) != EX_OK) {
+    repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
 
-  if (is_history_exists == nullptr) {
-    FILE * const history_file = file(history_path, "a+", error);
-
-    if (history_file == nullptr) {
-      repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
-
-      return EX_IOERR;
-    }
-
-    fclose(history_file);
-  } else {
-    fclose(is_history_exists);
+    return EX_IOERR;
   }
 
-  DIR * is_tables_dir_exists = folder(tables_path, error);
+  if (storage_creator(tables_path, error) != EX_OK) {
+    repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
 
-  if (is_tables_dir_exists == nullptr) {
-    const int status = mkdir(tables_path, 0755);
-
-    if (status == -1) {
-      *error = "The standard configuration path `/.local/share/` not exists";
-
-      repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
-
-      return EX_IOERR;
-    }
-  } else {
-    closedir(is_tables_dir_exists);
+    return EX_IOERR;
   }
 
-  FILE * is_main_table_exists = file(main_table, "r", error);
+  if (main_migration(main_table, error) != EX_OK) {
+    repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
 
-  if (is_main_table_exists == nullptr) {
-    FILE * const main_table_file = fopen(main_table, "w+b");
-
-    if (main_table_file == nullptr) {
-      repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
-
-      return EX_IOERR;
-    }
-
-    fclose(main_table_file);
-  } else {
-    fclose(is_main_table_exists);
+    return EX_IOERR;
   }
 
-  FILE * is_scheme_table_exists = file(scheme_table, "r", error);
+  if (scheme_migration(scheme_table, error) != EX_OK) {
+    repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
 
-  if (is_scheme_table_exists == nullptr) {
-    FILE * const scheme_table_file = fopen(scheme_table, "w+b");
-
-    if (scheme_table_file == nullptr) {
-      repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
-
-      return EX_IOERR;
-    }
-
-    const SystemTableScheme scheme = {
-        .length = 21, .active_records = 0, .remove_records = 0, .memory_usage = 0, .is_system = 1};
-
-    fwrite(&scheme, sizeof(scheme), 1, scheme_table_file);
-    fwrite("main", 4, 1, scheme_table_file);
-    fclose(scheme_table_file);
-  } else {
-    fclose(is_scheme_table_exists);
+    return EX_IOERR;
   }
 
   repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
