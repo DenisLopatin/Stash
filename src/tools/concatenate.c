@@ -5,7 +5,7 @@
 #include <stdarg.h>
 #include "distribute.h"
 
-char * concatenate(const size_t parameters, char ** error, ...) {
+char * concatenate(char ** error, ...) {
   constexpr size_t null_terminator = 1;
   constexpr size_t space = 1;
   size_t required_bytes = 0;
@@ -13,14 +13,8 @@ char * concatenate(const size_t parameters, char ** error, ...) {
   va_list factor;
   va_start(factor, parameters);
 
-  for (int i = 0; i < parameters; i++) {
-    const char * current = va_arg(factor, char*);
-
-    if (current == nullptr) {
-      continue;
-    }
-
-    const size_t length = strlen(current);
+  for (const char * ptr = va_arg(factor, char*); ptr != nullptr; ptr = va_arg(factor, char*)) {
+    const size_t length = strlen(ptr);
 
     if (length == 0) {
       continue;
@@ -43,20 +37,14 @@ char * concatenate(const size_t parameters, char ** error, ...) {
 
   char * pointer = result;
 
-  for (int i = 0; i < parameters; i++) {
-    const char * const current = va_arg(factor, char*);
-
-    if (current == nullptr) {
-      continue;
-    }
-
-    const size_t length = strlen(current);
+  for (const char * ptr = va_arg(factor, char*); ptr != nullptr; ptr = va_arg(factor, char*)) {
+    const size_t length = strlen(ptr);
 
     if (length == 0) {
       continue;
     }
 
-    memcpy(pointer, current, length);
+    memcpy(pointer, ptr, length);
 
     pointer[length] = ' ';
     pointer += length + space;
