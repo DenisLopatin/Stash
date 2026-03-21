@@ -4,7 +4,7 @@
 
 #include "colors.h"
 
-int help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[]) {
+int help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] char ** error) {
   const char * const message =
       ANSI_COLOR_MAGENTA "Example usage:\n\n" ANSI_COLOR_RESET
 

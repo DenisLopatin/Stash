@@ -5,7 +5,7 @@
 
 #include "colors.h"
 
-int nullable([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[]) {
+int nullable([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] char ** error) {
   const char * const message = ANSI_COLOR_RED "Command not found\n" ANSI_COLOR_RESET ANSI_COLOR_GREEN
                                               "\tUse --help command to get help\n" ANSI_COLOR_RESET ANSI_COLOR_CYAN
                                               "\tGood Luck!\n" ANSI_COLOR_RESET;
