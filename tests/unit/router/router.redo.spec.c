@@ -6,11 +6,12 @@
 #include "redo.h"
 #include "router.spec.h"
 
-void redo_command_test_success([[maybe_unused]] void ** state) {
+void redo_route_test_success([[maybe_unused]] void ** state) {
+  auto error = "";
   constexpr int argc = 2;
   const char * const argv[100] = {"/home/user/desktop", "redo"};
 
-  const executor command = router(argc - 1, argv + 1);
+  const executor command = router(argc - 1, argv + 1, &error);
 
   assert_ptr_equal(command, redo);
 }

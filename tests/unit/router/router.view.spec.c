@@ -6,11 +6,12 @@
 #include "router.spec.h"
 #include "view.h"
 
-void view_command_test_success([[maybe_unused]] void ** state) {
+void view_route_test_success([[maybe_unused]] void ** state) {
+  auto error = "";
   constexpr int argc = 3;
   const char * const argv[100] = {"/home/user/desktop", "view", "table"};
 
-  const executor command = router(argc - 1, argv + 1);
+  const executor command = router(argc - 1, argv + 1, &error);
 
   assert_ptr_equal(command, view);
 }

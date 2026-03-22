@@ -5,22 +5,22 @@
 
 int main(void) {
   const struct CMUnitTest router_test_cases[] = {
-      cmocka_unit_test(inspire_command_test_success),  cmocka_unit_test(show_command_test_success),
-      cmocka_unit_test(clean_command_test_success),    cmocka_unit_test(config_command_test_success),
-      cmocka_unit_test(create_command_test_success),   cmocka_unit_test(delete_command_test_success),
-      cmocka_unit_test(drop_command_test_success),     cmocka_unit_test(export_command_test_success),
-      cmocka_unit_test(get_command_test_success),      cmocka_unit_test(help_command_test_success),
-      cmocka_unit_test(info_command_test_success),     cmocka_unit_test(migrate_command_test_success),
-      cmocka_unit_test(optimize_command_test_success), cmocka_unit_test(put_command_test_success),
-      cmocka_unit_test(redo_command_test_success),     cmocka_unit_test(remove_command_test_success),
-      cmocka_unit_test(rename_command_test_success),   cmocka_unit_test(restore_command_test_success),
-      cmocka_unit_test(undo_command_test_success),     cmocka_unit_test(use_command_test_success),
-      cmocka_unit_test(version_command_test_success),  cmocka_unit_test(view_command_test_success),
+      cmocka_unit_test(inspire_route_test_success),  cmocka_unit_test(show_route_test_success),
+      cmocka_unit_test(clean_route_test_success),    cmocka_unit_test(config_route_test_success),
+      cmocka_unit_test(create_route_test_success),   cmocka_unit_test(delete_route_test_success),
+      cmocka_unit_test(drop_route_test_success),     cmocka_unit_test(export_route_test_success),
+      cmocka_unit_test(get_route_test_success),      cmocka_unit_test(help_route_test_success),
+      cmocka_unit_test(info_route_test_success),     cmocka_unit_test(migrate_route_test_success),
+      cmocka_unit_test(optimize_route_test_success), cmocka_unit_test(put_route_test_success),
+      cmocka_unit_test(redo_route_test_success),     cmocka_unit_test(remove_route_test_success),
+      cmocka_unit_test(rename_route_test_success),   cmocka_unit_test(restore_route_test_success),
+      cmocka_unit_test(undo_route_test_success),     cmocka_unit_test(use_route_test_success),
+      cmocka_unit_test(version_route_test_success),  cmocka_unit_test(view_route_test_success),
   };
 
   const struct CMUnitTest router_test_boundary_cases[] = {
-      cmocka_unit_test(call_without_args_test_success),
-      cmocka_unit_test(call_with_incorrect_args_test_success),
+      cmocka_unit_test(empty_route_test_success),
+      cmocka_unit_test(incorrect_route_test_success),
   };
 
   const struct CMUnitTest concatenate_test_cases[] = {

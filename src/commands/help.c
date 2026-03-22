@@ -1,6 +1,7 @@
 #include "help.h"
 
 #include <stdio.h>
+#include <sysexits.h>
 
 #include "colors.h"
 
@@ -71,5 +72,5 @@ int help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], 
 
   puts(message);
 
-  return 0;
+  return EX_OK;
 }
