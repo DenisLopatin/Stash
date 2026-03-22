@@ -38,6 +38,7 @@ int main(void) {
 
   cmocka_run_group_tests_name("Routes return the correct commands [router]", router_test_cases, nullptr, nullptr);
   cmocka_run_group_tests_name("Routes boundary cases [router]", router_test_boundary_cases, nullptr, nullptr);
+
   cmocka_run_group_tests_name("Concatenate join strings [tools]", concatenate_test_cases, nullptr, nullptr);
   cmocka_run_group_tests_name("Concatenate boundary cases [tools]", concatenate_test_boundary_cases, nullptr, nullptr);
 

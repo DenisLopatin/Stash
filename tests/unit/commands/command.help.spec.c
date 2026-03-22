@@ -7,7 +7,7 @@
 void help_command_test_success([[maybe_unused]] void ** state) {
   auto error = "";
   constexpr char argc = 2;
-  const char * const argv[100] = {"/home/user/desktop", "--help"};
+  const char * const argv[100] = {"/home/user/desktop", "help"};
 
   const int code = help(argc, argv, &error);
 
