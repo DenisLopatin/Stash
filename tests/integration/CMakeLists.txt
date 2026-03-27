@@ -3,7 +3,7 @@ add_library(
   fs_tests
     fs/file.success.spec.c
     fs/file.null.spec.c
-    fs/dir,success.spec.c
+    fs/dir.success.spec.c
     fs/dir.null.spec.c
 )
 

@@ -1,41 +1,61 @@
 #include <cmocka.h>
+#include <dirent.h>
 #include <stdio.h>
+#include <sys/stat.h>
 #include <sysexits.h>
 #include <unistd.h>
 
 #include "fs.spec.h"
 
 int setup(void ** state) {
-  const char * const filename = "tmp.txt";
-  const FILE * file = fopen(filename, "w");
+  static Locations location = {.filename = "file.txt", .folder = "folder"};
 
-  if (file == nullptr) {
+  FILE * file = fopen(location.filename, "w");
+  const int code = mkdir(location.folder, 0755);
+
+  if (file == nullptr || code == -1) {
     return EX_IOERR;
   }
 
-  *state = (void*) filename;
+  fclose(file);
+
+  *state = (void *)&location;
 
   return EX_OK;
 }
 
 int teardown(void ** state) {
-  const char * const filename = *state;
-  FILE * file = fopen(filename, "w");
+  const Locations * location = *state;
 
-  if (file == nullptr) {
+  FILE * file = fopen(location->filename, "r");
+  DIR * folder = opendir(location->folder);
+
+  if (file == nullptr || folder == nullptr) {
     return EX_OSFILE;
   }
 
   fclose(file);
-  unlink(filename);
+  unlink(location->filename);
+
+  closedir(folder);
+  rmdir(location->folder);
 
   return EX_OK;
 }
 
 int main() {
-  const struct CMUnitTest fs_test_cases[] = {
-    cmocka_unit_test(success_file_test),
-};
+  const struct CMUnitTest fs_files_test_cases[] = {
+      cmocka_unit_test(success_file_test),
+      cmocka_unit_test(null_file_test),
+  };
 
-  return cmocka_run_group_tests_name("File system utilities are correct", fs_test_cases, setup, teardown);
+  const struct CMUnitTest fs_folders_test_cases[] = {
+      cmocka_unit_test(success_dir_test),
+      cmocka_unit_test(null_dir_test),
+  };
+
+  cmocka_run_group_tests_name("File system (files) utilities are correct", fs_files_test_cases, setup, teardown);
+  cmocka_run_group_tests_name("File system (folders) utilities are correct", fs_folders_test_cases, setup, teardown);
+
+  return EX_OK;
 }

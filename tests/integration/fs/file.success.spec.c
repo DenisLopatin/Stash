@@ -1,13 +1,14 @@
 #include <cmocka.h>
 
 #include "file.h"
+#include "fs.spec.h"
 
 void success_file_test(void ** state) {
   auto error = "";
   const auto mode = "w";
-  const char * const filename = *state;
+  const Locations * location = *state;
 
-  FILE * pointer = file(filename, mode, &error);
+  FILE * pointer = file(location->filename, mode, &error);
 
   assert_non_null(pointer);
 }
