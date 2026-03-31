@@ -1,3 +1,3 @@
 #pragma once
 
-void repayment(void * pointer, ...);
+void repayment(void ** pointer, ...);

@@ -5,7 +5,8 @@ typedef struct {
   char * folder;
 } Locations;
 
-void success_file_test(void ** state);
-void success_dir_test(void ** state);
-void null_file_test([[maybe_unused]] void ** state);
-void null_dir_test([[maybe_unused]] void ** state);
+void get_file_success(void ** state);
+void get_file_failed([[maybe_unused]] void ** state);
+
+void get_directory_success(void ** state);
+void get_directory_failed([[maybe_unused]] void ** state);

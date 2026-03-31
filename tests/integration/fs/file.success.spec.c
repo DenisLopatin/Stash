@@ -4,7 +4,7 @@
 
 #include "file.system.spec.h"
 
-void success_file_test(void ** state) {
+void get_file_success(void ** state) {
   auto error = "";
   const auto mode = "w";
   const Locations * location = *state;

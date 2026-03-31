@@ -3,7 +3,7 @@
 #include "file.system.spec.h"
 #include "folder.h"
 
-void success_dir_test(void ** state) {
+void get_directory_success(void ** state) {
   auto error = "";
   const Locations * location = *state;
 

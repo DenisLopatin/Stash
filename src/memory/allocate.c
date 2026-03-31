@@ -1,13 +1,21 @@
-#include <stdlib.h>
-#include <stdio.h>
-
 #include "allocate.h"
 
+#include <math.h>
+#include <stdlib.h>
+
+#include "errors.h"
+
 void * allocate(size_t const quantity, char ** error) {
+  if (quantity >= 1024ULL * 1024 * 1024) {
+    *error = errors.MemoryAllocateError;
+
+    return nullptr;
+  }
+
   void * pointer = malloc(quantity);
 
   if (pointer == NULL) {
-    *error = "There is not enough memory to execute the command.";
+    *error = errors.MemoryAllocateError;
 
     return nullptr;
   }

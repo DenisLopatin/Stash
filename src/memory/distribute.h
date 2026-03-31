@@ -1,5 +1,7 @@
 #pragma once
 
+#include "stddef.h"
+
 /**
  * Returns a pointer to the allocated memory using calloc.
  */

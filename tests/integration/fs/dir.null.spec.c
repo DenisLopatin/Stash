@@ -2,7 +2,7 @@
 
 #include "folder.h"
 
-void null_dir_test([[maybe_unused]] void ** state) {
+void get_directory_failed([[maybe_unused]] void ** state) {
   auto error = "";
   const char * const filename = "/incorrect/path/to/file.txt";
 
