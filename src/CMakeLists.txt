@@ -18,7 +18,7 @@ add_library(
 add_library(fs STATIC fs/file.c fs/folder.c)
 add_library(memory STATIC memory/allocate.c memory/distribute.c memory/repay.c memory/reallocate.c memory/repayment.c)
 add_library(spellchecking STATIC spellchecking/levenshtein.c)
-add_library(tools STATIC tools/concatenate.c)
+add_library(tools STATIC tools/concatenate.c tools/nullable.c)
 add_library(
   commands STATIC
     commands/clean.c
@@ -32,7 +32,7 @@ add_library(
     commands/info.c
     commands/inspire.c
     commands/migrate.c
-    commands/nullable.c
+        commands/cmd_not_found.c
     commands/optimize.c
     commands/put.c
     commands/redo.c
@@ -47,7 +47,7 @@ add_library(
 )
 
 target_link_libraries(router PRIVATE commands)
-target_link_libraries(bootstrap PRIVATE memory fs)
+target_link_libraries(bootstrap PRIVATE memory fs tools)
 target_link_libraries(tools PRIVATE memory)
 target_link_libraries(fs PRIVATE tools)
 

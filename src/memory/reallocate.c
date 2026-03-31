@@ -1,7 +1,5 @@
 #include "reallocate.h"
 
-#include <stdio.h>
-
 void* reallocate(void * entity, const size_t size, char ** error) {
   void * pointer = realloc(entity, size);
 

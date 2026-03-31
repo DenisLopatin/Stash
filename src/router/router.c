@@ -2,8 +2,8 @@
 
 #include <string.h>
 
+#include "cmd_not_found.h"
 #include "executor.h"
-#include "nullable.h"
 #include "routes.h"
 #include "version.h"
 
@@ -21,5 +21,5 @@ executor router(const int argc, const char * const argv[], [[maybe_unused]] char
     }
   }
 
-  return nullable;
+  return cmd_not_found;
 }

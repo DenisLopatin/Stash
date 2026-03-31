@@ -9,6 +9,7 @@
 #include "distribute.h"
 #include "history_creator.h"
 #include "main_migration.h"
+#include "nullable.h"
 #include "repayment.h"
 #include "schema_migration.h"
 #include "storage_creator.h"

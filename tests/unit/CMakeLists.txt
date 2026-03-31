@@ -12,7 +12,7 @@ add_library(
     router/router.info.spec.c
     router/router.inspire.spec.c
     router/router.migrate.spec.c
-    router/route.nullable.spec.c
+    router/route.not.found.spec.c
     router/router.optimize.spec.c
     router/router.put.spec.c
     router/router.redo.spec.c
@@ -58,6 +58,8 @@ add_library(
     tools/concatenate.nullptr.spec.c
     tools/concatenate.allocate.spec.c
     tools/concatenate.basic.spec.c
+    tools/nullable.nullptr.spec.c
+    tools/nullable.defined.spec.c
 )
 
 target_link_libraries(unit_tests PRIVATE router_tests commands_test tools_tests)

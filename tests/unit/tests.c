@@ -1,6 +1,7 @@
 #include <cmocka.h>
 
 #include "concatenate.spec.h"
+#include "nullable.spec.h"
 #include "router.spec.h"
 
 int main(void) {
@@ -36,11 +37,17 @@ int main(void) {
       cmocka_unit_test(concatenate_with_nullptr_success),
   };
 
+  const struct CMUnitTest nullable_test_cases[] = {
+    cmocka_unit_test(nullable_defined_success),
+    cmocka_unit_test(nullable_nullptr_success),
+};
+
   cmocka_run_group_tests_name("Routes return the correct commands [router]", router_test_cases, nullptr, nullptr);
   cmocka_run_group_tests_name("Routes boundary cases [router]", router_test_boundary_cases, nullptr, nullptr);
 
   cmocka_run_group_tests_name("Concatenate join strings [tools]", concatenate_test_cases, nullptr, nullptr);
   cmocka_run_group_tests_name("Concatenate boundary cases [tools]", concatenate_test_boundary_cases, nullptr, nullptr);
+  cmocka_run_group_tests_name("Nullable check pointers [tools]", nullable_test_cases, nullptr, nullptr);
 
   return 0;
 }

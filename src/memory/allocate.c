@@ -4,13 +4,13 @@
 #include "allocate.h"
 
 void * allocate(size_t const quantity, char ** error) {
-  void * memory = malloc(quantity);
+  void * pointer = malloc(quantity);
 
-  if (memory == NULL) {
+  if (pointer == NULL) {
     *error = "There is not enough memory to execute the command.";
 
     return nullptr;
   }
 
-  return memory;
+  return pointer;
 }

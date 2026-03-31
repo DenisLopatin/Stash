@@ -3,6 +3,16 @@ cmake_minimum_required(VERSION 3.28)
 project(stash C)
 set(CMAKE_C_STANDARD 23)
 
+#add_compile_options(
+#        -Wall                   # Включает базовый набор важных предупреждений
+#        -Wextra                 # Включает дополнительные полезные проверки
+#        -Wpedantic              # Требует строгого соблюдения стандарта Си (без отсебятины компилятора)
+#        -Wshadow                # ОШИБКА ПЕРЕКРЫТИЯ: ругается, если одно имя перекрывает другое
+#        -Wmissing-prototypes    # ЗАЩИТА ОТ ЛИНКЕРА: требует, чтобы у каждой глобальной функции в .c сначала был прототип в .h
+#        -Wstrict-prototypes     # Запрещает объявлять функции без указания аргументов (типа void func())
+#        -Werror                 # ХАРДКОР: превращает ВСЕ предупреждения (warnings) в ошибки (errors), останавливая сборку
+#)
+
 add_executable(stash src/stash.c)
 
 add_subdirectory(src)
