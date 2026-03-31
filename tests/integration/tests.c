@@ -5,7 +5,7 @@
 #include <sysexits.h>
 #include <unistd.h>
 
-#include "fs.spec.h"
+#include "file.system.spec.h"
 
 int setup(void ** state) {
   static Locations location = {.filename = "file.txt", .folder = "folder"};

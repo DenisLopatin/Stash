@@ -3,13 +3,13 @@
 #include <string.h>
 
 #include "cmd_not_found.h"
+#include "cmd_version.h"
 #include "executor.h"
 #include "routes.h"
-#include "version.h"
 
 executor router(const int argc, const char * const argv[], [[maybe_unused]] char ** error) {
   if (argc == 0) {
-    return version;
+    return cmd_version;
   }
 
   constexpr int command_position = 0;

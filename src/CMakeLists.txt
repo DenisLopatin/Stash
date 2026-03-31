@@ -21,29 +21,29 @@ add_library(spellchecking STATIC spellchecking/levenshtein.c)
 add_library(tools STATIC tools/concatenate.c tools/nullable.c)
 add_library(
   commands STATIC
-    commands/clean.c
-    commands/config.c
-    commands/create.c
-    commands/delete.c
-    commands/drop.c
-    commands/export.c
-    commands/get.c
-    commands/help.c
-    commands/info.c
-    commands/inspire.c
-    commands/migrate.c
-        commands/cmd_not_found.c
-    commands/optimize.c
-    commands/put.c
-    commands/redo.c
-    commands/remove.c
-    commands/rename.c
-    commands/restore.c
-    commands/show.c
-    commands/undo.c
-    commands/use.c
-    commands/version.c
-    commands/view.c
+    commands/cmd_clean.c
+    commands/cmd_config.c
+    commands/cmd_create.c
+    commands/cmd_delete.c
+    commands/cmd_drop.c
+    commands/cmd_export.c
+    commands/cmd_get.c
+    commands/cmd_help.c
+    commands/cmd_info.c
+    commands/cmd_inspire.c
+    commands/cmd_migrate.c
+    commands/cmd_not_found.c
+    commands/cmd_optimize.c
+    commands/cmd_put.c
+    commands/cmd_redo.c
+    commands/cmd_remove.c
+    commands/cmd_rename.c
+    commands/cmd_restore.c
+    commands/cmd_show.c
+    commands/cmd_undo.c
+    commands/cmd_use.c
+    commands/cmd_version.c
+    commands/cmd_view.c
 )
 
 target_link_libraries(router PRIVATE commands)

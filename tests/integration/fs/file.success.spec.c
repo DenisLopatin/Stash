@@ -1,7 +1,8 @@
+#include "file.h"
+
 #include <cmocka.h>
 
-#include "file.h"
-#include "fs.spec.h"
+#include "file.system.spec.h"
 
 void success_file_test(void ** state) {
   auto error = "";

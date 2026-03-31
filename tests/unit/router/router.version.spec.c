@@ -3,8 +3,8 @@
 #include <cmocka.h>
 #include <string.h>
 
+#include "cmd_version.h"
 #include "router.spec.h"
-#include "version.h"
 
 void version_route_test_success([[maybe_unused]] void ** state) {
   auto error = "";
@@ -13,5 +13,5 @@ void version_route_test_success([[maybe_unused]] void ** state) {
 
   const executor command = router(argc - 1, argv + 1, &error);
 
-  assert_ptr_equal(command, version);
+  assert_ptr_equal(command, cmd_version);
 }

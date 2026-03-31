@@ -3,7 +3,7 @@
 #include <cmocka.h>
 #include <string.h>
 
-#include "info.h"
+#include "cmd_info.h"
 #include "router.spec.h"
 
 void info_route_test_success([[maybe_unused]] void ** state) {
@@ -13,5 +13,5 @@ void info_route_test_success([[maybe_unused]] void ** state) {
 
   const executor command = router(argc - 1, argv + 1, &error);
 
-  assert_ptr_equal(command, info);
+  assert_ptr_equal(command, cmd_info);
 }

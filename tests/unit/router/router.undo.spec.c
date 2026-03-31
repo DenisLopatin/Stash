@@ -3,8 +3,8 @@
 #include <cmocka.h>
 #include <string.h>
 
+#include "cmd_undo.h"
 #include "router.spec.h"
-#include "undo.h"
 
 void undo_route_test_success([[maybe_unused]] void ** state) {
   auto error = "";
@@ -13,5 +13,5 @@ void undo_route_test_success([[maybe_unused]] void ** state) {
 
   const executor command = router(argc - 1, argv + 1, &error);
 
-  assert_ptr_equal(command, undo);
+  assert_ptr_equal(command, cmd_undo);
 }

@@ -3,7 +3,7 @@
 #include <cmocka.h>
 #include <string.h>
 
-#include "remove.h"
+#include "cmd_remove.h"
 #include "router.spec.h"
 
 void remove_route_test_success([[maybe_unused]] void ** state) {
@@ -13,5 +13,5 @@ void remove_route_test_success([[maybe_unused]] void ** state) {
 
   const executor command = router(argc - 1, argv + 1, &error);
 
-  assert_ptr_equal(command, remove);
+  assert_ptr_equal(command, cmd_remove);
 }

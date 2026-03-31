@@ -3,8 +3,8 @@
 #include <cmocka.h>
 #include <string.h>
 
+#include "cmd_use.h"
 #include "router.spec.h"
-#include "use.h"
 
 void use_route_test_success([[maybe_unused]] void ** state) {
   auto error = "";
@@ -13,5 +13,5 @@ void use_route_test_success([[maybe_unused]] void ** state) {
 
   const executor command = router(argc - 1, argv + 1, &error);
 
-  assert_ptr_equal(command, use);
+  assert_ptr_equal(command, cmd_use);
 }

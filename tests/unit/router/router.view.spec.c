@@ -3,8 +3,8 @@
 #include <cmocka.h>
 #include <string.h>
 
+#include "cmd_view.h"
 #include "router.spec.h"
-#include "view.h"
 
 void view_route_test_success([[maybe_unused]] void ** state) {
   auto error = "";
@@ -13,5 +13,5 @@ void view_route_test_success([[maybe_unused]] void ** state) {
 
   const executor command = router(argc - 1, argv + 1, &error);
 
-  assert_ptr_equal(command, view);
+  assert_ptr_equal(command, cmd_view);
 }

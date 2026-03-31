@@ -1,62 +1,62 @@
 #include "routes.h"
 
-#include "clean.h"
-#include "config.h"
-#include "create.h"
-#include "delete.h"
-#include "drop.h"
-#include "export.h"
-#include "get.h"
-#include "help.h"
-#include "info.h"
-#include "inspire.h"
-#include "migrate.h"
-#include "optimize.h"
-#include "put.h"
-#include "redo.h"
-#include "remove.h"
-#include "rename.h"
-#include "restore.h"
-#include "show.h"
-#include "undo.h"
-#include "use.h"
-#include "version.h"
-#include "view.h"
+#include "cmd_clean.h"
+#include "cmd_config.h"
+#include "cmd_create.h"
+#include "cmd_delete.h"
+#include "cmd_drop.h"
+#include "cmd_export.h"
+#include "cmd_get.h"
+#include "cmd_help.h"
+#include "cmd_info.h"
+#include "cmd_inspire.h"
+#include "cmd_migrate.h"
+#include "cmd_optimize.h"
+#include "cmd_put.h"
+#include "cmd_redo.h"
+#include "cmd_remove.h"
+#include "cmd_rename.h"
+#include "cmd_restore.h"
+#include "cmd_show.h"
+#include "cmd_undo.h"
+#include "cmd_use.h"
+#include "cmd_version.h"
+#include "cmd_view.h"
 
 const Routes routes[] = {
-    {"use",       use     },
-    {"create",    create  },
-    {"delete",    delete  },
-    {"drop",      drop    },
-    {"restore",   restore },
-    {"rename",    rename  },
-    {"migrate",   migrate },
-    {"info",      info    },
-    {"view",      view    },
+    {"use",       cmd_use     },
+    {"create",    cmd_create  },
+    {"delete",    cmd_delete  },
+    {"drop",      cmd_drop    },
+    {"restore",   cmd_restore },
+    {"rename",    cmd_rename  },
+    {"migrate",   cmd_migrate },
+    {"info",      cmd_info    },
+    {"view",      cmd_view    },
 
-    {"get",       get     },
-    {"put",       put     },
-    {"remove",    remove  },
+    {"get",       cmd_get     },
+    {"put",       cmd_put     },
+    {"remove",    cmd_remove  },
 
-    {"show",      show    },
+    {"show",      cmd_show    },
 
-    {"redo",      redo    },
-    {"undo",      undo    },
+    {"redo",      cmd_redo    },
+    {"undo",      cmd_undo    },
 
-    {"optimize",  optimize},
-    {"clean",     clean   },
+    {"optimize",  cmd_optimize},
+    {"clean",     cmd_clean   },
 
-    {"export",    export  },
+    {"export",    cmd_export  },
 
-    {"config",    config  },
+    {"config",    cmd_config  },
 
-    {"help",      help    },
-    {"-h",        help    },
-    {"--help",    help    },
-    {"version",   version },
-    {"-v",        version },
-    {"--version", version },
-    {"inspire",   inspire },
+    {"help",      cmd_help    },
+    {"-h",        cmd_help    },
+    {"--help",    cmd_help    },
+    {"version",   cmd_version },
+    {"-v",        cmd_version },
+    {"--version", cmd_version },
+    {"inspire",   cmd_inspire },
 };
 
 const int routes_size = sizeof(routes) / sizeof(routes[0]);
