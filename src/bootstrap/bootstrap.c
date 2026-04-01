@@ -5,14 +5,16 @@
 #include <stdlib.h>
 #include <sysexits.h>
 
-#include "config_creator.h"
+#include "creator/creator.h"
+#include "creator/infrastructure/config_creator.h"
+#include "creator/infrastructure/history_creator.h"
+#include "creator/infrastructure/storage_creator.h"
+#include "creator/tables/main_migration.h"
+#include "creator/tables/schema_migration.h"
 #include "distribute.h"
-#include "history_creator.h"
-#include "main_migration.h"
+#include "maker.h"
 #include "nullable.h"
 #include "repayment.h"
-#include "schema_migration.h"
-#include "storage_creator.h"
 
 int bootstrap(const Environment environment, char ** error) {
   const char * const home = getenv("HOME");
@@ -29,8 +31,7 @@ int bootstrap(const Environment environment, char ** error) {
   char * main_table = distribute(PATH_MAX, sizeof(*main_table), error);
   char * scheme_table = distribute(PATH_MAX, sizeof(*scheme_table), error);
 
-  if (config_path == nullptr || history_path == nullptr || tables_path == nullptr || main_table == nullptr ||
-      scheme_table == nullptr) {
+  if (nullable(5, config_path, history_path, tables_path, main_table, scheme_table)) {
     return EX_OSERR;
   }
 
@@ -40,37 +41,14 @@ int bootstrap(const Environment environment, char ** error) {
   snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, environment.app_storage_path);
   snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, environment.app_storage_path);
 
-  if (config_creator(config_path, error) != EX_OK) {
-    repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
+  const maker makers[] = {config_creator, history_creator, storage_creator, main_migration, scheme_migration, nullptr};
+  const char * resources[] = {config_path, history_path, tables_path, main_table, scheme_table, nullptr};
 
-    return EX_IOERR;
+  const int code = creator(makers, resources, error);
+
+  if (code != EX_OK) {
+    repayment((void **)&config_path, &history_path, &tables_path, &main_table, &scheme_table, nullptr);
   }
 
-  if (history_creator(history_path, error) != EX_OK) {
-    repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
-
-    return EX_IOERR;
-  }
-
-  if (storage_creator(tables_path, error) != EX_OK) {
-    repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
-
-    return EX_IOERR;
-  }
-
-  if (main_migration(main_table, error) != EX_OK) {
-    repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
-
-    return EX_IOERR;
-  }
-
-  if (scheme_migration(scheme_table, error) != EX_OK) {
-    repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
-
-    return EX_IOERR;
-  }
-
-  repayment(config_path, history_path, tables_path, main_table, scheme_table, nullptr);
-
-  return EX_OK;
+  return code;
 }

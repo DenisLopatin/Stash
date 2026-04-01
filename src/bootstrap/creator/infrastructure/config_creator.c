@@ -1,10 +1,11 @@
+#include "creator/infrastructure/config_creator.h"
+
 #include <stdio.h>
 #include <string.h>
 #include <sysexits.h>
 
-#include "config_creator.h"
+#include "data/config.h"
 #include "file.h"
-#include "config.h"
 
 int config_creator(const char * const path, char ** error) {
   FILE * const is_config_exists = file(path, "r", error);

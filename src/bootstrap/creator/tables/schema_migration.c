@@ -3,8 +3,8 @@
 #include <stdio.h>
 #include <sysexits.h>
 
+#include "data/storage.h"
 #include "file.h"
-#include "storage.h"
 
 int scheme_migration(const char * const path, char ** error) {
   FILE * is_scheme_table_exists = file(path, "r", error);
