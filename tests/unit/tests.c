@@ -42,12 +42,12 @@ int main(void) {
     cmocka_unit_test(nullable_nullptr_success),
 };
 
-  cmocka_run_group_tests_name("Routes return the correct commands [router]", router_test_cases, nullptr, nullptr);
+  cmocka_run_group_tests_name("When the router receives the command [router]", router_test_cases, nullptr, nullptr);
   cmocka_run_group_tests_name("Routes boundary cases [router]", router_test_boundary_cases, nullptr, nullptr);
 
-  cmocka_run_group_tests_name("Concatenate join strings [tools]", concatenate_test_cases, nullptr, nullptr);
+  cmocka_run_group_tests_name("When concatenate joined strings [tools]", concatenate_test_cases, nullptr, nullptr);
   cmocka_run_group_tests_name("Concatenate boundary cases [tools]", concatenate_test_boundary_cases, nullptr, nullptr);
-  cmocka_run_group_tests_name("Nullable check pointers [tools]", nullable_test_cases, nullptr, nullptr);
+  cmocka_run_group_tests_name("When nullable util check pointers [tools]", nullable_test_cases, nullptr, nullptr);
 
   return 0;
 }
