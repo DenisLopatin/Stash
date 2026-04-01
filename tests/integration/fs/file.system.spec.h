@@ -5,6 +5,9 @@ typedef struct {
   char * folder;
 } Locations;
 
+int file_system_setup(void ** state);
+int file_system_teardown(void ** state);
+
 void get_file_success(void ** state);
 void get_file_failed([[maybe_unused]] void ** state);
 

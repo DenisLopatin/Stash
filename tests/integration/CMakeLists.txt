@@ -6,6 +6,8 @@ add_library(
     fs/file.null.spec.c
     fs/dir.success.spec.c
     fs/dir.null.spec.c
+        fs/file.system.setup.c
+        fs/file.system.teardown.c
 )
 add_library(
   memory_tests
