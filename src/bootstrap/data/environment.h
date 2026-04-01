@@ -1,7 +1,8 @@
 #pragma once
 
 typedef struct {
-  char * config_path;
-  char * app_path;
-  char * app_storage_path;
+  const char * const home_path;
+  const char * const config_path;
+  const char * const app_path;
+  const char * const app_storage_path;
 } Environment;

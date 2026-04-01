@@ -16,7 +16,7 @@ int file_system_setup(void ** state) {
 
   fclose(file);
 
-  *state = (void *)&location;
+  *state = &location;
 
   return EX_OK;
 }

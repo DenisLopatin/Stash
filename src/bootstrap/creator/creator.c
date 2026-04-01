@@ -4,7 +4,7 @@
 #include <sysexits.h>
 
 int creator(const maker * makers, const char * resources[], char ** error) {
-  for (maker builder = makers[0]; builder != nullptr; builder = *makers++, resources++) {
+  for (maker builder = *makers; builder != nullptr; builder = *++makers, ++resources) {
     const size_t code = builder(*resources, error);
 
     if (code != EX_OK) {

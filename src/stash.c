@@ -1,19 +1,23 @@
+#include <linux/limits.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sysexits.h>
 
+#include "allocate.h"
 #include "bootstrap.h"
-#include "environment.h"
+#include "data/environment.h"
 #include "executor.h"
 #include "router.h"
 
 int main(int const argc, const char * argv[]) {
-  auto error = "An error was occurred.";
+  char * error = nullptr;
 
   const Environment environment = {
-    .config_path = "/.config/stash/",
-    .app_path = "/.local/share/stash/",
-    .app_storage_path = "/.local/share/stash/tables/"
+      .home_path = getenv("HOME"),
+      .config_path = "/.config/stash/",
+      .app_path = "/.local/share/stash/",
+      .app_storage_path = "/.local/share/stash/tables/",
   };
 
   const int initialization_code = bootstrap(environment, &error);
@@ -23,8 +27,8 @@ int main(int const argc, const char * argv[]) {
     exit(initialization_code);
   }
 
-  const executor command = router(argc - 1, argv + 1);
-  const int execution_code = command(argc - 1, argv + 1);
+  const executor command = router(argc - 1, argv + 1, &error);
+  const int execution_code = command(argc - 1, argv + 1, &error);
 
   if (execution_code != EX_OK) {
     puts(error);

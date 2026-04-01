@@ -3,10 +3,15 @@
 #include <sysexits.h>
 #include <unistd.h>
 
+#include "bootstrap.spec.h"
 #include "file.system.spec.h"
 #include "memory.spec.h"
 
 int main() {
+  const struct CMUnitTest bootstrap_test_cases[] = {
+      cmocka_unit_test(bootstrap_initialization_app_success),
+  };
+
   const struct CMUnitTest fs_files_test_cases[] = {
       cmocka_unit_test(get_file_success),
       cmocka_unit_test(get_file_failed),
@@ -33,12 +38,12 @@ int main() {
       cmocka_unit_test(repayment_nullptr_memory_success),
   };
 
-  cmocka_run_group_tests_name("File system (files) utilities are correct", fs_files_test_cases, file_system_setup,
-                              file_system_teardown);
-  cmocka_run_group_tests_name("File system (folders) utilities are correct", fs_folders_test_cases, file_system_setup,
-                              file_system_teardown);
+  cmocka_run_group_tests_name("When initialization app", bootstrap_test_cases, bootstrap_setup, bootstrap_teardown);
 
-  cmocka_run_group_tests_name("Memory utilities are correct", memory_test_cases, nullptr, nullptr);
+  cmocka_run_group_tests_name("When use files utils", fs_files_test_cases, file_system_setup, file_system_teardown);
+  cmocka_run_group_tests_name("When use folders utils", fs_folders_test_cases, file_system_setup, file_system_teardown);
+
+  cmocka_run_group_tests_name("When use memory utils", memory_test_cases, nullptr, nullptr);
 
   return EX_OK;
 }
