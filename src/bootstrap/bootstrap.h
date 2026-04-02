@@ -2,4 +2,4 @@
 
 #include "data/environment.h"
 
-int bootstrap(Environment environment, char ** error);
+int bootstrap(const char * home, Environment environment, char ** error);

@@ -13,6 +13,7 @@ add_library(
     bootstrap/producer/infrastructure/producer_storage.c
     bootstrap/producer/tables/producer_main_migration.c
     bootstrap/producer/tables/producer_scheme_migration.c
+        bootstrap/data/enviroment.c
 )
 add_library(fs STATIC fs/file.c fs/folder.c)
 add_library(memory STATIC memory/allocate.c memory/distribute.c memory/repay.c memory/reallocate.c memory/repayment.c)
