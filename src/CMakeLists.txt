@@ -5,18 +5,14 @@ add_library(autocomplete STATIC autocomplete/autocomplete.c)
 add_library(
   bootstrap STATIC
     bootstrap/bootstrap.c
-    bootstrap/creator/infrastructure/config_creator.c
-    bootstrap/creator/infrastructure/config_creator.h
-    bootstrap/creator/infrastructure/history_creator.c
-    bootstrap/creator/infrastructure/history_creator.h
-    bootstrap/creator/infrastructure/storage_creator.c
-    bootstrap/creator/infrastructure/storage_creator.h
-    bootstrap/creator/tables/main_migration.c
-    bootstrap/creator/tables/main_migration.h
-    bootstrap/creator/tables/schema_migration.c
-    bootstrap/creator/tables/schema_migration.h
-    bootstrap/creator/creator.c
-    bootstrap/creator/creator.h
+    bootstrap/producer/producer.c
+    bootstrap/producer/root/producer_root.c
+    bootstrap/producer/infrastructure/producer_config.c
+    bootstrap/producer/infrastructure/producer_logging.c
+    bootstrap/producer/infrastructure/producer_history.c
+    bootstrap/producer/infrastructure/producer_storage.c
+    bootstrap/producer/tables/producer_main_migration.c
+    bootstrap/producer/tables/producer_scheme_migration.c
 )
 add_library(fs STATIC fs/file.c fs/folder.c)
 add_library(memory STATIC memory/allocate.c memory/distribute.c memory/repay.c memory/reallocate.c memory/repayment.c)

@@ -5,7 +5,7 @@
 
 int bootstrap_setup(void ** state) {
   static Environment environment = {
-      .home_path = "userspace",
+      .home_path = "stash",
       .config_path = ".config/stash",
       .app_path = ".local/share/stash",
       .app_storage_path = ".local/share/stash/tables",
@@ -15,15 +15,15 @@ int bootstrap_setup(void ** state) {
     return EX_IOERR;
   }
 
-  if (mkdir("userspace/.config", 0755) != 0) {
+  if (mkdir("stash/.config", 0755) != 0) {
     return EX_IOERR;
   }
 
-  if (mkdir("userspace/.local", 0755) != 0) {
+  if (mkdir("stash/.local", 0755) != 0) {
     return EX_IOERR;
   }
 
-  if (mkdir("userspace/.local/share", 0755) != 0) {
+  if (mkdir("stash/.local/share", 0755) != 0) {
     return EX_IOERR;
   }
 

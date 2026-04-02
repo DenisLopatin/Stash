@@ -1,4 +1,4 @@
-#include "main_migration.h"
+#include "producer_main_migration.h"
 
 #include <stdio.h>
 #include <sysexits.h>
@@ -6,7 +6,7 @@
 #include "data/storage.h"
 #include "file.h"
 
-int main_migration(const char * const path, char ** error) {
+int producer_main_migration(const char * const path, char ** error) {
   FILE * is_main_table_exists = file(path, "r", error);
 
   if (is_main_table_exists == nullptr) {
@@ -21,19 +21,8 @@ int main_migration(const char * const path, char ** error) {
     constexpr char key[key_len] = "documentation";
     constexpr char value[val_len] = "https://github.com/DenisLopatin.github.io/stash";
 
-    const CustomTableScheme main = {
-      .status = 1,
-      .count = 1,
-      .k_len = key_len,
-      .v_len = val_len
-    };
-
-    const CustomTableReverseScheme main_reverse = {
-      .v_len = val_len,
-      .k_len = key_len,
-      .count = 1,
-      .status = 1
-    };
+    const CustomTableScheme main = {.status = 1, .count = 1, .k_len = key_len, .v_len = val_len};
+    const CustomTableReverseScheme main_reverse = {.v_len = val_len, .k_len = key_len, .count = 1, .status = 1};
 
     fwrite(&main, sizeof(main), 1, main_table_file);
     fwrite(key, sizeof(key), 1, main_table_file);

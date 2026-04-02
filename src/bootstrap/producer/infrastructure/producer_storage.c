@@ -1,4 +1,4 @@
-#include "creator/infrastructure/storage_creator.h"
+#include "producer/infrastructure/producer_storage.h"
 
 #include <dirent.h>
 #include <sys/stat.h>
@@ -6,7 +6,7 @@
 
 #include "folder.h"
 
-int storage_creator(const char * const path, char ** error) {
+int producer_storage(const char * const path, char ** error) {
   DIR * is_tables_dir_exists = folder(path, error);
 
   if (is_tables_dir_exists == nullptr) {

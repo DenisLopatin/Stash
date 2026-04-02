@@ -1,9 +1,9 @@
-#include "creator.h"
+#include "producer.h"
 
 #include <stddef.h>
 #include <sysexits.h>
 
-int creator(const maker * makers, const char * resources[], char ** error) {
+int producer(const maker * makers, const char * resources[], char ** error) {
   for (maker builder = *makers; builder != nullptr; builder = *++makers, ++resources) {
     const size_t code = builder(*resources, error);
 

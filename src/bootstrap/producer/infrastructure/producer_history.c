@@ -1,11 +1,11 @@
-#include "creator/infrastructure/history_creator.h"
+#include "producer/infrastructure/producer_history.h"
 
 #include <stdio.h>
 #include <sysexits.h>
 
 #include "file.h"
 
-int history_creator(const char * const path, char ** error) {
+int producer_history(const char * const path, char ** error) {
   FILE * const is_history_exists = file(path, "r", error);
 
   if (is_history_exists == nullptr) {

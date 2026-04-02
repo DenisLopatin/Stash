@@ -2,19 +2,17 @@
 
 #include <dirent.h>
 #include <stdio.h>
-#include <sys/stat.h>
 #include <sysexits.h>
 
-#include "creator/creator.h"
-#include "creator/infrastructure/config_creator.h"
-#include "creator/infrastructure/history_creator.h"
-#include "creator/infrastructure/storage_creator.h"
-#include "creator/tables/main_migration.h"
-#include "creator/tables/schema_migration.h"
-#include "distribute.h"
 #include "maker.h"
-#include "nullable.h"
-#include "repayment.h"
+#include "producer/infrastructure/producer_config.h"
+#include "producer/infrastructure/producer_history.h"
+#include "producer/infrastructure/producer_logging.h"
+#include "producer/infrastructure/producer_storage.h"
+#include "producer/producer.h"
+#include "producer/root/producer_root.h"
+#include "producer/tables/producer_main_migration.h"
+#include "producer/tables/producer_scheme_migration.h"
 
 int bootstrap(const Environment environment, char ** error) {
   if (environment.home_path == nullptr) {
@@ -23,52 +21,33 @@ int bootstrap(const Environment environment, char ** error) {
     return EX_OSFILE;
   }
 
-  char config_stash_path[PATH_MAX];
-  char app_stash_path[PATH_MAX];
+  char app_config_folder[PATH_MAX];
+  char app_share_folder[PATH_MAX];
+  char config_path[PATH_MAX];
+  char history_path[PATH_MAX];
+  char logging_path[PATH_MAX];
+  char tables_path[PATH_MAX];
+  char main_table[PATH_MAX];
+  char scheme_table[PATH_MAX];
 
-  snprintf(config_stash_path, sizeof(config_stash_path), "%s/%s", environment.home_path, environment.config_path);
-  snprintf(app_stash_path, sizeof(app_stash_path), "%s/%s", environment.home_path, environment.app_path);
-
-  if (opendir(config_stash_path) == nullptr) {
-    if (mkdir(config_stash_path, 0755) != 0) {
-      *error = "Can't create 'stash' root folder for configurations.";
-
-      return EX_IOERR;
-    }
-  }
-
-  if (opendir(app_stash_path) == nullptr) {
-    if (mkdir(app_stash_path, 0755) != 0) {
-      *error = "Can't create 'stash' root folder for application.";
-
-      return EX_IOERR;
-    }
-  }
-
-  char * config_path = distribute(PATH_MAX, sizeof(*config_path), error);
-  char * history_path = distribute(PATH_MAX, sizeof(*history_path), error);
-  char * tables_path = distribute(PATH_MAX, sizeof(*tables_path), error);
-  char * main_table = distribute(PATH_MAX, sizeof(*main_table), error);
-  char * scheme_table = distribute(PATH_MAX, sizeof(*scheme_table), error);
-
-  if (nullable(5, config_path, history_path, tables_path, main_table, scheme_table)) {
-    return EX_OSERR;
-  }
-
+  snprintf(app_config_folder, PATH_MAX, "%s/%s", environment.home_path, environment.config_path);
+  snprintf(app_share_folder, PATH_MAX, "%s/%s", environment.home_path, environment.app_path);
   snprintf(config_path, PATH_MAX, "%s/%s/config.ini", environment.home_path, environment.config_path);
+  snprintf(logging_path, PATH_MAX, "%s/%s/stash.log", environment.home_path, environment.app_path);
   snprintf(history_path, PATH_MAX, "%s/%s/.history", environment.home_path, environment.app_path);
   snprintf(tables_path, PATH_MAX, "%s/%s/", environment.home_path, environment.app_storage_path);
   snprintf(main_table, PATH_MAX, "%s/%s/main.db", environment.home_path, environment.app_storage_path);
   snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", environment.home_path, environment.app_storage_path);
 
-  const maker makers[] = {config_creator, history_creator, storage_creator, main_migration, scheme_migration, nullptr};
-  const char * resources[] = {config_path, history_path, tables_path, main_table, scheme_table, nullptr};
+  const maker makers[] = {
+      producer_root,    producer_root,           producer_config,           producer_logging, producer_history,
+      producer_storage, producer_main_migration, producer_scheme_migration, nullptr,
+  };
 
-  const int code = creator(makers, resources, error);
+  const char * resources[] = {
+      app_config_folder, app_share_folder, config_path,  logging_path, history_path,
+      tables_path,       main_table,       scheme_table, nullptr,
+  };
 
-  if (code != EX_OK) {
-    repayment((void **)&config_path, &history_path, &tables_path, &main_table, &scheme_table, nullptr);
-  }
-
-  return code;
+  return producer(makers, resources, error);
 }

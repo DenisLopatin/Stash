@@ -1,12 +1,11 @@
-#include "schema_migration.h"
-
 #include <stdio.h>
 #include <sysexits.h>
 
 #include "data/storage.h"
 #include "file.h"
+#include "producer_scheme_migration.h"
 
-int scheme_migration(const char * const path, char ** error) {
+int producer_scheme_migration(const char * const path, char ** error) {
   FILE * is_scheme_table_exists = file(path, "r", error);
 
   if (is_scheme_table_exists == nullptr) {

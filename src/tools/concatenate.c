@@ -11,7 +11,7 @@ char * concatenate(char ** error, ...) {
   size_t required_bytes = 0;
 
   va_list factor;
-  va_start(factor, parameters);
+  va_start(factor);
 
   for (const char * ptr = va_arg(factor, char*); ptr != nullptr; ptr = va_arg(factor, char*)) {
     const size_t length = strlen(ptr);
@@ -27,7 +27,7 @@ char * concatenate(char ** error, ...) {
 
   va_end(factor);
 
-  va_start(factor, parameters);
+  va_start(factor);
 
   char * result = distribute(required_bytes + null_terminator, sizeof(*result), error);
 

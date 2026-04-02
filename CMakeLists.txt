@@ -5,6 +5,7 @@ set(CMAKE_C_STANDARD 23)
 
 if (DCMAKE_BUILD_TYPE STREQUAL "Debug")
   add_compile_options(
+    -fsanitize=address
     -Wall                   # Включает базовый набор важных предупреждений
     -Wextra                 # Включает дополнительные полезные проверки
     -Wpedantic              # Требует строгого соблюдения стандарта Си (без отсебятины компилятора)
@@ -13,6 +14,8 @@ if (DCMAKE_BUILD_TYPE STREQUAL "Debug")
     -Wstrict-prototypes     # Запрещает объявлять функции без указания аргументов (типа void func())
     -Werror                 # ХАРДКОР: превращает ВСЕ предупреждения (warnings) в ошибки (errors), останавливая сборку
   )
+
+  add_link_options(-fsanitize=address)
 endif()
 
 add_executable(stash src/stash.c)
