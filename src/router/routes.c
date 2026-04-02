@@ -11,6 +11,7 @@
 #include "cmd_info.h"
 #include "cmd_inspire.h"
 #include "cmd_migrate.h"
+#include "cmd_open.h"
 #include "cmd_optimize.h"
 #include "cmd_put.h"
 #include "cmd_redo.h"
@@ -35,6 +36,7 @@ const Routes routes[] = {
     {"view",      cmd_view    },
 
     {"get",       cmd_get     },
+    {"open",      cmd_open    },
     {"put",       cmd_put     },
     {"remove",    cmd_remove  },
 

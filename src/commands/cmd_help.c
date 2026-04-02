@@ -1,7 +1,8 @@
+#include "cmd_help.h"
+
 #include <stdio.h>
 #include <sysexits.h>
 
-#include "cmd_help.h"
 #include "colors.h"
 
 int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] char ** error) {
@@ -26,6 +27,7 @@ int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv
       ANSI_COLOR_GREEN "\tWorking with keys:\n" ANSI_COLOR_RESET
 
                          "\t\tstash get [key] — get key from table\n"
+                         "\t\tstash open [key] — open in browser or file\n"
                          "\t\tstash put [key] [value] — put value by key\n"
                          "\t\tstash remove [key] — remove key from table\n\n"
 

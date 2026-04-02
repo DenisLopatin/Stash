@@ -43,6 +43,8 @@ add_library(
     commands/cmd_use.c
     commands/cmd_version.c
     commands/cmd_view.c
+        commands/cmd_open.c
+        commands/cmd_open.h
 )
 
 target_link_libraries(router PRIVATE commands)

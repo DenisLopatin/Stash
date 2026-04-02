@@ -25,6 +25,7 @@ add_library(
     router/router.version.spec.c
     router/router.view.spec.c
     router/route.empty.spec.c
+        router/router.open.spec.c
 )
 add_library(
   commands_test
