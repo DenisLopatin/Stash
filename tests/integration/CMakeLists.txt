@@ -25,7 +25,7 @@ add_library(
 )
 
 target_link_libraries(integration_tests PRIVATE bootstrap_tests fs_tests memory_tests)
-target_link_libraries(bootstrap_tests PUBLIC cmocka::cmocka bootstrap)
+target_link_libraries(bootstrap_tests PUBLIC cmocka::cmocka bootstrap environment)
 target_link_libraries(fs_tests PUBLIC cmocka::cmocka fs)
 target_link_libraries(memory_tests PUBLIC cmocka::cmocka memory errors)
 

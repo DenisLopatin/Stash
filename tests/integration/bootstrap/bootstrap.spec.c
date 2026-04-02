@@ -6,12 +6,12 @@
 #include <unistd.h>
 
 #include "bootstrap.h"
-#include "data/environment.h"
+#include "location.h"
 
 void bootstrap_initialization_app_success(void ** state) {
   char * error = nullptr;
   const char * home = "stash";
-  const auto environment = (Environment *)*state;
+  const auto locator = (Location *)*state;
 
   char config[PATH_MAX];
   char logging[PATH_MAX];
@@ -19,13 +19,13 @@ void bootstrap_initialization_app_success(void ** state) {
   char main_table[PATH_MAX];
   char scheme_table[PATH_MAX];
 
-  snprintf(config, PATH_MAX, "%s/%s/config.ini", home, environment->config_path);
-  snprintf(logging, PATH_MAX, "%s/%s/stash.log", home, environment->app_path);
-  snprintf(history, PATH_MAX, "%s/%s/.history", home, environment->app_path);
-  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, environment->app_storage_path);
-  snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, environment->app_storage_path);
+  snprintf(config, PATH_MAX, "%s/%s/config.ini", home, locator->config);
+  snprintf(logging, PATH_MAX, "%s/%s/stash.log", home, locator->app);
+  snprintf(history, PATH_MAX, "%s/%s/.history", home, locator->app);
+  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, locator->storage);
+  snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, locator->storage);
 
-  const int code = bootstrap(home, *environment, &error);
+  const int code = bootstrap(home, *locator, &error);
 
   assert_int_equal(code, 0);
   assert_int_equal(access(config, F_OK), 0);

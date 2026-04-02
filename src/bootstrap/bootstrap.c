@@ -14,7 +14,7 @@
 #include "producer/tables/producer_main_migration.h"
 #include "producer/tables/producer_scheme_migration.h"
 
-int bootstrap(const char * const home, const Environment environment, char ** error) {
+int bootstrap(const char * const home, const Location locator, char ** error) {
   if (home == nullptr) {
     *error = "Home directory doesn't exists.";
 
@@ -32,14 +32,14 @@ int bootstrap(const char * const home, const Environment environment, char ** er
 
   // TODO: path max check
 
-  snprintf(app_config_folder, PATH_MAX, "%s/%s", home, environment.config_path);
-  snprintf(app_share_folder, PATH_MAX, "%s/%s", home, environment.app_path);
-  snprintf(config_path, PATH_MAX, "%s/%s/config.ini", home, environment.config_path);
-  snprintf(logging_path, PATH_MAX, "%s/%s/stash.log", home, environment.app_path);
-  snprintf(history_path, PATH_MAX, "%s/%s/.history", home, environment.app_path);
-  snprintf(tables_path, PATH_MAX, "%s/%s/", home, environment.app_storage_path);
-  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, environment.app_storage_path);
-  snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, environment.app_storage_path);
+  snprintf(app_config_folder, PATH_MAX, "%s/%s", home, locator.config);
+  snprintf(app_share_folder, PATH_MAX, "%s/%s", home, locator.app);
+  snprintf(config_path, PATH_MAX, "%s/%s/config.ini", home, locator.config);
+  snprintf(logging_path, PATH_MAX, "%s/%s/stash.log", home, locator.app);
+  snprintf(history_path, PATH_MAX, "%s/%s/.history", home, locator.app);
+  snprintf(tables_path, PATH_MAX, "%s/%s/", home, locator.storage);
+  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, locator.storage);
+  snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, locator.storage);
 
   const Bootstrapper bootstrapper[] = {
       {producer_root,             app_config_folder},

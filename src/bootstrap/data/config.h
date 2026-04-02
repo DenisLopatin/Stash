@@ -9,6 +9,7 @@ constexpr char config[200] =
     "[Database]\n"
     "max_tables=10\n\n"
     "[Tables]\n"
+    "current=main\n"
     "max_size=10MiB\n\n"
     "[Location]\n"
     "config_path=/.config/stash/\n"

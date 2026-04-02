@@ -1,13 +1,13 @@
 #include <sys/stat.h>
 #include <sysexits.h>
 
-#include "data/environment.h"
+#include "../../../src/environment/location.h"
 
 int bootstrap_setup(void ** state) {
-  static Environment environment = {
-      .config_path = ".config/stash",
-      .app_path = ".local/share/stash",
-      .app_storage_path = ".local/share/stash/tables",
+  static Location locator = {
+      .config = ".config/stash",
+      .app = ".local/share/stash",
+      .storage = ".local/share/stash/tables",
   };
 
   if (mkdir("stash", 0755) != 0) {
@@ -26,7 +26,7 @@ int bootstrap_setup(void ** state) {
     return EX_IOERR;
   }
 
-  *state = &environment;
+  *state = &locator;
 
   return EX_OK;
 }

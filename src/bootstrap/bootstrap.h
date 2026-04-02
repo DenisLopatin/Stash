@@ -1,5 +1,5 @@
 #pragma once
 
-#include "data/environment.h"
+#include "../environment/location.h"
 
-int bootstrap(const char * home, Environment environment, char ** error);
+int bootstrap(const char * home, Location locator, char ** error);

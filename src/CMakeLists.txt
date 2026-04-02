@@ -13,7 +13,11 @@ add_library(
     bootstrap/producer/infrastructure/producer_storage.c
     bootstrap/producer/tables/producer_main_migration.c
     bootstrap/producer/tables/producer_scheme_migration.c
-        bootstrap/data/enviroment.c
+)
+add_library(
+  environment STATIC
+    environment/location.c
+    environment/environment.c
 )
 add_library(fs STATIC fs/file.c fs/folder.c)
 add_library(memory STATIC memory/allocate.c memory/distribute.c memory/repay.c memory/reallocate.c memory/repayment.c)
@@ -44,16 +48,17 @@ add_library(
     commands/cmd_use.c
     commands/cmd_version.c
     commands/cmd_view.c
-        commands/cmd_open.c
-        commands/cmd_open.h
+    commands/cmd_open.c
 )
 
+target_link_libraries(environment PRIVATE fs tools)
 target_link_libraries(router PRIVATE commands)
-target_link_libraries(bootstrap PRIVATE memory fs tools)
+target_link_libraries(bootstrap PRIVATE environment memory fs tools)
 target_link_libraries(tools PRIVATE memory)
 target_link_libraries(fs PRIVATE tools)
 target_link_libraries(memory PRIVATE errors)
 
+target_include_directories(environment PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/environment)
 target_include_directories(errors PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/errors)
 target_include_directories(memory PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/memory)
 target_include_directories(fs PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/fs)
