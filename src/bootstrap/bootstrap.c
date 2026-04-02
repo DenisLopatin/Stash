@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <sysexits.h>
 
-#include "maker.h"
+#include "bootstrapper.h"
 #include "producer/infrastructure/producer_config.h"
 #include "producer/infrastructure/producer_history.h"
 #include "producer/infrastructure/producer_logging.h"
@@ -30,6 +30,8 @@ int bootstrap(const Environment environment, char ** error) {
   char main_table[PATH_MAX];
   char scheme_table[PATH_MAX];
 
+  // TODO: path max check
+
   snprintf(app_config_folder, PATH_MAX, "%s/%s", environment.home_path, environment.config_path);
   snprintf(app_share_folder, PATH_MAX, "%s/%s", environment.home_path, environment.app_path);
   snprintf(config_path, PATH_MAX, "%s/%s/config.ini", environment.home_path, environment.config_path);
@@ -39,15 +41,17 @@ int bootstrap(const Environment environment, char ** error) {
   snprintf(main_table, PATH_MAX, "%s/%s/main.db", environment.home_path, environment.app_storage_path);
   snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", environment.home_path, environment.app_storage_path);
 
-  const maker makers[] = {
-      producer_root,    producer_root,           producer_config,           producer_logging, producer_history,
-      producer_storage, producer_main_migration, producer_scheme_migration, nullptr,
+  const Bootstrapper bootstrapper[] = {
+      {producer_root,             app_config_folder},
+      {producer_root,             app_share_folder },
+      {producer_config,           config_path      },
+      {producer_logging,          logging_path     },
+      {producer_history,          history_path     },
+      {producer_storage,          tables_path      },
+      {producer_main_migration,   main_table       },
+      {producer_scheme_migration, scheme_table     },
+      nullptr
   };
 
-  const char * resources[] = {
-      app_config_folder, app_share_folder, config_path,  logging_path, history_path,
-      tables_path,       main_table,       scheme_table, nullptr,
-  };
-
-  return producer(makers, resources, error);
+  return producer(bootstrapper, error);
 }

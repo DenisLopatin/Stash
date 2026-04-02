@@ -1,14 +1,13 @@
 #include "producer.h"
 
-#include <stddef.h>
 #include <sysexits.h>
 
-int producer(const maker * makers, const char * resources[], char ** error) {
-  for (maker builder = *makers; builder != nullptr; builder = *++makers, ++resources) {
-    const size_t code = builder(*resources, error);
+int producer(const Bootstrapper bootstrapper[], char ** error) {
+  for (Bootstrapper boot = *bootstrapper; boot.loader.builder != nullptr; boot = *++bootstrapper) {
+    const int code = boot.loader.builder(boot.loader.resource, error);
 
     if (code != EX_OK) {
-      return EX_IOERR;
+      return code;
     }
   }
 

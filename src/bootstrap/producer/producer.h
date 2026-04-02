@@ -1,5 +1,5 @@
 #pragma once
 
-#include "maker.h"
+#include "bootstrapper.h"
 
-int producer(const maker * makers, const char * resources[], char ** error);
+int producer(const Bootstrapper bootstrapper[], char ** error);
