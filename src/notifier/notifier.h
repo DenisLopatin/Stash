@@ -3,6 +3,6 @@
 typedef struct {
   char * MemoryAllocateError;
   char * MemoryReallocateError;
-} Errors;
+} Notifier;
 
-extern const Errors errors;
+extern const Notifier errors;

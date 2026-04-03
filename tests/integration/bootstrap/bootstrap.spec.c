@@ -5,8 +5,8 @@
 #include <stdio.h>
 #include <unistd.h>
 
+#include "../../../src/types/location.h"
 #include "bootstrap.h"
-#include "location.h"
 
 void bootstrap_initialization_app_success(void ** state) {
   char * error = nullptr;

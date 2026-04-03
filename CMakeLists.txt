@@ -25,10 +25,13 @@ add_subdirectory(tests)
 
 target_link_libraries(
   stash PRIVATE
+    app
     archivist
     router
     autocomplete
     bootstrap
+    environment
+    types
     commands
     fs
     memory

@@ -7,7 +7,7 @@
 #include "executor.h"
 #include "routes.h"
 
-executor router(const int argc, const char * const argv[], [[maybe_unused]] char ** error) {
+executor router(const int argc, const char * const argv[]) {
   if (argc == 0) {
     return cmd_version;
   }

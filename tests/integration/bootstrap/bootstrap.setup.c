@@ -1,7 +1,7 @@
 #include <sys/stat.h>
 #include <sysexits.h>
 
-#include "../../../src/environment/location.h"
+#include "../../../src/types/location.h"
 
 int bootstrap_setup(void ** state) {
   static Location locator = {

@@ -1,39 +1,24 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <sysexits.h>
 
-#include "bootstrap.h"
-#include "environment/environment.h"
-#include "environment/location.h"
-#include "executor.h"
-#include "router.h"
+#include "app_exec.h"
+#include "app_setup.h"
 
-int main(int const argc, const char * argv[]) {
-  char * error = nullptr;
-  const char * home = getenv("HOME");
+int main(int const argc, const char * const argv[]) {
+  App app = app_setup();
 
-  const int initialization_code = bootstrap(home, location, &error);
-
-  if (initialization_code != EX_OK) {
-    puts(error);
-    exit(initialization_code);
+  if (app.error.code != EX_OK) {
+    puts(app.error.message);
+    exit(app.error.code);
   }
 
-  const Environment env = environment(home, location, &error);
+  app = app_exec(app, argc, argv);
 
-  if (strlen(error)) {
-    puts(error);
-    exit(EX_IOERR);
+  if (app.error.code != EX_OK) {
+    puts(app.error.message);
+    exit(app.error.code);
   }
 
-  const executor command = router(argc - 1, argv + 1, &error);
-  const int execution_code = command(argc - 1, argv + 1, &error);
-
-  if (execution_code != EX_OK) {
-    puts(error);
-    exit(execution_code);
-  }
-
-  return execution_code;
+  return EX_OK;
 }

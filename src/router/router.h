@@ -7,4 +7,4 @@
  *
  * @file ../../tests/unit/router/router.spec.h
  */
-executor router(int argc, const char * const argv[], char ** error);
+executor router(int argc, const char * const argv[]);

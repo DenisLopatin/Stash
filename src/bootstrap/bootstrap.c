@@ -5,6 +5,9 @@
 #include <sysexits.h>
 
 #include "bootstrapper.h"
+#include "concatenate.h"
+#include "file.h"
+#include "nullable.h"
 #include "producer/infrastructure/producer_config.h"
 #include "producer/infrastructure/producer_history.h"
 #include "producer/infrastructure/producer_logging.h"
@@ -14,7 +17,7 @@
 #include "producer/tables/producer_main_migration.h"
 #include "producer/tables/producer_scheme_migration.h"
 
-int bootstrap(const char * const home, const Location locator, char ** error) {
+int bootstrap(const char * home, const Location location, Environment * const environment, char ** error) {
   if (home == nullptr) {
     *error = "Home directory doesn't exists.";
 
@@ -32,14 +35,29 @@ int bootstrap(const char * const home, const Location locator, char ** error) {
 
   // TODO: path max check
 
-  snprintf(app_config_folder, PATH_MAX, "%s/%s", home, locator.config);
-  snprintf(app_share_folder, PATH_MAX, "%s/%s", home, locator.app);
-  snprintf(config_path, PATH_MAX, "%s/%s/config.ini", home, locator.config);
-  snprintf(logging_path, PATH_MAX, "%s/%s/stash.log", home, locator.app);
-  snprintf(history_path, PATH_MAX, "%s/%s/.history", home, locator.app);
-  snprintf(tables_path, PATH_MAX, "%s/%s/", home, locator.storage);
-  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, locator.storage);
-  snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, locator.storage);
+  snprintf(app_config_folder, PATH_MAX, "%s/%s", home, location.config);
+  snprintf(app_share_folder, PATH_MAX, "%s/%s", home, location.app);
+  snprintf(config_path, PATH_MAX, "%s/%s/config.ini", home, location.config);
+  snprintf(logging_path, PATH_MAX, "%s/%s/stash.log", home, location.app);
+  snprintf(history_path, PATH_MAX, "%s/%s/.history", home, location.app);
+  snprintf(tables_path, PATH_MAX, "%s/%s/", home, location.storage);
+  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, location.storage);
+  snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, location.storage);
+
+  FILE * config = file(config_path, "a", error);
+  FILE * logging = file(logging_path, "a", error);
+  FILE * history = file(history_path, "a", error);
+
+  if (nullable(3, config, logging, history)) {
+    const char * const message = "Can't open application file via initialization:";
+    *error = concatenate(error, message, config_path, logging_path, history_path);
+
+    return EX_IOERR;
+  }
+
+  environment->config = config;
+  environment->logging = logging;
+  environment->history = history;
 
   const Bootstrapper bootstrapper[] = {
       {producer_root,             app_config_folder},
