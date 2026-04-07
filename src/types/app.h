@@ -1,8 +1,8 @@
 #pragma once
 
 #include "environment.h"
-#include "location.h"
 #include "error.h"
+#include "location.h"
 
 typedef struct {
   Location location;

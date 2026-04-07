@@ -1,3 +1,5 @@
 #pragma once
 
-int cmd_remove(int argc, const char * const argv[], char ** error);
+#include "app.h"
+
+int cmd_remove(int argc, const char * const argv[], App app);

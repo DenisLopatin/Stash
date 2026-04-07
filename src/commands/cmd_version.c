@@ -1,10 +1,11 @@
+#include "cmd_version.h"
+
 #include <stdio.h>
 #include <sysexits.h>
 
-#include "cmd_version.h"
 #include "colors.h"
 
-int cmd_version([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] char ** error) {
+int cmd_version([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] const App app) {
   char const * const message =
       ANSI_COLOR_MAGENTA "stash version 0.0.1\n" ANSI_COLOR_RESET
                          "\tThis is free software: you can modify and distribute it\n"

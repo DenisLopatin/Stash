@@ -25,7 +25,7 @@ add_library(
     router/router.version.spec.c
     router/router.view.spec.c
     router/route.empty.spec.c
-        router/router.open.spec.c
+    router/router.open.spec.c
 )
 add_library(
   commands_test
@@ -64,7 +64,7 @@ add_library(
 )
 
 target_link_libraries(unit_tests PRIVATE router_tests commands_test tools_tests)
-target_link_libraries(router_tests PUBLIC cmocka::cmocka router commands)
+target_link_libraries(router_tests PUBLIC cmocka::cmocka router commands types)
 target_link_libraries(commands_test PUBLIC cmocka::cmocka commands)
 target_link_libraries(tools_tests PUBLIC cmocka::cmocka tools)
 

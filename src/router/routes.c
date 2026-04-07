@@ -25,7 +25,7 @@
 #include "cmd_view.h"
 
 const Routes routes[] = {
-    {"use",       cmd_use     },
+    {"use",       cmd_use, nullptr     },
     {"create",    cmd_create  },
     {"delete",    cmd_delete  },
     {"drop",      cmd_drop    },
@@ -46,7 +46,7 @@ const Routes routes[] = {
     {"undo",      cmd_undo    },
 
     {"optimize",  cmd_optimize},
-    {"clean",     cmd_clean   },
+    {"clean",     cmd_clean, nullptr   },
 
     {"export",    cmd_export  },
 

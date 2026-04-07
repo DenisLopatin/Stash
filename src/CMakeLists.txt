@@ -2,9 +2,7 @@ add_library(types INTERFACE)
 add_library(validators STATIC
         validators/validator_general.c
         validators/validator_general.h)
-add_library(app STATIC app/app_setup.c
-        app/app_exec.c
-        app/app_exec.h)
+add_library(app STATIC app/app_setup.c app/app_exec.c app/app_exec.h)
 add_library(notifier STATIC notifier/notifier.c)
 add_library(archivist STATIC archivist/json.c archivist/tar.c)
 add_library(router STATIC router/router.c router/routes.c)
@@ -54,6 +52,7 @@ add_library(
 )
 
 target_link_libraries(app PRIVATE bootstrap router types)
+target_link_libraries(validators PRIVATE types)
 target_link_libraries(commands PRIVATE types)
 target_link_libraries(types INTERFACE environment)
 target_link_libraries(router PRIVATE commands types)
@@ -63,6 +62,7 @@ target_link_libraries(fs PRIVATE tools)
 target_link_libraries(memory PRIVATE notifier)
 
 target_include_directories(app PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/app)
+target_include_directories(validators PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/validators)
 target_include_directories(types INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/types)
 target_include_directories(notifier PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/notifier)
 target_include_directories(memory PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/memory)

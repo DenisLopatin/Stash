@@ -1,3 +1,6 @@
 #pragma once
 
-bool validator_general();
+#include "app.h"
+#include "routing.h"
+
+bool validator_general(int argc, const char * const argv[], Routing * routing, App app);

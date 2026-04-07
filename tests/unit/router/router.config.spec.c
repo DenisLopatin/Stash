@@ -5,6 +5,7 @@
 
 #include "cmd_config.h"
 #include "router.spec.h"
+#include "executor.h"
 
 void config_route_test_success([[maybe_unused]] void ** state) {
   auto error = "";

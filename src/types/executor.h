@@ -1,3 +1,5 @@
 #pragma once
 
-typedef int (*executor)(int, const char * const *, char **);
+#include "app.h"
+
+typedef int (*executor)(int, const char * const[], App app);

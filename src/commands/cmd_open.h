@@ -1,3 +1,5 @@
 #pragma once
 
-int cmd_open([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] char ** error);
+#include "app.h"
+
+int cmd_open(int argc, const char * const argv[], App app);

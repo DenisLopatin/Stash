@@ -5,7 +5,7 @@
 
 #include "colors.h"
 
-int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] char ** error) {
+int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] const App app) {
   const char * const message =
       ANSI_COLOR_MAGENTA "Example usage:\n\n" ANSI_COLOR_RESET
 
@@ -52,18 +52,18 @@ int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv
                          "\t\t\tstash optimize table\n"
                          "\t\tstash clean [:key] — deletes key duplicate from table\n"
                          "\t\t\tstash clean\n"
-                         "\t\t\tstash clean key\n\n"
+                         "\t\t\tstash clean [key]\n\n"
 
       ANSI_COLOR_GREEN "\tExport commands:\n" ANSI_COLOR_RESET
 
                          "\t\tstash export [table] [path] [--ext] — export table\n"
-                         "\t\t\tstash export table /home/user/filename --tar\n"
-                         "\t\t\tstash export table /home/user/filename --json\n\n"
+                         "\t\t\tstash export [table] /home/user/filename --tar\n"
+                         "\t\t\tstash export [table] /home/user/filename --json\n\n"
 
       ANSI_COLOR_GREEN "\tConfiguration commands:\n" ANSI_COLOR_RESET
 
                          "\t\tstash config [parameter] [value] — sets up personal data\n"
-                         "\t\t\tstash config name username — sets up user name\n\n"
+                         "\t\t\tstash config [name] [username] — sets up user name\n\n"
 
       ANSI_COLOR_GREEN "\tAdditionally commands:\n" ANSI_COLOR_RESET
 

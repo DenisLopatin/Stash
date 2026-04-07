@@ -4,22 +4,35 @@
 
 #include "cmd_not_found.h"
 #include "cmd_version.h"
-#include "executor.h"
 #include "routes.h"
+#include "routing.h"
 
-executor router(const int argc, const char * const argv[]) {
+Routing router(const int argc, const char * const argv[], const App app) {
+  Routing routing = {
+      .command = nullptr,
+      .message = nullptr,
+      .code = 0,
+  };
+
   if (argc == 0) {
-    return cmd_version;
+    routing.command = cmd_version;
+
+    return routing;
   }
 
   constexpr int command_position = 0;
   const char * const command = argv[command_position];
 
   for (int i = 0; i < routes_size; i++) {
-    if (strcmp(command, routes[i].route) == 0) {
-      return routes[i].executor;
+    const char * const route = routes[i].route;
+    const validator validator = routes[i].validator;
+
+    if (strcmp(command, route) == 0 && validator(argc, argv, &routing, app)) {
+      return routing;
     }
   }
 
-  return cmd_not_found;
+  routing.command = cmd_not_found;
+
+  return routing;
 }
