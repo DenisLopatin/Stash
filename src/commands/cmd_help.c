@@ -15,26 +15,30 @@ int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv
                          "\t\tstash create [table] — create new table\n"
                          "\t\tstash delete [table] — clears the table\n"
                          "\t\tstash drop [table] — drop table\n"
-                         "\t\tstash restore — restore data from history in table\n"
+                         "\t\tstash restore [table] — restore data from history in table\n"
                          "\t\tstash rename [name] — rename table\n"
                          "\t\tstash migrate [origin] [destination] — migrate table from origin to destination\n"
+                         "\t\tstash view [:table] — view current or any table\n"
+                         "\t\t\tstash view\n\n"
+                         "\t\t\tstash view [table]\n\n"
                          "\t\tstash info [:table] — get table(s) info\n"
                          "\t\t\tstash info\n"
-                         "\t\t\tstash info table\n"
-                         "\t\tstash view [:table] — view current or any table\n"
-                         "\t\t\tstash view table\n\n"
+                         "\t\t\tstash info [table]\n"
 
       ANSI_COLOR_GREEN "\tWorking with keys:\n" ANSI_COLOR_RESET
 
                          "\t\tstash get [key] — get key from table\n"
-                         "\t\tstash open [key] — open in browser or file\n"
                          "\t\tstash put [key] [value] — put value by key\n"
                          "\t\tstash remove [key] — remove key from table\n\n"
+                         "\t\tstash open [key] [:position] — open in browser\n"
+                         "\t\t\tstash open [key]\n"
+                         "\t\t\tstash open [key] [position]\n"
 
       ANSI_COLOR_GREEN "\tShow commands:\n" ANSI_COLOR_RESET
 
                          "\t\tstash show tables — show all tables\n"
                          "\t\tstash show history — show history logs\n"
+                         "\t\tstash show logs — show app logs\n"
 
       ANSI_COLOR_GREEN "\tRewind commands:\n" ANSI_COLOR_RESET
 

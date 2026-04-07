@@ -1,4 +1,7 @@
 add_library(types INTERFACE)
+add_library(validators STATIC
+        validators/validator_general.c
+        validators/validator_general.h)
 add_library(app STATIC app/app_setup.c
         app/app_exec.c
         app/app_exec.h)
