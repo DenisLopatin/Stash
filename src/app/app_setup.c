@@ -25,6 +25,7 @@ App app_setup() {
     .config = "/.config/stash/",
     .app = "/.local/share/stash/",
     .storage = "/.local/share/stash/tables/",
+    .archive = "/.local/share/stash/archive/",
   };
 
   const App app = {

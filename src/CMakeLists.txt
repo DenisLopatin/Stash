@@ -1,7 +1,15 @@
 add_library(types INTERFACE)
 add_library(validators STATIC
-        validators/validator_general.c
-        validators/validator_general.h)
+        validators/validator_use.c
+        validators/validator_create.c
+        validators/validator_delete.c
+        validators/validator_drop.c
+        validators/validator_restore.c
+        validators/validator_rename.c
+        validators/validator_view.c
+        validators/validator_migrate.c
+        validators/validator_info.c
+)
 add_library(app STATIC app/app_setup.c app/app_exec.c app/app_exec.h)
 add_library(notifier STATIC notifier/notifier.c)
 add_library(archivist STATIC archivist/json.c archivist/tar.c)
@@ -52,10 +60,10 @@ add_library(
 )
 
 target_link_libraries(app PRIVATE bootstrap router types)
-target_link_libraries(validators PRIVATE types)
+target_link_libraries(validators PRIVATE notifier types)
 target_link_libraries(commands PRIVATE types)
 target_link_libraries(types INTERFACE environment)
-target_link_libraries(router PRIVATE commands types)
+target_link_libraries(router PRIVATE commands validators types)
 target_link_libraries(bootstrap PRIVATE environment memory fs tools types)
 target_link_libraries(tools PRIVATE memory)
 target_link_libraries(fs PRIVATE tools)

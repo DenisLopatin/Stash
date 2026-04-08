@@ -6,6 +6,6 @@
 
 typedef struct {
   executor command;
-  char * const message;
+  char * message;
   uint8_t code;
 } Routing;
