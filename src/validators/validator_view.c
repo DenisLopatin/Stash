@@ -7,7 +7,7 @@
 
 bool validator_view(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc == 1) {
-    // TODO: check all tables
+    return true;
   }
 
   if (argc != 2) {
