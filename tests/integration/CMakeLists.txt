@@ -21,7 +21,6 @@ add_library(
     memory/distribute.memory.spec.c
     memory/reallocate.memory.spec.c
     memory/repay.memory.spec.c
-    memory/repayment.memory.spec.c
 )
 
 target_link_libraries(integration_tests PRIVATE bootstrap_tests fs_tests memory_tests)

@@ -55,10 +55,6 @@ add_library(
 )
 add_library(
   tools_tests
-    tools/concatenate.empty.spec.c
-    tools/concatenate.nullptr.spec.c
-    tools/concatenate.allocate.spec.c
-    tools/concatenate.basic.spec.c
     tools/nullable.nullptr.spec.c
     tools/nullable.defined.spec.c
 )

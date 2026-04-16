@@ -5,8 +5,6 @@
 #include <sysexits.h>
 
 #include "bootstrapper.h"
-#include "concatenate.h"
-#include "file.h"
 #include "nullable.h"
 #include "producer/infrastructure/producer_config.h"
 #include "producer/infrastructure/producer_history.h"
@@ -44,13 +42,16 @@ int bootstrap(const char * home, const Location location, Environment * const en
   snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, location.storage);
   snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, location.storage);
 
-  FILE * config = file(config_path, "a", error);
-  FILE * logging = file(logging_path, "a", error);
-  FILE * history = file(history_path, "a", error);
+  FILE * config = fopen(config_path, "a");
+  FILE * logging = fopen(logging_path, "a");
+  FILE * history = fopen(history_path, "a");
 
   if (nullable(3, config, logging, history)) {
-    const char * const message = "Can't open application file via initialization:";
-    *error = concatenate(error, message, config_path, logging_path, history_path);
+    const char * const message = "Can't open application file via initialization: %s, %s, %s";
+
+    if (asprintf(error, message, config_path, logging_path, history_path) == -1) {
+      return EX_OSERR;
+    }
 
     return EX_IOERR;
   }

@@ -1,14 +1,15 @@
 add_library(types INTERFACE)
-add_library(validators STATIC
-        validators/validator_use.c
-        validators/validator_create.c
-        validators/validator_delete.c
-        validators/validator_drop.c
-        validators/validator_restore.c
-        validators/validator_rename.c
-        validators/validator_view.c
-        validators/validator_migrate.c
-        validators/validator_info.c
+add_library(
+  validators STATIC
+    validators/validator_use.c
+    validators/validator_create.c
+    validators/validator_delete.c
+    validators/validator_drop.c
+    validators/validator_restore.c
+    validators/validator_rename.c
+    validators/validator_view.c
+    validators/validator_migrate.c
+    validators/validator_info.c
 )
 add_library(app STATIC app/app_setup.c app/app_exec.c app/app_exec.h)
 add_library(notifier STATIC notifier/notifier.c)
@@ -28,9 +29,9 @@ add_library(
     bootstrap/producer/tables/producer_scheme_migration.c
 )
 add_library(fs STATIC fs/file.c fs/folder.c)
-add_library(memory STATIC memory/allocate.c memory/distribute.c memory/repay.c memory/reallocate.c memory/repayment.c)
+add_library(memory STATIC memory/allocate.c memory/distribute.c memory/repay.c memory/reallocate.c)
 add_library(spellchecking STATIC spellchecking/levenshtein.c)
-add_library(tools STATIC tools/concatenate.c tools/nullable.c)
+add_library(tools STATIC tools/nullable.c)
 add_library(
   commands STATIC
     commands/cmd_clean.c
