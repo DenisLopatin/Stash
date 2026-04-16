@@ -1,16 +1,29 @@
 #include "validator_drop.h"
 
 #include <limits.h>
+#include <string.h>
 #include <unistd.h>
 
 #include "notifier.h"
 
 bool validator_drop(const int argc, const char * const argv[], Routing * const routing, const App app) {
-  if (argc != 2) {
+  if (argc == 1 || argc > 3) {
     routing->message = notifier.validator_incorrect_arguments_count.message;
     routing->code = notifier.validator_incorrect_arguments_count.code;
 
     return false;
+  }
+
+  if (argc == 3) {
+    constexpr int force_length = 7;
+    const char * const force = "--force";
+
+    if (strncmp(argv[2], force, force_length) == 0) {
+      routing->message = notifier.validator_incorrect_argument.message;
+      routing->code = notifier.validator_incorrect_argument.code;
+
+      return false;
+    }
   }
 
   char path[PATH_MAX];

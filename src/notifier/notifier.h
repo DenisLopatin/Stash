@@ -19,6 +19,7 @@ typedef struct {
   Info validator_destination_table_not_exists;
   Info validator_table_accessible_length;
   Info validator_path_accessible_length;
+  Info validator_incorrect_argument;
 } Notifier;
 
 extern const Notifier notifier;
