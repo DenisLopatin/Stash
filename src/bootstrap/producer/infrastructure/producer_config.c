@@ -5,15 +5,16 @@
 #include <sysexits.h>
 
 #include "data/config.h"
-#include "file.h"
 
 int producer_config(const char * const path, char ** error) {
-  FILE * const is_config_exists = file(path, "r", error);
+  FILE * const is_config_exists = fopen(path, "r");
 
   if (is_config_exists == nullptr) {
-    FILE * const config_file = file(path, "a+", error);
+    FILE * const config_file = fopen(path, "a+");
 
     if (config_file == nullptr) {
+      *error = "Error when creating the configuration file.";
+
       return EX_IOERR;
     }
 

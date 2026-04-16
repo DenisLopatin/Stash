@@ -28,6 +28,8 @@ Routing router(const int argc, const char * const argv[], const App app) {
     const validator validator = routes[i].validator;
 
     if (memcmp(command, route, strlen(route)) == 0 && validator(argc, argv, &routing, app)) {
+      routing.command = routes[i].executor;
+
       return routing;
     }
   }

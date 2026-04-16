@@ -4,15 +4,16 @@
 #include <sysexits.h>
 
 #include "data/storage.h"
-#include "file.h"
 
 int producer_main_migration(const char * const path, char ** error) {
-  FILE * is_main_table_exists = file(path, "r", error);
+  FILE * is_main_table_exists = fopen(path, "r");
 
   if (is_main_table_exists == nullptr) {
     FILE * const main_table_file = fopen(path, "w+b");
 
     if (main_table_file == nullptr) {
+      *error = "Can't create main table.";
+
       return EX_IOERR;
     }
 

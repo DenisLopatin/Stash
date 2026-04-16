@@ -3,15 +3,15 @@
 #include <stdio.h>
 #include <sysexits.h>
 
-#include "file.h"
-
 int producer_history(const char * const path, char ** error) {
-  FILE * const is_history_exists = file(path, "r", error);
+  FILE * const is_history_exists = fopen(path, "r");
 
   if (is_history_exists == nullptr) {
-    FILE * const history_file = file(path, "a+", error);
+    FILE * const history_file = fopen(path, "a+");
 
     if (history_file == nullptr) {
+      *error = "Error when creating the history file.";
+
       return EX_IOERR;
     }
 

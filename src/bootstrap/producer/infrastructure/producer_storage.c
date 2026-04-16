@@ -4,10 +4,8 @@
 #include <sys/stat.h>
 #include <sysexits.h>
 
-#include "folder.h"
-
 int producer_storage(const char * const path, char ** error) {
-  DIR * is_tables_dir_exists = folder(path, error);
+  DIR * is_tables_dir_exists = opendir(path);
 
   if (is_tables_dir_exists == nullptr) {
     const int status = mkdir(path, 0755);

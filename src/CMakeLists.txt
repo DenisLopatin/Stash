@@ -12,7 +12,6 @@ add_library(
     validators/validator_info.c
 )
 add_library(app STATIC app/app_setup.c app/app_exec.c app/app_exec.h)
-add_library(notifier STATIC notifier/notifier.c)
 add_library(archivist STATIC archivist/json.c archivist/tar.c)
 add_library(router STATIC router/router.c router/routes.c)
 add_library(autocomplete STATIC autocomplete/autocomplete.c)
@@ -27,11 +26,10 @@ add_library(
     bootstrap/producer/infrastructure/producer_storage.c
     bootstrap/producer/tables/producer_main_migration.c
     bootstrap/producer/tables/producer_scheme_migration.c
+    bootstrap/producer/infrastructure/producer_archive.c
 )
-add_library(fs STATIC fs/file.c fs/folder.c)
-add_library(memory STATIC memory/allocate.c memory/distribute.c memory/repay.c memory/reallocate.c)
 add_library(spellchecking STATIC spellchecking/levenshtein.c)
-add_library(tools STATIC tools/nullable.c)
+add_library(tools STATIC tools/nullable.c tools/measure.c)
 add_library(
   commands STATIC
     commands/cmd_clean.c
@@ -61,21 +59,14 @@ add_library(
 )
 
 target_link_libraries(app PRIVATE bootstrap router types)
-target_link_libraries(validators PRIVATE notifier types)
+target_link_libraries(validators PRIVATE types)
 target_link_libraries(commands PRIVATE types)
-target_link_libraries(types INTERFACE environment)
 target_link_libraries(router PRIVATE commands validators types)
-target_link_libraries(bootstrap PRIVATE environment memory fs tools types)
-target_link_libraries(tools PRIVATE memory)
-target_link_libraries(fs PRIVATE tools)
-target_link_libraries(memory PRIVATE notifier)
+target_link_libraries(bootstrap PRIVATE memory fs tools types)
 
 target_include_directories(app PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/app)
 target_include_directories(validators PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/validators)
 target_include_directories(types INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/types)
-target_include_directories(notifier PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/notifier)
-target_include_directories(memory PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/memory)
-target_include_directories(fs PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/fs)
 target_include_directories(bootstrap PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/bootstrap)
 target_include_directories(tools PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/tools)
 target_include_directories(router PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/router)

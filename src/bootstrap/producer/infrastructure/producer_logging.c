@@ -3,15 +3,15 @@
 #include <stdio.h>
 #include <sysexits.h>
 
-#include "file.h"
-
 int producer_logging(const char * const path, char ** error) {
-  FILE * const is_log_exists = file(path, "r", error);
+  FILE * const is_log_exists = fopen(path, "r");
 
   if (is_log_exists == nullptr) {
-    FILE * const log_file = file(path, "a+", error);
+    FILE * const log_file = fopen(path, "a+");
 
     if (log_file == nullptr) {
+      *error = "Error when creating the logging file.";
+
       return EX_IOERR;
     }
 

@@ -1,14 +1,13 @@
 #include "validator_migrate.h"
 
 #include <linux/limits.h>
+#include <sysexits.h>
 #include <unistd.h>
-
-#include "notifier.h"
 
 bool validator_migrate(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 3) {
-    routing->message = notifier.validator_incorrect_arguments_count.message;
-    routing->code = notifier.validator_incorrect_arguments_count.code;
+    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->code = EX_USAGE;
 
     return false;
   }
@@ -22,29 +21,22 @@ bool validator_migrate(const int argc, const char * const argv[], Routing * cons
   snprintf(new_table_path, PATH_MAX, "%s%s.db", app.location.storage, new_table);
 
   if (access(old_table_path, F_OK) != 0) {
-    routing->message = notifier.validator_origin_table_not_exists.message;
-    routing->code = notifier.validator_origin_table_not_exists.code;
+    routing->message = "The origin table is not exists.";
+    routing->code = EX_CANTCREAT;
 
     return false;
   }
 
   if (access(new_table_path, F_OK) != 0) {
-    routing->message = notifier.validator_destination_table_not_exists.message;
-    routing->code = notifier.validator_destination_table_not_exists.code;
+    routing->message = "The destination table is not exists.";
+    routing->code = EX_CANTCREAT;
 
     return false;
   }
 
-  if (access(old_table_path, R_OK) != 0) {
-    routing->message = notifier.validator_bad_permissions.message;
-    routing->code = notifier.validator_bad_permissions.code;
-
-    return false;
-  }
-
-  if (access(old_table_path, W_OK) != 0) {
-    routing->message = notifier.validator_bad_permissions.message;
-    routing->code = notifier.validator_bad_permissions.code;
+  if (access(old_table_path, R_OK) != 0 || access(old_table_path, W_OK) != 0) {
+    routing->message = "You do not have permission to manipulate this table.";
+    routing->code = EX_NOPERM;
 
     return false;
   }

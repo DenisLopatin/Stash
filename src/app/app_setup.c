@@ -1,21 +1,23 @@
 #include "app_setup.h"
 
+#include <linux/limits.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sysexits.h>
 
-#include "environment.h"
 #include "bootstrap.h"
+#include "environment.h"
 
 App app_setup() {
   const char * home = getenv("HOME");
   char * message = nullptr;
 
-  Error error = {
+  const Error error = {
     .code = EX_OK,
     .message = message,
   };
 
-  Environment environment = {
+  const Environment environment = {
     .config = nullptr,
     .history = nullptr,
     .logging = nullptr,
@@ -28,19 +30,25 @@ App app_setup() {
     .archive = "/.local/share/stash/archive/",
   };
 
-  const App app = {
+  App app = {
     .location = location,
     .environment = environment,
     .error = error,
   };
 
-  const int initialization_code = bootstrap(home, location, &environment, &message);
+  if (home == nullptr || strlen(home) >= PATH_MAX) {
+    app.error.message = "Can't get the home directory";
+    app.error.code = EX_IOERR;
+
+    return app;
+  }
+
+  const int initialization_code = bootstrap(home, location, &app.environment, &message);
 
   if (initialization_code != EX_OK) {
-    error.code = initialization_code;
-    error.message = message;
+    app.error.code = initialization_code;
+    app.error.message = message;
   }
 
   return app;
 }
-

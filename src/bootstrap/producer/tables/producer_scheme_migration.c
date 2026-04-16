@@ -2,16 +2,17 @@
 #include <sysexits.h>
 
 #include "data/storage.h"
-#include "file.h"
 #include "producer_scheme_migration.h"
 
 int producer_scheme_migration(const char * const path, char ** error) {
-  FILE * is_scheme_table_exists = file(path, "r", error);
+  FILE * is_scheme_table_exists = fopen(path, "r");
 
   if (is_scheme_table_exists == nullptr) {
     FILE * const scheme_table_file = fopen(path, "w+b");
 
     if (scheme_table_file == nullptr) {
+      *error = "Can't create scheme table.";
+
       return EX_IOERR;
     }
 

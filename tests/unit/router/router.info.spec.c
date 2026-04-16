@@ -7,11 +7,11 @@
 #include "router.spec.h"
 
 void info_route_test_success([[maybe_unused]] void ** state) {
-  auto error = "";
   constexpr int argc = 2;
   const char * const argv[100] = {"/home/user/desktop", "info"};
+  const App app = {.location = nullptr, .environment = nullptr, .error = {}};
 
-  const executor command = router(argc - 1, argv + 1, &error);
+  const Routing routing = router(argc - 1, argv + 1, app);
 
-  assert_ptr_equal(command, cmd_info);
+  assert_ptr_equal(routing.command, cmd_info);
 }

@@ -5,7 +5,9 @@
 #include <sysexits.h>
 
 #include "bootstrapper.h"
+#include "measure.h"
 #include "nullable.h"
+#include "producer/infrastructure/producer_archive.h"
 #include "producer/infrastructure/producer_config.h"
 #include "producer/infrastructure/producer_history.h"
 #include "producer/infrastructure/producer_logging.h"
@@ -28,10 +30,9 @@ int bootstrap(const char * home, const Location location, Environment * const en
   char history_path[PATH_MAX];
   char logging_path[PATH_MAX];
   char tables_path[PATH_MAX];
+  char archive_path[PATH_MAX];
   char main_table[PATH_MAX];
   char scheme_table[PATH_MAX];
-
-  // TODO: path max check
 
   snprintf(app_config_folder, PATH_MAX, "%s/%s", home, location.config);
   snprintf(app_share_folder, PATH_MAX, "%s/%s", home, location.app);
@@ -39,8 +40,16 @@ int bootstrap(const char * home, const Location location, Environment * const en
   snprintf(logging_path, PATH_MAX, "%s/%s/stash.log", home, location.app);
   snprintf(history_path, PATH_MAX, "%s/%s/.history", home, location.app);
   snprintf(tables_path, PATH_MAX, "%s/%s/", home, location.storage);
+  snprintf(archive_path, PATH_MAX, "%s/%s/", home, location.archive);
   snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, location.storage);
   snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, location.storage);
+
+  if (!measure(8, app_config_folder, app_share_folder, config_path, logging_path, history_path, tables_path,
+               archive_path, main_table, scheme_table)) {
+    *error = "The directory location is longer than the maximum possible string length.";
+
+    return EX_IOERR;
+  }
 
   FILE * config = fopen(config_path, "a");
   FILE * logging = fopen(logging_path, "a");
@@ -67,6 +76,7 @@ int bootstrap(const char * home, const Location location, Environment * const en
       {producer_logging,          logging_path     },
       {producer_history,          history_path     },
       {producer_storage,          tables_path      },
+      {producer_archive,          archive_path     },
       {producer_main_migration,   main_table       },
       {producer_scheme_migration, scheme_table     },
       nullptr
