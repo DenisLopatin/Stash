@@ -51,6 +51,25 @@ int bootstrap(const char * home, const Location location, Environment * const en
     return EX_IOERR;
   }
 
+  const Bootstrapper bootstrapper[] = {
+      {producer_root,             app_config_folder},
+      {producer_root,             app_share_folder },
+      {producer_config,           config_path      },
+      {producer_logging,          logging_path     },
+      {producer_history,          history_path     },
+      {producer_storage,          tables_path      },
+      {producer_archive,          archive_path     },
+      {producer_main_migration,   main_table       },
+      {producer_scheme_migration, scheme_table     },
+      nullptr
+  };
+
+  const int producer_code = producer(bootstrapper, error);
+
+  if (producer_code != EX_OK) {
+    return producer_code;
+  }
+
   FILE * config = fopen(config_path, "a");
   FILE * logging = fopen(logging_path, "a");
   FILE * history = fopen(history_path, "a");
@@ -69,18 +88,5 @@ int bootstrap(const char * home, const Location location, Environment * const en
   environment->logging = logging;
   environment->history = history;
 
-  const Bootstrapper bootstrapper[] = {
-      {producer_root,             app_config_folder},
-      {producer_root,             app_share_folder },
-      {producer_config,           config_path      },
-      {producer_logging,          logging_path     },
-      {producer_history,          history_path     },
-      {producer_storage,          tables_path      },
-      {producer_archive,          archive_path     },
-      {producer_main_migration,   main_table       },
-      {producer_scheme_migration, scheme_table     },
-      nullptr
-  };
-
-  return producer(bootstrapper, error);
+  return EX_OK;
 }

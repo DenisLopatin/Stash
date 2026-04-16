@@ -7,7 +7,7 @@ add_library(
     bootstrap/bootstrap.teardown.c
 )
 
-target_link_libraries(integration_tests PRIVATE bootstrap_tests fs_tests memory_tests)
-target_link_libraries(bootstrap_tests PUBLIC cmocka::cmocka bootstrap environment)
+target_link_libraries(integration_tests PRIVATE bootstrap_tests)
+target_link_libraries(bootstrap_tests PUBLIC cmocka::cmocka bootstrap types)
 
 target_include_directories(bootstrap_tests INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/bootstrap)

@@ -1,7 +1,6 @@
 #include <cmocka.h>
 #include <sys/stat.h>
 #include <sysexits.h>
-#include <unistd.h>
 
 #include "bootstrap.spec.h"
 
