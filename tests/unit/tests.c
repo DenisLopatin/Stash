@@ -6,7 +6,7 @@
 int main(void) {
   const struct CMUnitTest router_test_cases[] = {
       cmocka_unit_test(inspire_route_test_success),  cmocka_unit_test(show_route_test_success),
-      cmocka_unit_test(clean_route_test_success),    cmocka_unit_test(config_route_test_success),
+      cmocka_unit_test(search_route_test_success),   cmocka_unit_test(config_route_test_success),
       cmocka_unit_test(create_route_test_success),   cmocka_unit_test(delete_route_test_success),
       cmocka_unit_test(drop_route_test_success),     cmocka_unit_test(export_route_test_success),
       cmocka_unit_test(get_route_test_success),      cmocka_unit_test(help_route_test_success),
@@ -24,9 +24,9 @@ int main(void) {
   };
 
   const struct CMUnitTest nullable_test_cases[] = {
-    cmocka_unit_test(nullable_defined_success),
-    cmocka_unit_test(nullable_nullptr_success),
-};
+      cmocka_unit_test(nullable_defined_success),
+      cmocka_unit_test(nullable_nullptr_success),
+  };
 
   cmocka_run_group_tests_name("When the router receives the command [router]", router_test_cases, nullptr, nullptr);
   cmocka_run_group_tests_name("Routes boundary cases [router]", router_test_boundary_cases, nullptr, nullptr);

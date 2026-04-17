@@ -1,7 +1,6 @@
 add_executable(unit_tests ${CMAKE_CURRENT_SOURCE_DIR}/tests.c)
 add_library(
   router_tests
-    router/router.clean.spec.c
     router/router.config.spec.c
     router/router.create.spec.c
     router/router.delete.spec.c
@@ -19,6 +18,7 @@ add_library(
     router/router.remove.spec.c
     router/router.rename.spec.c
     router/router.restore.spec.c
+    router/router.search.spec.c
     router/router.show.spec.c
     router/router.undo.spec.c
     router/router.use.spec.c

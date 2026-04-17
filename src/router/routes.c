@@ -1,6 +1,5 @@
 #include "routes.h"
 
-#include "cmd_clean.h"
 #include "cmd_config.h"
 #include "cmd_create.h"
 #include "cmd_delete.h"
@@ -18,6 +17,7 @@
 #include "cmd_remove.h"
 #include "cmd_rename.h"
 #include "cmd_restore.h"
+#include "cmd_search.h"
 #include "cmd_show.h"
 #include "cmd_undo.h"
 #include "cmd_use.h"
@@ -48,6 +48,7 @@ const Routes routes[] = {
     {"open", cmd_open},
     {"put", cmd_put},
     {"remove", cmd_remove},
+    {"search", cmd_search},
 
     {"show", cmd_show},
 
@@ -55,7 +56,6 @@ const Routes routes[] = {
     {"undo", cmd_undo},
 
     {"optimize", cmd_optimize},
-    {"clean", cmd_clean, nullptr},
 
     {"export", cmd_export},
 

@@ -31,7 +31,6 @@ add_library(spellchecking STATIC spellchecking/levenshtein.c)
 add_library(tools STATIC tools/nullable.c tools/measure.c tools/crc32.c)
 add_library(
   commands STATIC
-    commands/cmd_clean.c
     commands/cmd_config.c
     commands/cmd_create.c
     commands/cmd_delete.c
@@ -49,6 +48,7 @@ add_library(
     commands/cmd_remove.c
     commands/cmd_rename.c
     commands/cmd_restore.c
+    commands/cmd_search.c
     commands/cmd_show.c
     commands/cmd_undo.c
     commands/cmd_use.c

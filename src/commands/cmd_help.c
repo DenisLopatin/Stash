@@ -48,27 +48,25 @@ int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv
                          "\t\t\t\tstash use bookmarks\n"
                          "\t\t\t\tstash put gh github.com/username\n"
                          "\t\t\t\tstash put mail gmail.com\n"
-                         "\t\t\t\tstash put mail outlook.live.com/mail/\n"
                          "\t\t\t\tstash put \"linked in\" https://www.linkedin.com/\n"
                          "\t\t\t\tstash get \"linked in\"\n"
                          "\t\t\t\tstash open gh\n"
-                         "\t\t\t\tstash open mail 2\n\n"
 
       ANSI_COLOR_GREEN "\tWorking with keys:\n" ANSI_COLOR_RESET
 
                          "\t\tstash get [key] — get key from the table\n"
                          "\t\tstash put [key] [value] — put value by key in the table\n"
                          "\t\tstash remove [key] — remove key from table\n\n"
-                         "\t\tstash open [key] [:position] — open a valid url key in the browser\n"
-                         "\t\t\tstash open [key] — open in the browser by displaying the resource\n"
-                         "\t\t\tstash open [key] [position] — open in the browser by position (default — first key)\n\n"
+                         "\t\tstash search [key|value] [regexp] — search substring by regexp pattern\n"
+                         "\t\t\tstash search [key] [regexp] — search substring in keys\n"
+                         "\t\t\tstash search [value] [regexp] — search substring in values\n\n"
+                         "\t\tstash open [key] — open a valid url key in the browser\n\n"
 
                          "\t\t\t\texample:\n\n"
 
                          "\t\t\t\tstash put url google.com\n"
-                         "\t\t\t\tstash put url github.com\n"
                          "\t\t\t\tstash open url\n"
-                         "\t\t\t\tstash open url 2\n\n"
+                         "\t\t\t\tstash search value /g[logo]{4}e.com$/\n\n"
 
       ANSI_COLOR_GREEN "\tShow commands:\n" ANSI_COLOR_RESET
 
@@ -86,9 +84,6 @@ int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv
                          "\t\tstash optimize [:table] — defragmentation of occupied space\n"
                          "\t\t\tstash optimize — defragmentation of all existing tables\n"
                          "\t\t\tstash optimize [table] — defragmentation of a specific table\n"
-                         "\t\tstash clean [:key] — delete all duplicate values\n"
-                         "\t\t\tstash clean\n — delete all duplicate values for all keys\n"
-                         "\t\t\tstash clean [key] — delete all duplicate values for the key\n\n"
 
       ANSI_COLOR_GREEN "\tExport commands:\n" ANSI_COLOR_RESET
 

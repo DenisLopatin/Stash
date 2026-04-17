@@ -2,7 +2,7 @@
 
 void inspire_route_test_success([[maybe_unused]] void ** state);
 void show_route_test_success([[maybe_unused]] void ** state);
-void clean_route_test_success([[maybe_unused]] void ** state);
+void search_route_test_success([[maybe_unused]] void ** state);
 void config_route_test_success([[maybe_unused]] void ** state);
 void create_route_test_success([[maybe_unused]] void ** state);
 void delete_route_test_success([[maybe_unused]] void ** state);
