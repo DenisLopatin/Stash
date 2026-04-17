@@ -17,8 +17,6 @@ int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv
                          "\t\t\tstash create [table] --varchar=64 — create a table with a value length of 40 bytes\n"
                          "\t\t\tstash create [table] --varchar=128 — create a table with a value length of 64 bytes\n"
                          "\t\t\tstash create [table] --varchar=256 — create a table with a value length of 192 bytes\n"
-                         "\t\t\tstash create [table] --varchar=512 — create a table with a value length of 448 bytes\n"
-                         "\t\t\tstash create [table] --varchar=1024 — create a table with a value length of 960 bytes\n"
                          "\t\tstash delete [table] — delete all values from the table\n"
                          "\t\tstash drop [table] [:force] — destroy the table\n"
                          "\t\t\tstash drop [table] — destroying a table with data archiving by default\n"
