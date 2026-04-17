@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <sysexits.h>
 
+#include "crc32.h"
 #include "data/storage.h"
 
 int producer_main_migration(const char * const path, char ** error) {
@@ -17,19 +18,20 @@ int producer_main_migration(const char * const path, char ** error) {
       return EX_IOERR;
     }
 
-    constexpr int key_len = 13;
-    constexpr int val_len = 47;
-    constexpr char key[key_len] = "documentation";
-    constexpr char value[val_len] = "https://github.com/DenisLopatin.github.io/stash";
+    CustomTable128Scheme main_table = {
+        .CRC32 = 0,
+        .status = 1,
+        .reserved = 0,
+        .k_len = 13,
+        .v_len = 47,
+        .key = "documentation",
+        .value = "https://github.com/DenisLopatin.github.io/stash",
+    };
 
-    const CustomTableScheme main = {.status = 1, .count = 1, .k_len = key_len, .v_len = val_len};
-    const CustomTableReverseScheme main_reverse = {.v_len = val_len, .k_len = key_len, .count = 1, .status = 1};
+    constexpr int length = sizeof(main_table) - offsetof(CustomTable128Scheme, status);
+    main_table.CRC32 = crc32(&main_table.status, length);
 
-    fwrite(&main, sizeof(main), 1, main_table_file);
-    fwrite(key, sizeof(key), 1, main_table_file);
-    fwrite(value, sizeof(value), 1, main_table_file);
-    fwrite(&main_reverse, sizeof(main_reverse), 1, main_table_file);
-
+    fwrite(&main_table, sizeof(main_table), 1, main_table_file);
     fclose(main_table_file);
 
     return EX_OK;

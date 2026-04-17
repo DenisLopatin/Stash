@@ -2,24 +2,32 @@
 
 #include <stdint.h>
 
-typedef struct [[gnu::packed]] {
+typedef struct [[gnu::packed, gnu::aligned(64)]] {
+  uint32_t CRC32;
   uint8_t status;
-  uint32_t count;
-  uint32_t k_len;
-  uint32_t v_len;
-} CustomTableScheme;
+  uint8_t reserved;
+  uint8_t k_len;
+  uint8_t v_len;
+  uint8_t key[16];
+  uint8_t value[40];
+} CustomTable64Scheme;
 
-typedef struct [[gnu::packed]] {
-  uint32_t v_len;
-  uint32_t k_len;
-  uint32_t count;
+typedef struct [[gnu::packed, gnu::aligned(64)]] {
+  uint32_t CRC32;
   uint8_t status;
-} CustomTableReverseScheme;
+  uint8_t reserved;
+  uint8_t k_len;
+  uint8_t v_len;
+  uint8_t key[56];
+  uint8_t value[64];
+} CustomTable128Scheme;
 
-typedef struct [[gnu::packed]] {
-  uint32_t length;
-  uint32_t active_records;
-  uint32_t remove_records;
-  float memory_usage;
-  uint8_t is_system;
-} SystemTableScheme;
+typedef struct [[gnu::packed, gnu::aligned(64)]] {
+  uint32_t CRC32;
+  uint8_t status;
+  uint8_t reserved;
+  uint8_t k_len;
+  uint8_t v_len;
+  uint8_t key[56];
+  uint8_t value[192];
+} CustomTable256Scheme;

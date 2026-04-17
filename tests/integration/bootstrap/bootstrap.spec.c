@@ -8,6 +8,7 @@
 
 #include "bootstrap.h"
 #include "data/config.h"
+#include "data/storage.h"
 
 void bootstrap_initialization_app_success(void ** state) {
   char * error = nullptr;
@@ -21,14 +22,12 @@ void bootstrap_initialization_app_success(void ** state) {
   char history[PATH_MAX];
   char archive[PATH_MAX];
   char main_table[PATH_MAX];
-  char scheme_table[PATH_MAX];
 
   snprintf(configuration, PATH_MAX, "%s/%s/config.ini", home, location.config);
   snprintf(logging, PATH_MAX, "%s/%s/stash.log", home, location.app);
   snprintf(history, PATH_MAX, "%s/%s/.history", home, location.app);
   snprintf(archive, PATH_MAX, "%s/%s", home, location.archive);
   snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, location.storage);
-  snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, location.storage);
 
   const int initialization_code = bootstrap(home, location, &environment, &error);
 
@@ -44,7 +43,6 @@ void bootstrap_initialization_app_success(void ** state) {
   assert_int_equal(access(history, F_OK), 0);
   assert_int_equal(access(archive, F_OK), 0);
   assert_int_equal(access(main_table, F_OK), 0);
-  assert_int_equal(access(scheme_table, F_OK), 0);
 
   char created_logging[8];
   FILE * logging_file = fopen(logging, "r");
@@ -64,7 +62,24 @@ void bootstrap_initialization_app_success(void ** state) {
 
   assert_string_equal(created_config, config);
 
+  CustomTable128Scheme table_scheme;
+  FILE * table = fopen(main_table, "r+b");
+  fread(&table_scheme, sizeof(table_scheme), 1, table);
+
+  assert_non_null(table_scheme.CRC32);
+  assert_int_equal(table_scheme.status, 1);
+  assert_int_equal(table_scheme.reserved, 0);
+  assert_int_equal(table_scheme.k_len, 13);
+  assert_int_equal(table_scheme.v_len, 47);
+  assert_string_equal((char *) table_scheme.key, "documentation");
+  assert_string_equal((char *) table_scheme.value, "https://github.com/DenisLopatin.github.io/stash");
+
   const int application_ready_code = bootstrap(home, location, &environment, &error);
 
   assert_int_equal(application_ready_code, EX_OK);
+
+  fclose(logging_file);
+  fclose(history_file);
+  fclose(configuration_file);
+  fclose(table);
 }

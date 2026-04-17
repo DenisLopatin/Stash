@@ -25,11 +25,10 @@ add_library(
     bootstrap/producer/infrastructure/producer_history.c
     bootstrap/producer/infrastructure/producer_storage.c
     bootstrap/producer/tables/producer_main_migration.c
-    bootstrap/producer/tables/producer_scheme_migration.c
     bootstrap/producer/infrastructure/producer_archive.c
 )
 add_library(spellchecking STATIC spellchecking/levenshtein.c)
-add_library(tools STATIC tools/nullable.c tools/measure.c)
+add_library(tools STATIC tools/nullable.c tools/measure.c tools/crc32.c)
 add_library(
   commands STATIC
     commands/cmd_clean.c

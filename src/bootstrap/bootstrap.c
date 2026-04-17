@@ -15,7 +15,6 @@
 #include "producer/producer.h"
 #include "producer/root/producer_root.h"
 #include "producer/tables/producer_main_migration.h"
-#include "producer/tables/producer_scheme_migration.h"
 
 int bootstrap(const char * home, const Location location, Environment * const environment, char ** error) {
   if (home == nullptr) {
@@ -32,7 +31,6 @@ int bootstrap(const char * home, const Location location, Environment * const en
   char tables_path[PATH_MAX];
   char archive_path[PATH_MAX];
   char main_table[PATH_MAX];
-  char scheme_table[PATH_MAX];
 
   snprintf(app_config_folder, PATH_MAX, "%s/%s", home, location.config);
   snprintf(app_share_folder, PATH_MAX, "%s/%s", home, location.app);
@@ -42,25 +40,23 @@ int bootstrap(const char * home, const Location location, Environment * const en
   snprintf(tables_path, PATH_MAX, "%s/%s/", home, location.storage);
   snprintf(archive_path, PATH_MAX, "%s/%s/", home, location.archive);
   snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, location.storage);
-  snprintf(scheme_table, PATH_MAX, "%s/%s/scheme.db", home, location.storage);
 
   if (!measure(8, app_config_folder, app_share_folder, config_path, logging_path, history_path, tables_path,
-               archive_path, main_table, scheme_table)) {
+               archive_path, main_table)) {
     *error = "The directory location is longer than the maximum possible string length.";
 
     return EX_IOERR;
   }
 
   const Bootstrapper bootstrapper[] = {
-      {producer_root,             app_config_folder},
-      {producer_root,             app_share_folder },
-      {producer_config,           config_path      },
-      {producer_logging,          logging_path     },
-      {producer_history,          history_path     },
-      {producer_storage,          tables_path      },
-      {producer_archive,          archive_path     },
-      {producer_main_migration,   main_table       },
-      {producer_scheme_migration, scheme_table     },
+      {producer_root,           app_config_folder},
+      {producer_root,           app_share_folder },
+      {producer_config,         config_path      },
+      {producer_logging,        logging_path     },
+      {producer_history,        history_path     },
+      {producer_storage,        tables_path      },
+      {producer_archive,        archive_path     },
+      {producer_main_migration, main_table       },
       nullptr
   };
 
