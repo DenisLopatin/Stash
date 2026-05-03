@@ -57,12 +57,16 @@ add_library(
   tools_tests
     tools/nullable.nullptr.spec.c
     tools/nullable.defined.spec.c
+    tools/ini.get.user.spec.c
+    tools/ini.get.history.spec.c
+    tools/ini.get.database.spec.c
+    tools/ini.get.tables.spec.c
 )
 
 target_link_libraries(unit_tests PRIVATE router_tests commands_test tools_tests)
 target_link_libraries(router_tests PUBLIC cmocka::cmocka router commands types)
 target_link_libraries(commands_test PUBLIC cmocka::cmocka commands types)
-target_link_libraries(tools_tests PUBLIC cmocka::cmocka tools)
+target_link_libraries(tools_tests PUBLIC cmocka::cmocka tools types)
 
 target_include_directories(unit_tests PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/router)
 target_include_directories(unit_tests PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/tools)

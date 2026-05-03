@@ -16,9 +16,9 @@
 #include "producer/root/producer_root.h"
 #include "producer/tables/producer_main_migration.h"
 
-int bootstrap(const char * home, const Location location, Environment * const environment, char ** error) {
+int bootstrap(const char * home, App * const app) {
   if (home == nullptr) {
-    *error = "Home directory doesn't exists.";
+    app->error.message = "Home directory doesn't exists.";
 
     return EX_OSFILE;
   }
@@ -32,18 +32,18 @@ int bootstrap(const char * home, const Location location, Environment * const en
   char archive_path[PATH_MAX];
   char main_table[PATH_MAX];
 
-  snprintf(app_config_folder, PATH_MAX, "%s/%s", home, location.config);
-  snprintf(app_share_folder, PATH_MAX, "%s/%s", home, location.app);
-  snprintf(config_path, PATH_MAX, "%s/%s/config.ini", home, location.config);
-  snprintf(logging_path, PATH_MAX, "%s/%s/stash.log", home, location.app);
-  snprintf(history_path, PATH_MAX, "%s/%s/.history", home, location.app);
-  snprintf(tables_path, PATH_MAX, "%s/%s/", home, location.storage);
-  snprintf(archive_path, PATH_MAX, "%s/%s/", home, location.archive);
-  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, location.storage);
+  snprintf(app_config_folder, PATH_MAX, "%s/%s", home, app->location.config);
+  snprintf(app_share_folder, PATH_MAX, "%s/%s", home, app->location.app);
+  snprintf(config_path, PATH_MAX, "%s/%s/config.ini", home, app->location.config);
+  snprintf(logging_path, PATH_MAX, "%s/%s/stash.log", home, app->location.app);
+  snprintf(history_path, PATH_MAX, "%s/%s/.history", home, app->location.app);
+  snprintf(tables_path, PATH_MAX, "%s/%s/", home, app->location.storage);
+  snprintf(archive_path, PATH_MAX, "%s/%s/", home, app->location.archive);
+  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, app->location.storage);
 
   if (!measure(8, app_config_folder, app_share_folder, config_path, logging_path, history_path, tables_path,
                archive_path, main_table)) {
-    *error = "The directory location is longer than the maximum possible string length.";
+    app->error.message = "The directory location is longer than the maximum possible string length.";
 
     return EX_IOERR;
   }
@@ -60,7 +60,7 @@ int bootstrap(const char * home, const Location location, Environment * const en
       nullptr
   };
 
-  const int producer_code = producer(bootstrapper, error);
+  const int producer_code = producer(bootstrapper, &app->error.message);
 
   if (producer_code != EX_OK) {
     return producer_code;
@@ -73,16 +73,16 @@ int bootstrap(const char * home, const Location location, Environment * const en
   if (nullable(3, config, logging, history)) {
     const char * const message = "Can't open application file via initialization: %s, %s, %s";
 
-    if (asprintf(error, message, config_path, logging_path, history_path) == -1) {
+    if (asprintf(&app->error.message, message, config_path, logging_path, history_path) == -1) {
       return EX_OSERR;
     }
 
     return EX_IOERR;
   }
 
-  environment->config = config;
-  environment->logging = logging;
-  environment->history = history;
+  app->environment.config = config;
+  app->environment.logging = logging;
+  app->environment.history = history;
 
   return EX_OK;
 }

@@ -39,7 +39,7 @@ bool validator_create(const int argc, const char * const argv[], Routing * const
     }
 
     if (numeric != 64 && numeric != 128 && numeric != 256 && numeric != 512 && numeric != 1024) {
-      routing->message = "The passed argument is incorrect: it should be numeric value like 64, 128, 256, 512, 1024.";
+      routing->message = "The passed argument is incorrect: it should be numeric value like 64, 128, 256.";
       routing->code = EX_USAGE;
 
       return false;
