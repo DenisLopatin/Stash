@@ -29,7 +29,7 @@ add_library(
     bootstrap/producer/infrastructure/producer_archive.c
 )
 add_library(spellchecking STATIC spellchecking/levenshtein.c)
-add_library(ini STATIC ini/ini_parser.c ini/ini_set.c ini/ini_get.c)
+add_library(ini STATIC ini/ini_parser.c ini/ini_set.c)
 add_library(tools STATIC tools/nullable.c tools/measure.c tools/crc32.c)
 add_library(
   commands STATIC

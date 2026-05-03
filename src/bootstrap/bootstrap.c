@@ -88,12 +88,6 @@ int bootstrap(const char * home, App * const app) {
   const int ini_initialize_code = ini_parser(app);
 
   if (ini_initialize_code != EX_OK) {
-    const char * const message = "Can't initialization ini file by path: %s";
-
-    if (asprintf(&app->error.message, message, config_path) == -1) {
-      return EX_OSERR;
-    }
-
     return EX_IOERR;
   }
 
