@@ -7,7 +7,6 @@
 
 #include "bootstrap.h"
 #include "environment.h"
-#include "ini.h"
 
 App app_setup() {
   const char * home = getenv("HOME");
@@ -30,21 +29,9 @@ App app_setup() {
     .archive = "/.local/share/stash/archive/",
   };
 
-  const Ini ini = {
-    .user_name = "Guest",
-    .history_enable = "enable",
-    .history_max_commands = 500,
-    .database_max_tables = 10,
-    .tables_current = "main",
-    .tables_max_size = "10MiB",
-    .location_config_path = "/.config/stash/",
-    .location_storage_path = "/.local/share/stash/",
-  };
-
   App app = {
     .location = location,
     .environment = environment,
-    .ini = ini,
     .error = error,
   };
 

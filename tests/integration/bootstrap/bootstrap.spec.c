@@ -76,15 +76,6 @@ void bootstrap_initialization_app_success(void ** state) {
 
   assert_int_equal(application_ready_code, EX_OK);
 
-  assert_string_equal("Guest", app->ini.user_name);
-  assert_string_equal("enable", app->ini.history_enable);
-  assert_int_equal(500, app->ini.history_max_commands);
-  assert_int_equal(10, app->ini.database_max_tables);
-  assert_string_equal("main", app->ini.tables_current);
-  assert_string_equal("10MiB", app->ini.tables_max_size);
-  assert_string_equal("/.config/stash/", app->ini.location_config_path);
-  assert_string_equal("/.local/share/stash/", app->ini.location_storage_path);
-
   fclose(logging_file);
   fclose(history_file);
   fclose(configuration_file);

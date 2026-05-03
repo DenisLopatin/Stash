@@ -6,6 +6,10 @@
     {
       "name": "cmocka",
       "version>=": "2.0.2"
+    },
+    {
+      "name": "iniparser",
+      "version>=": "4.2.6"
     }
   ]
 }

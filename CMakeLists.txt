@@ -18,6 +18,8 @@ if (DCMAKE_BUILD_TYPE STREQUAL "Debug")
   add_link_options(-fsanitize=address)
 endif()
 
+find_package(iniparser CONFIG REQUIRED)
+
 add_executable(stash src/stash.c)
 
 add_subdirectory(src)
