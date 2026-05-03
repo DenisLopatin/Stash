@@ -29,7 +29,8 @@ add_library(
     bootstrap/producer/infrastructure/producer_archive.c
 )
 add_library(spellchecking STATIC spellchecking/levenshtein.c)
-add_library(tools STATIC tools/nullable.c tools/measure.c tools/crc32.c tools/ini_get.c)
+add_library(ini STATIC ini/ini_parser.c ini/ini_set.c ini/ini_get.c)
+add_library(tools STATIC tools/nullable.c tools/measure.c tools/crc32.c)
 add_library(
   commands STATIC
     commands/cmd_config.c
@@ -62,11 +63,13 @@ target_link_libraries(app PRIVATE bootstrap router types)
 target_link_libraries(validators PRIVATE types)
 target_link_libraries(commands PRIVATE types)
 target_link_libraries(router PRIVATE commands validators types)
-target_link_libraries(bootstrap PRIVATE tools types)
+target_link_libraries(bootstrap PRIVATE ini tools types)
 target_link_libraries(tools PRIVATE bootstrap types)
+target_link_libraries(ini PRIVATE types)
 
 target_include_directories(app PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/app)
 target_include_directories(validators PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/validators)
+target_include_directories(ini INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/ini)
 target_include_directories(types INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/types)
 target_include_directories(bootstrap PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/bootstrap)
 target_include_directories(tools PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/tools)

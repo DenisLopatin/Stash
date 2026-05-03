@@ -11,11 +11,10 @@
 
 App app_setup() {
   const char * home = getenv("HOME");
-  char * message = nullptr;
 
   const Error error = {
     .code = EX_OK,
-    .message = message,
+    .message = nullptr,
   };
 
   const Environment environment = {
@@ -36,7 +35,7 @@ App app_setup() {
     .history_enable = "enable",
     .history_max_commands = 500,
     .database_max_tables = 10,
-    .tales_current = "main",
+    .tables_current = "main",
     .tables_max_size = "10MiB",
     .location_config_path = "/.config/stash/",
     .location_storage_path = "/.local/share/stash/",
@@ -60,7 +59,6 @@ App app_setup() {
 
   if (initialization_code != EX_OK) {
     app.error.code = initialization_code;
-    app.error.message = message;
   }
 
   return app;

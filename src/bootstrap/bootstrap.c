@@ -5,6 +5,7 @@
 #include <sysexits.h>
 
 #include "bootstrapper.h"
+#include "ini_parser.h"
 #include "measure.h"
 #include "nullable.h"
 #include "producer/infrastructure/producer_archive.h"
@@ -83,6 +84,18 @@ int bootstrap(const char * home, App * const app) {
   app->environment.config = config;
   app->environment.logging = logging;
   app->environment.history = history;
+
+  const int ini_initialize_code = ini_parser(app);
+
+  if (ini_initialize_code != EX_OK) {
+    const char * const message = "Can't initialization ini file by path: %s";
+
+    if (asprintf(&app->error.message, message, config_path) == -1) {
+      return EX_OSERR;
+    }
+
+    return EX_IOERR;
+  }
 
   return EX_OK;
 }

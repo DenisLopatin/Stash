@@ -1,9 +1,9 @@
 #include <cmocka.h>
 #include <sysexits.h>
 
+#include "../../../src/ini/ini_get.h"
 #include "app.h"
 #include "ini.spec.h"
-#include "ini_get.h"
 
 void ini_get_directive_user_success([[maybe_unused]] char ** state) {
   const char * value = nullptr;
