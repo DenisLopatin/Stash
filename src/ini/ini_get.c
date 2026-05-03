@@ -1,4 +1,4 @@
-#include "../tools/ini_get.h"
+#include "ini_get.h"
 
 #include <stdio.h>
 #include <string.h>

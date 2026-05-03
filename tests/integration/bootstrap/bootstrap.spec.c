@@ -13,9 +13,7 @@
 void bootstrap_initialization_app_success(void ** state) {
   char * error = nullptr;
   const char * home = "app";
-  const auto date = (TestData *)*state;
-  const Location location = date->location;
-  Environment environment = date->environment;
+  const auto app = (App *)*state;
 
   char configuration[PATH_MAX];
   char logging[PATH_MAX];
@@ -23,20 +21,20 @@ void bootstrap_initialization_app_success(void ** state) {
   char archive[PATH_MAX];
   char main_table[PATH_MAX];
 
-  snprintf(configuration, PATH_MAX, "%s/%s/config.ini", home, location.config);
-  snprintf(logging, PATH_MAX, "%s/%s/stash.log", home, location.app);
-  snprintf(history, PATH_MAX, "%s/%s/.history", home, location.app);
-  snprintf(archive, PATH_MAX, "%s/%s", home, location.archive);
-  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, location.storage);
+  snprintf(configuration, PATH_MAX, "%s/%s/config.ini", home, app->location.config);
+  snprintf(logging, PATH_MAX, "%s/%s/stash.log", home, app->location.app);
+  snprintf(history, PATH_MAX, "%s/%s/.history", home, app->location.app);
+  snprintf(archive, PATH_MAX, "%s/%s", home, app->location.archive);
+  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, app->location.storage);
 
-  const int initialization_code = bootstrap(home, location, &environment, &error);
+  const int initialization_code = bootstrap(home, app);
 
   assert_null(error);
   assert_int_equal(initialization_code, 0);
 
-  assert_non_null(environment.config);
-  assert_non_null(environment.history);
-  assert_non_null(environment.logging);
+  assert_non_null(app->environment.config);
+  assert_non_null(app->environment.history);
+  assert_non_null(app->environment.logging);
 
   assert_int_equal(access(configuration, F_OK), 0);
   assert_int_equal(access(logging, F_OK), 0);
@@ -74,9 +72,18 @@ void bootstrap_initialization_app_success(void ** state) {
   assert_string_equal((char *) table_scheme.key, "documentation");
   assert_string_equal((char *) table_scheme.value, "https://github.com/DenisLopatin.github.io/stash");
 
-  const int application_ready_code = bootstrap(home, location, &environment, &error);
+  const int application_ready_code = bootstrap(home, app);
 
   assert_int_equal(application_ready_code, EX_OK);
+
+  assert_string_equal("Guest", app->ini.user_name);
+  assert_string_equal("enable", app->ini.history_enable);
+  assert_int_equal(500, app->ini.history_max_commands);
+  assert_int_equal(10, app->ini.database_max_tables);
+  assert_string_equal("main", app->ini.tables_current);
+  assert_string_equal("10MiB", app->ini.tables_max_size);
+  assert_string_equal("/.config/stash/", app->ini.location_config_path);
+  assert_string_equal("/.local/share/stash/", app->ini.location_storage_path);
 
   fclose(logging_file);
   fclose(history_file);
