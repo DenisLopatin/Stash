@@ -6,6 +6,10 @@
 
 bool validator_info(const int argc, [[maybe_unused]] const char * const argv[], Routing * const routing,
                     [[maybe_unused]] const App app) {
+  if (argc == 1) {
+    return true;
+  }
+
   if (argc > 2) {
     routing->message = "Incorrect number of arguments passed for the command.";
     routing->code = EX_USAGE;
@@ -13,18 +17,16 @@ bool validator_info(const int argc, [[maybe_unused]] const char * const argv[], 
     return false;
   }
 
-  if (argc == 2) {
-    char path[PATH_MAX];
-    const char * const table = argv[1];
+  char path[PATH_MAX];
+  const char * const table = argv[1];
 
-    snprintf(path, PATH_MAX, "%s%s.db", app.location.storage, table);
+  snprintf(path, PATH_MAX, "%s%s.db", app.location.storage, table);
 
-    if (access(table, F_OK) != 0) {
-      routing->message = "The table is not exists.";
-      routing->code = EX_CANTCREAT;
+  if (access(table, F_OK) != 0) {
+    routing->message = "The table is not exists.";
+    routing->code = EX_CANTCREAT;
 
-      return false;
-    }
+    return false;
   }
 
   return true;

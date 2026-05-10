@@ -14,6 +14,7 @@ int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv
                          "\t\tstash use [table] — select a table\n"
                          "\t\tstash create [table] [:varchar] — create a new table\n"
                          "\t\t\tstash create [table] — create a table with a value length of 64 bytes by default\n"
+                         "\t\t\tstash create [table] --varchar=0 — create key only table withaut any value\n"
                          "\t\t\tstash create [table] --varchar=64 — create a table with a value length of 40 bytes\n"
                          "\t\t\tstash create [table] --varchar=128 — create a table with a value length of 64 bytes\n"
                          "\t\t\tstash create [table] --varchar=256 — create a table with a value length of 192 bytes\n"

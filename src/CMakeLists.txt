@@ -59,10 +59,10 @@ add_library(
 )
 
 target_link_libraries(app PRIVATE bootstrap router types)
-target_link_libraries(validators PRIVATE types)
+target_link_libraries(validators PRIVATE iniparser-static bootstrap tools types)
 target_link_libraries(commands PRIVATE types)
 target_link_libraries(router PRIVATE commands validators types)
-target_link_libraries(bootstrap PRIVATE iniparser-static tools types)
+target_link_libraries(bootstrap PRIVATE tools types)
 target_link_libraries(tools PRIVATE bootstrap types)
 
 target_include_directories(app PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/app)

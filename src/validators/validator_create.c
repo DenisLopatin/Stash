@@ -17,11 +17,11 @@ bool validator_create(const int argc, const char * const argv[], Routing * const
   if (argc == 3) {
     constexpr int varchar_length = 8;
 
-    const char * varchar_arg = argv[2];
+    const char * varchar_size = argv[2];
     const char * varchar = "varchar=";
-    const char * value = varchar_arg + varchar_length;
+    const char * value = varchar_size + varchar_length;
 
-    if (strncmp(varchar_arg, varchar, varchar_length) == 0) {
+    if (strncmp(varchar_size, varchar, varchar_length) == 0) {
       routing->message = "The passed argument is incorrect: it should be `varchar=[size]`.";
       routing->code = EX_USAGE;
 
@@ -38,7 +38,7 @@ bool validator_create(const int argc, const char * const argv[], Routing * const
       return false;
     }
 
-    if (numeric != 64 && numeric != 128 && numeric != 256 && numeric != 512 && numeric != 1024) {
+    if (numeric != 64 && numeric != 128 && numeric != 256) {
       routing->message = "The passed argument is incorrect: it should be numeric value like 64, 128, 256.";
       routing->code = EX_USAGE;
 
