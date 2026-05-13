@@ -6,7 +6,7 @@
 
 #include "crc32.h"
 #include "data/storage.h"
-#include "is_url.h"
+#include "resursable.h"
 
 bool validator_open(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 2) {
