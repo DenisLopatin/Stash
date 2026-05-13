@@ -20,8 +20,10 @@ add_library(
     validators/validator_undo.c
         validators/validator_optimize.c
         validators/validator_optimize.h
-        validators/validator_export.cpp
+        validators/validator_export.c
         validators/validator_export.h
+        validators/validator_config.c
+        validators/validator_config.h
 )
 add_library(app STATIC app/app_setup.c app/app_exec.c app/app_exec.h)
 add_library(archivist STATIC archivist/json.c archivist/tar.c)
