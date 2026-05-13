@@ -11,6 +11,10 @@ add_library(
     validators/validator_migrate.c
     validators/validator_info.c
     validators/validators_get.c
+    validators/validator_put.c
+    validators/validator_remove.c
+    validators/validator_search.c
+    validators/validator_open.c
 )
 add_library(app STATIC app/app_setup.c app/app_exec.c app/app_exec.h)
 add_library(archivist STATIC archivist/json.c archivist/tar.c)

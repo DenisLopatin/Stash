@@ -74,7 +74,7 @@ bool validators_get(const int argc, const char * const argv[], Routing * routing
   const int key_length = table_header_scheme.key_length;
 
   if (strlen(key) > key_length) {
-    routing->message = "Maximum allowed key length is 64 bytes.";
+    routing->message = "The maximum key length for this table has been exceeded.";
     routing->code = EX_USAGE;
 
     fclose(storage);

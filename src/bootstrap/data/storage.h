@@ -6,8 +6,8 @@ typedef struct [[gnu::packed, gnu::aligned(16)]] {
   uint32_t CRC32;
   uint32_t reserved;
   uint8_t is_protected;
-  uint8_t table_size;
   uint8_t key_length;
+  uint8_t value_length;
   uint8_t memory_usage;
   uint16_t active_records;
   uint16_t remove_records;
