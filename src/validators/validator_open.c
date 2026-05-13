@@ -85,7 +85,7 @@ bool validator_open(const int argc, const char * const argv[], Routing * const r
     return false;
   }
 
-  if (value_length == 0 && !is_url(key)) {
+  if (value_length == 0 && !resursable(key)) {
     routing->message = "The key is not a valid url.";
     routing->code = EX_USAGE;
 

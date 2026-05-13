@@ -2,7 +2,7 @@
 
 #include "resursable.h"
 
-bool is_url(const char * url) {
+bool resursable(const char * url) {
   constexpr int protocol_length = 7;
   constexpr int secure_protocol_length = 8;
   constexpr int min_first_level_domain_length = 2;

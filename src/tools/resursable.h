@@ -1,3 +1,3 @@
 #pragma once
 
-bool is_url(const char * url);
+bool resursable(const char * url);
