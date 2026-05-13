@@ -6,6 +6,7 @@
 
 #include "crc32.h"
 #include "data/storage.h"
+#include "is_url.h"
 
 bool validator_open(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 2) {
@@ -72,9 +73,20 @@ bool validator_open(const int argc, const char * const argv[], Routing * const r
   }
 
   const int key_length = table_header_scheme.key_length;
+  const int value_length = table_header_scheme.value_length;
 
-  if (strlen(key) > key_length) {
+  if (strlen(key) > table_header_scheme.key_length) {
     routing->message = "The maximum key length for this table has been exceeded.";
+    routing->code = EX_USAGE;
+
+    fclose(storage);
+    iniparser_freedict(ini);
+
+    return false;
+  }
+
+  if (value_length == 0 && !is_url(key)) {
+    routing->message = "The key is not a valid url.";
     routing->code = EX_USAGE;
 
     fclose(storage);

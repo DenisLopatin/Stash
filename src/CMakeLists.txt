@@ -33,7 +33,9 @@ add_library(
     bootstrap/producer/infrastructure/producer_archive.c
 )
 add_library(spellchecking STATIC spellchecking/levenshtein.c)
-add_library(tools STATIC tools/nullable.c tools/measure.c tools/crc32.c)
+add_library(tools STATIC tools/nullable.c tools/measure.c tools/crc32.c
+        tools/is_url.c
+        tools/is_url.h)
 add_library(
   commands STATIC
     commands/cmd_config.c
