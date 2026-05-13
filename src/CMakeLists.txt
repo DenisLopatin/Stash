@@ -24,6 +24,12 @@ add_library(
         validators/validator_export.h
         validators/validator_config.c
         validators/validator_config.h
+        validators/validator_help.c
+        validators/validator_help.h
+        validators/validator_version.c
+        validators/validator_version.h
+        validators/validator_inspire.c
+        validators/validator_inspire.h
 )
 add_library(app STATIC app/app_setup.c app/app_exec.c app/app_exec.h)
 add_library(archivist STATIC archivist/json.c archivist/tar.c)
