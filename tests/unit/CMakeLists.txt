@@ -34,9 +34,9 @@ add_library(
     tools/measure.success.spec.c
     tools/measure.failed.spec.c
     tools/measure.nullptr.spec.c
-        tools/resursable.success.spec.c
-        tools/resursable.failed.spec.c
-        tools/resursable.nullptr.spec.c
+    tools/resursable.success.spec.c
+    tools/resursable.failed.spec.c
+    tools/resursable.nullptr.spec.c
 )
 
 target_link_libraries(unit_tests PRIVATE router_tests tools_tests)
