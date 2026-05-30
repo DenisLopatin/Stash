@@ -1,5 +1,6 @@
 #include <cmocka.h>
 
+#include "measure.spec.h"
 #include "nullable.spec.h"
 #include "router.spec.h"
 
@@ -28,10 +29,17 @@ int main(void) {
       cmocka_unit_test(nullable_nullptr_success),
   };
 
+  const struct CMUnitTest measure_test_cases[] = {
+    cmocka_unit_test(measure_success),
+    cmocka_unit_test(measure_failed),
+    cmocka_unit_test(measure_nullptr),
+};
+
   cmocka_run_group_tests_name("When the router receives the command [router]", router_test_cases, nullptr, nullptr);
   cmocka_run_group_tests_name("Routes boundary cases [router]", router_test_boundary_cases, nullptr, nullptr);
 
   cmocka_run_group_tests_name("When nullable util check pointers [tools]", nullable_test_cases, nullptr, nullptr);
+  cmocka_run_group_tests_name("When measure util check path [tools]", measure_test_cases, nullptr, nullptr);
 
   return 0;
 }
