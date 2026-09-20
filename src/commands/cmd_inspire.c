@@ -9,7 +9,7 @@ int cmd_inspire([[maybe_unused]] int argc, [[maybe_unused]] const char * const a
   const char * const quotes[size] = {
       "What is love? A madness most discreet, a choking gall and a preserving sweet.",
       "Circumstances make men just as much as men make circumstances.",
-      "We suffer more often in imagination than in reality. © Seneca",
+      "We suffer more often in imagination than in reality.",
       "To play by the rules in a world where no one follows them is madness.",
       "What does not kill us makes us stronger.",
       "Kill a butterfly, you're a villain; kill a cockroach, you're a hero. Morality is subject to aesthetics.",

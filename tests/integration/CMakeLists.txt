@@ -8,8 +8,7 @@ add_library(
 )
 
 add_library(
-  commands_test
-    commands/command.clean.spec.c
+  commands_tests
     commands/command.config.spec.c
     commands/command.create.spec.c
     commands/command.delete.spec.c
@@ -34,8 +33,35 @@ add_library(
     commands/command.view.spec.c
 )
 
-target_link_libraries(integration_tests PRIVATE bootstrap_tests commands_test)
+add_library(
+  validators_tests
+    validators/validator.config.spec.c
+    validators/validator.create.spec.c
+    validators/validator.delete.spec.c
+    validators/validator.drop.spec.c
+    validators/validator.export.spec.c
+    validators/validator.get.spec.c
+    validators/validator.help.spec.c
+    validators/validator.info.spec.c
+    validators/validator.inspire.spec.c
+    validators/validator.migrate.spec.c
+    validators/validator.nullable.spec.c
+    validators/validator.optimize.spec.c
+    validators/validator.put.spec.c
+    validators/validator.redo.spec.c
+    validators/validator.remove.spec.c
+    validators/validator.rename.spec.c
+    validators/validator.restore.spec.c
+    validators/validator.show.spec.c
+    validators/validator.undo.spec.c
+    validators/validator.use.spec.c
+    validators/validator.version.spec.c
+    validators/validator.view.spec.c
+)
+
+target_link_libraries(integration_tests PRIVATE bootstrap_tests commands_tests validators_tests)
 target_link_libraries(bootstrap_tests PUBLIC cmocka::cmocka bootstrap types)
-target_link_libraries(commands_test PUBLIC cmocka::cmocka commands types)
+target_link_libraries(commands_tests PUBLIC cmocka::cmocka commands types)
+target_link_libraries(validators_tests PUBLIC cmocka::cmocka validators types)
 
 target_include_directories(bootstrap_tests INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/bootstrap)

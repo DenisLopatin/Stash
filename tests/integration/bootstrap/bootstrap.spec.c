@@ -60,8 +60,20 @@ void bootstrap_initialization_app_success(void ** state) {
 
   assert_string_equal(created_config, config);
 
-  CustomTable128Scheme table_scheme;
+  TableHeaderScheme table_header_scheme;
   FILE * table = fopen(main_table, "r+b");
+  fread(&table_header_scheme, sizeof(table_header_scheme), 1, table);
+
+  assert_non_null(table_header_scheme.CRC32);
+  assert_int_equal(table_header_scheme.reserved, 0);
+  assert_int_equal(table_header_scheme.is_protected, 1);
+  assert_int_equal(table_header_scheme.key_length, 56);
+  assert_int_equal(table_header_scheme.value_length, 64);
+  assert_int_equal(table_header_scheme.memory_usage, 16);
+  assert_int_equal(table_header_scheme.active_records, 1);
+  assert_int_equal(table_header_scheme.remove_records, 0);
+
+  Table128Scheme table_scheme;
   fread(&table_scheme, sizeof(table_scheme), 1, table);
 
   assert_non_null(table_scheme.CRC32);
