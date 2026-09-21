@@ -37,11 +37,13 @@ bool validator_config(const int argc, const char * const argv[], Routing * const
     char * end_ptr;
     const long numeric = strtol(value, &end_ptr, 10);
 
-    if (numeric > -1) {
+    if (numeric > -1 && numeric < 100000) {
       return true;
     }
 
-    routing->message = "Incorrect `history` argument has been passed. Expected `enable`, `disable` or numeric value";
+    routing->message =
+        "Incorrect `history` argument has been passed. Expected `enable`, `disable` or numeric value"
+        "less than 100000";
     routing->code = EX_USAGE;
 
     return false;
@@ -51,7 +53,7 @@ bool validator_config(const int argc, const char * const argv[], Routing * const
     char * end_ptr;
     const long numeric = strtol(value, &end_ptr, 10);
 
-    if (numeric > 0 && numeric < 100) {
+    if (numeric <= 0 || numeric > 100) {
       routing->message = "The maximum size of tables is 100MiB, and the maximum number of tables is 100.";
       routing->code = EX_USAGE;
 

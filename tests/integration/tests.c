@@ -12,10 +12,19 @@ int main() {
 
   const struct CMUnitTest validators_success_test_cases[] = {
       cmocka_unit_test(validator_config_name_success_test),
+      cmocka_unit_test(validator_config_history_enable_success_test),
+      cmocka_unit_test(validator_config_history_disable_success_test),
+      cmocka_unit_test(validator_config_history_limit_success_test),
+      cmocka_unit_test(validator_config_tables_limit_success_test),
+      cmocka_unit_test(validator_config_tables_size_success_test),
   };
 
   const struct CMUnitTest validators_failed_test_cases[] = {
       cmocka_unit_test(validator_config_name_failed_test),
+      cmocka_unit_test(validator_config_history_limit_failed_test),
+      cmocka_unit_test(validator_config_tables_limit_failed_test),
+      cmocka_unit_test(validator_config_tables_size_failed_test),
+      cmocka_unit_test(validator_config_main_failed_test),
   };
 
   cmocka_run_group_tests_name("When initialization app", bootstrap_test_cases, bootstrap_setup, bootstrap_teardown);
