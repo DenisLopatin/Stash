@@ -53,6 +53,10 @@ int bootstrap_setup(void ** state) {
     return EX_IOERR;
   }
 
+  if (mkdir("app/.local/share/stash/tables", 0755) != 0) {
+    return EX_IOERR;
+  }
+
   *state = &app;
 
   return EX_OK;

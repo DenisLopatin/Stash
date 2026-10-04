@@ -1,8 +1,10 @@
 #include "validator_config.h"
 
+#include <linux/limits.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sysexits.h>
+#include <unistd.h>
 
 bool validator_config(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 3) {
@@ -37,13 +39,13 @@ bool validator_config(const int argc, const char * const argv[], Routing * const
     char * end_ptr;
     const long numeric = strtol(value, &end_ptr, 10);
 
-    if (numeric > -1 && numeric < 100000) {
+    if (numeric > 0 && numeric < 100000) {
       return true;
     }
 
     routing->message =
         "Incorrect `history` argument has been passed. Expected `enable`, `disable` or numeric value"
-        "less than 100000";
+        "greater than 0 and less than 100000";
     routing->code = EX_USAGE;
 
     return false;
@@ -78,7 +80,7 @@ bool validator_config(const int argc, const char * const argv[], Routing * const
     constexpr int max_table_name = 255;
     char table[max_table_name];
 
-    snprintf(table, max_table_name, "%s%s.db", app.location.storage, value);
+    snprintf(table, max_table_name, "%s/%s.db", app.location.storage, value);
 
     FILE * storage = fopen(table, "r");
 
