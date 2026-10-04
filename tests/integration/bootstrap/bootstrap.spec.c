@@ -21,17 +21,13 @@ void bootstrap_initialization_app_success(void ** state) {
   char archive[PATH_MAX];
   char main_table[PATH_MAX];
 
-  snprintf(configuration, PATH_MAX, "%s/%s/config.ini", home, app->location.config);
+  snprintf(configuration, PATH_MAX, "%s/%s/stash.ini", home, app->location.config);
   snprintf(logging, PATH_MAX, "%s/%s/stash.log", home, app->location.app);
   snprintf(history, PATH_MAX, "%s/%s/.history", home, app->location.app);
   snprintf(archive, PATH_MAX, "%s/%s", home, app->location.archive);
   snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, app->location.storage);
 
-  const int initialization_code = bootstrap(home, app);
-
   assert_null(error);
-  assert_int_equal(initialization_code, 0);
-
   assert_non_null(app->environment.config);
   assert_non_null(app->environment.history);
   assert_non_null(app->environment.logging);
@@ -42,22 +38,26 @@ void bootstrap_initialization_app_success(void ** state) {
   assert_int_equal(access(archive, F_OK), 0);
   assert_int_equal(access(main_table, F_OK), 0);
 
-  char created_logging[8];
+  char created_logging[16];
   FILE * logging_file = fopen(logging, "r");
-  fread(created_logging, sizeof(config), 1, logging_file);
+  fread(created_logging, 1, sizeof(created_logging) - 1, logging_file);
 
+  assert_non_null(logging_file);
   assert_string_equal(created_logging, "");
 
-  char created_history[8];
+  char created_history[16];
   FILE * history_file = fopen(history, "r");
-  fread(created_history, sizeof(config), 1, history_file);
+  fread(created_history, 1, sizeof(created_history) - 1, history_file);
 
+  assert_non_null(history_file);
   assert_string_equal(created_history, "");
 
-  char created_config[sizeof(config)];
+  char created_config[sizeof(config) + 1];
   FILE * configuration_file = fopen(configuration, "r");
-  fread(created_config, sizeof(config), 1, configuration_file);
+  const size_t config_read = fread(created_config, 1, sizeof(config), configuration_file);
+  created_config[config_read] = '\0';
 
+  assert_non_null(configuration_file);
   assert_string_equal(created_config, config);
 
   TableHeaderScheme table_header_scheme;

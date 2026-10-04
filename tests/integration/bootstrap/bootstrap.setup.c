@@ -1,3 +1,6 @@
+#include "bootstrap.h"
+
+#include <fcntl.h>
 #include <sys/stat.h>
 #include <sysexits.h>
 
@@ -55,6 +58,18 @@ int bootstrap_setup(void ** state) {
 
   if (mkdir("app/.local/share/stash/tables", 0755) != 0) {
     return EX_IOERR;
+  }
+
+  if (mkdir("app/.local/share/stash/tables/dummy.db", 0644) != 0) {
+    return EX_IOERR;
+  }
+
+  creat("app/.local/share/stash/tables/dummy.db", S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+
+  const int initialization_code = bootstrap("app", &app);
+
+  if (initialization_code != 0) {
+    return EX_USAGE;
   }
 
   *state = &app;

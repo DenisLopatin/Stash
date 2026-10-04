@@ -34,7 +34,7 @@ int bootstrap(const char * home, App * const app) {
 
   snprintf(app_config_folder, PATH_MAX, "%s/%s", home, app->location.config);
   snprintf(app_share_folder, PATH_MAX, "%s/%s", home, app->location.app);
-  snprintf(config_path, PATH_MAX, "%s/%s/config.ini", home, app->location.config);
+  snprintf(config_path, PATH_MAX, "%s/%s/stash.ini", home, app->location.config);
   snprintf(logging_path, PATH_MAX, "%s/%s/stash.log", home, app->location.app);
   snprintf(history_path, PATH_MAX, "%s/%s/.history", home, app->location.app);
   snprintf(tables_path, PATH_MAX, "%s/%s/", home, app->location.storage);
@@ -49,14 +49,14 @@ int bootstrap(const char * home, App * const app) {
   }
 
   const Bootstrapper bootstrapper[] = {
-      {producer_root,           app_config_folder},
-      {producer_root,           app_share_folder },
-      {producer_config,         config_path      },
-      {producer_logging,        logging_path     },
-      {producer_history,        history_path     },
-      {producer_storage,        tables_path      },
-      {producer_archive,        archive_path     },
-      {producer_main_migration, main_table       },
+      {.loader.builder = producer_root,           .loader.resource = app_config_folder},
+      {.loader.builder = producer_root,           .loader.resource = app_share_folder },
+      {.loader.builder = producer_config,         .loader.resource = config_path      },
+      {.loader.builder = producer_logging,        .loader.resource = logging_path     },
+      {.loader.builder = producer_history,        .loader.resource = history_path     },
+      {.loader.builder = producer_storage,        .loader.resource = tables_path      },
+      {.loader.builder = producer_archive,        .loader.resource = archive_path     },
+      {.loader.builder = producer_main_migration, .loader.resource = main_table       },
       nullptr
   };
 

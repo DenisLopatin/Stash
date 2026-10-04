@@ -24,6 +24,8 @@ int main() {
       cmocka_unit_test(validator_create_table_varchar_64_success_test),
       cmocka_unit_test(validator_create_table_varchar_128_success_test),
       cmocka_unit_test(validator_create_table_varchar_256_success_test),
+
+      cmocka_unit_test(validator_delete_table_success_test),
   };
 
   const struct CMUnitTest validators_failed_test_cases[] = {
@@ -40,6 +42,8 @@ int main() {
       cmocka_unit_test(validator_create_table_varchar_64_failed_test),
       cmocka_unit_test(validator_create_table_varchar_128_failed_test),
       cmocka_unit_test(validator_create_table_varchar_256_failed_test),
+
+      cmocka_unit_test(validator_delete_table_failed_test),
   };
 
   cmocka_run_group_tests_name("When initialization app", bootstrap_test_cases, bootstrap_setup, bootstrap_teardown);

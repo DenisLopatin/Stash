@@ -26,4 +26,7 @@ void validator_create_table_varchar_128_failed_test(void ** state);
 void validator_create_table_varchar_256_success_test(void ** state);
 void validator_create_table_varchar_256_failed_test(void ** state);
 
+void validator_delete_table_success_test(void ** state);
+void validator_delete_table_failed_test(void ** state);
+
 

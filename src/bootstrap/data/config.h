@@ -1,6 +1,6 @@
 #pragma once
 
-constexpr char config[200] =
+constexpr char config[] =
     "[User]\n"
     "name=Guest\n\n"
     "[History]\n"
@@ -10,6 +10,7 @@ constexpr char config[200] =
     "max_tables=10\n\n"
     "[Tables]\n"
     "current=main\n"
+    "primary=main\n"
     "max_size=10MiB\n\n"
     "[Location]\n"
     "config_path=/.config/stash/\n"
