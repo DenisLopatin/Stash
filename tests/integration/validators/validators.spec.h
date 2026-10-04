@@ -15,4 +15,15 @@ void validator_config_tables_size_failed_test(void ** state);
 void validator_config_main_success_test(void ** state);
 void validator_config_main_failed_test(void ** state);
 
+void validator_create_table_success_test(void ** state);
+void validator_create_table_failed_test(void ** state);
+void validator_create_table_varchar_0_success_test(void ** state);
+void validator_create_table_varchar_0_failed_test(void ** state);
+void validator_create_table_varchar_64_success_test(void ** state);
+void validator_create_table_varchar_64_failed_test(void ** state);
+void validator_create_table_varchar_128_success_test(void ** state);
+void validator_create_table_varchar_128_failed_test(void ** state);
+void validator_create_table_varchar_256_success_test(void ** state);
+void validator_create_table_varchar_256_failed_test(void ** state);
+
 

@@ -15,21 +15,28 @@ bool validator_create(const int argc, const char * const argv[], Routing * const
   }
 
   if (argc == 3) {
-    constexpr int varchar_length = 8;
+    constexpr int varchar_length = 10;
 
     const char * varchar_size = argv[2];
-    const char * varchar = "varchar=";
+    const char * varchar = "--varchar=";
     const char * value = varchar_size + varchar_length;
 
-    if (strncmp(varchar_size, varchar, varchar_length) == 0) {
+    if (strncmp(varchar_size, varchar, varchar_length) != 0) {
       routing->message = "The passed argument is incorrect: it should be `varchar=[size]`.";
       routing->code = EX_USAGE;
 
       return false;
     }
 
+    if (*value < '0' || *value > '9') {
+      routing->message = "The passed argument is incorrect: it should be numeric value.";
+      routing->code = EX_USAGE;
+
+      return false;
+    }
+
     char * end_ptr;
-    const long numeric = strtol(value, &end_ptr, 10);
+    const long int numeric = strtol(value, &end_ptr, 10);
 
     if (*end_ptr != '\0') {
       routing->message = "The passed argument is incorrect: it should be numeric value.";
@@ -38,8 +45,8 @@ bool validator_create(const int argc, const char * const argv[], Routing * const
       return false;
     }
 
-    if (numeric != 64 && numeric != 128 && numeric != 256) {
-      routing->message = "The passed argument is incorrect: it should be numeric value like 64, 128, 256.";
+    if (numeric != 0 && numeric != 64 && numeric != 128 && numeric != 256) {
+      routing->message = "The passed argument is incorrect: it should be numeric value like 0, 64, 128, 256.";
       routing->code = EX_USAGE;
 
       return false;
@@ -57,7 +64,7 @@ bool validator_create(const int argc, const char * const argv[], Routing * const
     return false;
   }
 
-  const int characters = snprintf(path, PATH_MAX, "%s%s.db", app.location.storage, table);
+  const int characters = snprintf(path, PATH_MAX, "%s/%s.db", app.location.storage, table);
 
   if (characters >= PATH_MAX) {
     routing->message = "The path exceed the maximum possible length.";

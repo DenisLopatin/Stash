@@ -8,7 +8,7 @@
 
 void migrate_route_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
-  const char * const argv[100] = {"/home/user/desktop", "migrate", "origin_table", "destination_table"};
+  const char * const argv[100] = {"/home/user/desktop/stash", "migrate", "origin_table", "destination_table"};
   const App app = {.location = nullptr, .environment = nullptr, .error = {}};
 
   const Routing routing = router(argc - 1, argv + 1, app);
