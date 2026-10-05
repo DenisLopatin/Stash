@@ -20,9 +20,9 @@ bool validator_info(const int argc, [[maybe_unused]] const char * const argv[], 
   char path[PATH_MAX];
   const char * const table = argv[1];
 
-  snprintf(path, PATH_MAX, "%s%s.db", app.location.storage, table);
+  snprintf(path, PATH_MAX, "%s/%s.db", app.location.storage, table);
 
-  if (access(table, F_OK) != 0) {
+  if (access(path, F_OK) != 0) {
     routing->message = "The table is not exists.";
     routing->code = EX_CANTCREAT;
 

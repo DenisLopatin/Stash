@@ -45,3 +45,8 @@ void validator_get_failed_test(void ** state);
 void validator_help_success_test(void ** state);
 void validator_help_failed_test(void ** state);
 
+void validator_info_success_test(void ** state);
+void validator_info_failed_test(void ** state);
+void validator_info_table_success_test(void ** state);
+void validator_info_table_failed_test(void ** state);
+
