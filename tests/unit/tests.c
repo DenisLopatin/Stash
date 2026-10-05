@@ -1,10 +1,22 @@
+/* ====================================================================================================================
+  Application Unit Tests                                                            Tests of individual system modules
+    - router                                                                        in isolation from the system.
+    - tools
+
+                                          __  __     _ __
+                                         / / / /__  (_) /_
+                                        / /_/ / _ \/ / __/
+                                        \____/_//_/_/\__/
+
+===================================================================================================================== */
+
 #include <cmocka.h>
 
 #include "measure.spec.h"
 #include "nullable.spec.h"
 #include "router.spec.h"
 
-int main(void) {
+int main() {
   const struct CMUnitTest router_test_cases[] = {
       cmocka_unit_test(inspire_route_test_success),  cmocka_unit_test(show_route_test_success),
       cmocka_unit_test(search_route_test_success),   cmocka_unit_test(config_route_test_success),
@@ -30,10 +42,10 @@ int main(void) {
   };
 
   const struct CMUnitTest measure_test_cases[] = {
-    cmocka_unit_test(measure_success),
-    cmocka_unit_test(measure_failed),
-    cmocka_unit_test(measure_nullptr),
-};
+      cmocka_unit_test(measure_success),
+      cmocka_unit_test(measure_failed),
+      cmocka_unit_test(measure_nullptr),
+  };
 
   cmocka_run_group_tests_name("When the router receives the command [router]", router_test_cases, nullptr, nullptr);
   cmocka_run_group_tests_name("Routes boundary cases [router]", router_test_boundary_cases, nullptr, nullptr);

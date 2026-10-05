@@ -1,7 +1,6 @@
 #include "measure.h"
 
 #include <cmocka.h>
-#include <linux/limits.h>
 
 void measure_success([[maybe_unused]] void ** state) {
   constexpr size_t arguments_count = 3;
