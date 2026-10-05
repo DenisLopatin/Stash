@@ -1,13 +1,12 @@
-#include "validators_get.h"
-
 #include <iniparser.h>
 #include <string.h>
 #include <sysexits.h>
 
 #include "crc32.h"
 #include "data/storage.h"
+#include "validator_get.h"
 
-bool validators_get(const int argc, const char * const argv[], Routing * routing, const App app) {
+bool validator_get(const int argc, const char * const argv[], Routing * routing, const App app) {
   if (argc != 2) {
     routing->message = "Incorrect number of arguments passed for the command.";
     routing->code = EX_USAGE;
@@ -31,9 +30,9 @@ bool validators_get(const int argc, const char * const argv[], Routing * routing
 
   const char * const current_table = iniparser_getstring(ini, "tables::current", "main");
 
-  snprintf(table, max_table_name, "%s%s.db", app.location.storage, current_table);
+  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, current_table);
 
-  FILE * storage = fopen(table, "r");
+  FILE * storage = fopen(table, "rb");
 
   if (storage == nullptr) {
     routing->message = "Can't open the table file";

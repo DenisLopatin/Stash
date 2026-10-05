@@ -32,6 +32,10 @@ int main() {
 
       cmocka_unit_test(validator_export_json_table_success_test),
       cmocka_unit_test(validator_export_tar_table_success_test),
+
+      cmocka_unit_test(validator_get_success_test),
+
+      cmocka_unit_test(validator_help_success_test),
   };
 
   const struct CMUnitTest validators_failed_test_cases[] = {
@@ -56,6 +60,10 @@ int main() {
 
       cmocka_unit_test(validator_export_json_table_failed_test),
       cmocka_unit_test(validator_export_tar_table_failed_test),
+
+      cmocka_unit_test(validator_get_failed_test),
+
+      cmocka_unit_test(validator_help_failed_test),
   };
 
   cmocka_run_group_tests_name("When initialization app", bootstrap_test_cases, bootstrap_setup, bootstrap_teardown);

@@ -9,8 +9,8 @@
 void validator_config_name_success_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash/stash", "config", "name", "Dan"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -22,8 +22,8 @@ void validator_config_name_failed_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   constexpr char long_name[] = "This is long name _________________________________";
   const char * const argv[] = {"/home/user/desktop/stash", "config", "name", long_name};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -34,8 +34,8 @@ void validator_config_name_failed_test([[maybe_unused]] void ** state) {
 void validator_config_history_enable_success_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "history", "enable"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -46,8 +46,8 @@ void validator_config_history_enable_success_test([[maybe_unused]] void ** state
 void validator_config_history_enable_failed_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "history", "ENABLE"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -58,8 +58,8 @@ void validator_config_history_enable_failed_test([[maybe_unused]] void ** state)
 void validator_config_history_disable_success_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "history", "disable"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -70,8 +70,8 @@ void validator_config_history_disable_success_test([[maybe_unused]] void ** stat
 void validator_config_history_disable_failed_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "history", "DISABLE"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -82,8 +82,8 @@ void validator_config_history_disable_failed_test([[maybe_unused]] void ** state
 void validator_config_history_limit_success_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "history", "100"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -94,8 +94,8 @@ void validator_config_history_limit_success_test([[maybe_unused]] void ** state)
 void validator_config_history_limit_failed_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "history", "100001"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -106,8 +106,8 @@ void validator_config_history_limit_failed_test([[maybe_unused]] void ** state) 
 void validator_config_tables_limit_success_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "tables", "100"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -118,8 +118,8 @@ void validator_config_tables_limit_success_test([[maybe_unused]] void ** state) 
 void validator_config_tables_limit_failed_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "tables", "0"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -130,8 +130,8 @@ void validator_config_tables_limit_failed_test([[maybe_unused]] void ** state) {
 void validator_config_tables_size_success_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "tables", "100MiB"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -142,8 +142,8 @@ void validator_config_tables_size_success_test([[maybe_unused]] void ** state) {
 void validator_config_tables_size_failed_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "tables", "0MiB"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
@@ -151,27 +151,23 @@ void validator_config_tables_size_failed_test([[maybe_unused]] void ** state) {
   assert_int_equal(routing.code, EX_USAGE);
 }
 
-void validator_config_main_success_test([[maybe_unused]] void ** state) {
+void validator_config_main_success_test(void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "main", "main"};
+  const auto app = (App *)*state;
   Routing routing = {.code = 0, .command = nullptr, .message = nullptr};
-  const Location location = {.storage = "app/.local/share/stash/tables"};
-  static App app = {.location = location};
 
-  FILE * dummy = fopen("app/.local/share/stash/tables/main.db", "wb");
-  const int status = validator_config(argc - 1, argv + 1, &routing, app);
+  const int status = validator_config(argc - 1, argv + 1, &routing, *app);
 
   assert_true(status);
   assert_int_equal(routing.code, EX_OK);
-
-  fclose(dummy);
 }
 
 void validator_config_main_failed_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "config", "main", "not_exists_table"};
-  Routing routing = {};
   const App app = {};
+  Routing routing = {};
 
   const int status = validator_config(argc - 1, argv + 1, &routing, app);
 

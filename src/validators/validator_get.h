@@ -1,0 +1,4 @@
+#pragma once
+#include "routing.h"
+
+bool validator_get(int argc, const char * const argv[], Routing * routing, App app);

@@ -38,3 +38,10 @@ void validator_export_json_table_success_test(void ** state);
 void validator_export_json_table_failed_test(void ** state);
 void validator_export_tar_table_success_test(void ** state);
 void validator_export_tar_table_failed_test(void ** state);
+
+void validator_get_success_test(void ** state);
+void validator_get_failed_test(void ** state);
+
+void validator_help_success_test(void ** state);
+void validator_help_failed_test(void ** state);
+

@@ -28,6 +28,7 @@
 #include "validator_delete.h"
 #include "validator_drop.h"
 #include "validator_export.h"
+#include "validator_get.h"
 #include "validator_help.h"
 #include "validator_info.h"
 #include "validator_inspire.h"
@@ -45,43 +46,42 @@
 #include "validator_use.h"
 #include "validator_version.h"
 #include "validator_view.h"
-#include "validators_get.h"
 
 const Routes routes[] = {
-    {"use",       cmd_use,      validator_use     },
-    {"create",    cmd_create,   validator_create  },
-    {"delete",    cmd_delete,   validator_delete  },
-    {"drop",      cmd_drop,     validator_drop    },
-    {"restore",   cmd_restore,  validator_restore },
-    {"rename",    cmd_rename,   validator_rename  },
-    {"migrate",   cmd_migrate,  validator_migrate },
-    {"info",      cmd_info,     validator_info    },
-    {"view",      cmd_view,     validator_view    },
+    {.route = "use",       .executor = cmd_use,      .validator = validator_use     },
+    {.route = "create",    .executor = cmd_create,   .validator = validator_create  },
+    {.route = "delete",    .executor = cmd_delete,   .validator = validator_delete  },
+    {.route = "drop",      .executor = cmd_drop,     .validator = validator_drop    },
+    {.route = "restore",   .executor = cmd_restore,  .validator = validator_restore },
+    {.route = "rename",    .executor = cmd_rename,   .validator = validator_rename  },
+    {.route = "migrate",   .executor = cmd_migrate,  .validator = validator_migrate },
+    {.route = "info",      .executor = cmd_info,     .validator = validator_info    },
+    {.route = "view",      .executor = cmd_view,     .validator = validator_view    },
 
-    {"get",       cmd_get,      validators_get    },
-    {"open",      cmd_open,     validator_open    },
-    {"put",       cmd_put,      validator_put     },
-    {"remove",    cmd_remove,   validator_remove  },
-    {"search",    cmd_search,   validator_search  },
+    {.route = "get",       .executor = cmd_get,      .validator = validator_get     },
+    {.route = "open",      .executor = cmd_open,     .validator = validator_open    },
+    {.route = "put",       .executor = cmd_put,      .validator = validator_put     },
+    {.route = "remove",    .executor = cmd_remove,   .validator = validator_remove  },
+    {.route = "search",    .executor = cmd_search,   .validator = validator_search  },
 
-    {"show",      cmd_show,     validator_show    },
+    {.route = "show",      .executor = cmd_show,     .validator = validator_show    },
 
-    {"redo",      cmd_redo,     validator_redo    },
-    {"undo",      cmd_undo,     validator_undo    },
+    {.route = "redo",      .executor = cmd_redo,     .validator = validator_redo    },
+    {.route = "undo",      .executor = cmd_undo,     .validator = validator_undo    },
 
-    {"optimize",  cmd_optimize, validator_optimize},
+    {.route = "optimize",  .executor = cmd_optimize, .validator = validator_optimize},
 
-    {"export",    cmd_export,   validator_export  },
+    {.route = "export",    .executor = cmd_export,   .validator = validator_export  },
 
-    {"config",    cmd_config,   validator_config  },
+    {.route = "config",    .executor = cmd_config,   .validator = validator_config  },
 
-    {"help",      cmd_help,     validator_help    },
-    {"-h",        cmd_help,     validator_help    },
-    {"--help",    cmd_help,     validator_help    },
-    {"version",   cmd_version,  validator_version },
-    {"-v",        cmd_version,  validator_version },
-    {"--version", cmd_version,  validator_version },
-    {"inspire",   cmd_inspire,  validator_inspire },
+    {.route = "help",      .executor = cmd_help,     .validator = validator_help    },
+    {.route = "-h",        .executor = cmd_help,     .validator = validator_help    },
+    {.route = "--help",    .executor = cmd_help,     .validator = validator_help    },
+    {.route = "version",   .executor = cmd_version,  .validator = validator_version },
+    {.route = "-v",        .executor = cmd_version,  .validator = validator_version },
+    {.route = "--version", .executor = cmd_version,  .validator = validator_version },
+    {.route = "inspire",   .executor = cmd_inspire,  .validator = validator_inspire },
 };
 
 const int routes_size = sizeof(routes) / sizeof(routes[0]);

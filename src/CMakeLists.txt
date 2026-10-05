@@ -10,7 +10,7 @@ add_library(
     validators/validator_view.c
     validators/validator_migrate.c
     validators/validator_info.c
-    validators/validators_get.c
+        validators/validator_get.c
     validators/validator_put.c
     validators/validator_remove.c
     validators/validator_search.c
