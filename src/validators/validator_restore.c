@@ -16,8 +16,8 @@ bool validator_restore(const int argc, const char * const argv[], Routing * cons
   char table_path[PATH_MAX];
   const char * const archive = argv[1];
 
-  snprintf(archive_path, PATH_MAX, "%s%s.tar.gz", app.location.archive, archive);
-  snprintf(table_path, PATH_MAX, "%s%s.db", app.location.storage, archive);
+  snprintf(archive_path, PATH_MAX, "%s/%s.tar.gz", app.location.archive, archive);
+  snprintf(table_path, PATH_MAX, "%s/%s.db", app.location.storage, archive);
 
   if (access(table_path, F_OK) == 0) {
     routing->message = "The table is already exists.";

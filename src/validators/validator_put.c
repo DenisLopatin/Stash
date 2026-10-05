@@ -9,7 +9,10 @@
 #include "data/storage.h"
 
 bool validator_put(const int argc, const char * const argv[], Routing * const routing, const App app) {
-  if (argc != 2) {
+  if (argc != 3) {
+    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->code = EX_USAGE;
+
     return false;
   }
 
@@ -28,9 +31,9 @@ bool validator_put(const int argc, const char * const argv[], Routing * const ro
 
   const char * const current_table = iniparser_getstring(ini, "tables::current", "main");
 
-  snprintf(table, max_table_name, "%s%s.db", app.location.storage, current_table);
+  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, current_table);
 
-  FILE * storage = fopen(table, "r");
+  FILE * storage = fopen(table, "rb");
 
   if (storage == nullptr) {
     routing->message = "Can't open the table file";

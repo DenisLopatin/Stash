@@ -15,16 +15,16 @@ bool validator_use(const int argc, const char * const argv[], Routing * routing,
   char path[PATH_MAX];
   const char * const table = argv[1];
 
-  snprintf(path, PATH_MAX, "%s%s.db", app.location.storage, table);
+  snprintf(path, PATH_MAX, "%s/%s.db", app.location.storage, table);
 
-  if (access(table, F_OK) != 0) {
+  if (access(path, F_OK) != 0) {
     routing->message = "The table is not exists.";
     routing->code = EX_CANTCREAT;
 
     return false;
   }
 
-  if (access(table, W_OK) != 0) {
+  if (access(path, W_OK) != 0) {
     routing->message = "You do not have permission to manipulate this table.";
     routing->code = EX_NOPERM;
 

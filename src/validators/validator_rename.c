@@ -26,16 +26,16 @@ bool validator_rename(const int argc, const char * const argv[], Routing * const
     return false;
   }
 
-  snprintf(path, PATH_MAX, "%s%s.db", app.location.storage, table);
+  snprintf(path, PATH_MAX, "%s/%s.db", app.location.storage, table);
 
-  if (access(table, F_OK) != 0) {
+  if (access(path, F_OK) != 0) {
     routing->message = "The table is not exists.";
     routing->code = EX_CANTCREAT;
 
     return false;
   }
 
-  if (access(table, R_OK) != 0) {
+  if (access(path, R_OK) != 0) {
     routing->message = "You do not have permission to manipulate this table.";
     routing->code = EX_NOPERM;
 

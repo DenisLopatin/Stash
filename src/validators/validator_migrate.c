@@ -17,8 +17,8 @@ bool validator_migrate(const int argc, const char * const argv[], Routing * cons
   const char * const old_table = argv[1];
   const char * const new_table = argv[2];
 
-  snprintf(old_table_path, PATH_MAX, "%s%s.db", app.location.storage, old_table);
-  snprintf(new_table_path, PATH_MAX, "%s%s.db", app.location.storage, new_table);
+  snprintf(old_table_path, PATH_MAX, "%s/%s.db", app.location.storage, old_table);
+  snprintf(new_table_path, PATH_MAX, "%s/%s.db", app.location.storage, new_table);
 
   if (access(old_table_path, F_OK) != 0) {
     routing->message = "The origin table is not exists.";

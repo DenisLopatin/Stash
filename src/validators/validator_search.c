@@ -1,6 +1,7 @@
 #include "validator_search.h"
 
 #include <iniparser.h>
+#include <regex.h>
 #include <string.h>
 #include <sysexits.h>
 
@@ -8,7 +9,7 @@
 #include "data/storage.h"
 
 bool validator_search(const int argc, const char * const argv[], Routing * const routing, const App app) {
-  if (argc != 3) {
+  if (argc != 2) {
     routing->message = "Incorrect number of arguments passed for the command.";
     routing->code = EX_USAGE;
 
@@ -17,9 +18,21 @@ bool validator_search(const int argc, const char * const argv[], Routing * const
 
   constexpr int max_table_name = 255;
 
-  const char * const key_or_value = argv[1];
-  const char * const search = argv[2];
+  const char * const key_or_value = argv[0];
+  const char * const pattern = argv[1];
   char table[max_table_name];
+  regex_t regex;
+
+  const int status = regcomp(&regex, pattern, REG_EXTENDED | REG_NOSUB);
+
+  if (status != 0) {
+    routing->message = "The regular expression is not valid.";
+    routing->code = EX_USAGE;
+
+    regfree(&regex);
+
+    return false;
+  }
 
   dictionary * const ini = iniparser_load(app.location.config);
 
@@ -32,9 +45,9 @@ bool validator_search(const int argc, const char * const argv[], Routing * const
 
   const char * const current_table = iniparser_getstring(ini, "tables::current", "main");
 
-  snprintf(table, max_table_name, "%s%s.db", app.location.storage, current_table);
+  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, current_table);
 
-  FILE * storage = fopen(table, "r");
+  FILE * storage = fopen(table, "rb");
 
   if (storage == nullptr) {
     routing->message = "Can't open the table file";
@@ -76,7 +89,7 @@ bool validator_search(const int argc, const char * const argv[], Routing * const
   const int value_length = table_header_scheme.value_length;
   const int length = key_length > value_length ? key_length : value_length;
 
-  if (strlen(key_or_value) > length || strlen(search) > length) {
+  if (strlen(key_or_value) > length || strlen(pattern) > length) {
     routing->message = "The maximum length for this table has been exceeded.";
     routing->code = EX_USAGE;
 

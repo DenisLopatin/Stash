@@ -1,5 +1,6 @@
 #include "bootstrap.h"
 
+#include <errno.h>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <sysexits.h>
@@ -35,11 +36,11 @@ int bootstrap_setup(void ** state) {
   };
 
   if (mkdir("app", 0755) != 0) {
-    return EX_IOERR;
+      return EX_IOERR;
   }
 
   if (mkdir("app/.config", 0755) != 0) {
-    return EX_IOERR;
+      return EX_IOERR;
   }
 
   if (mkdir("app/.config/stash", 0755) != 0) {
@@ -58,6 +59,10 @@ int bootstrap_setup(void ** state) {
     return EX_IOERR;
   }
 
+  if (mkdir("app/.local/share/stash/archive", 0755) != 0) {
+    return EX_IOERR;
+  }
+
   if (mkdir("app/.local/share/stash/tables", 0755) != 0) {
     return EX_IOERR;
   }
@@ -67,6 +72,7 @@ int bootstrap_setup(void ** state) {
   }
 
   creat("app/.local/share/stash/tables/dummy.db", S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+  creat("app/.local/share/stash/archive/archive.tar.gz", S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
 
   snprintf(app.location.config, PATH_MAX, "%s/%s", home, location.config);
   snprintf(app.location.app, PATH_MAX, "%s/%s", home, location.app);

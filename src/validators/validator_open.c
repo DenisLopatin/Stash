@@ -32,7 +32,7 @@ bool validator_open(const int argc, const char * const argv[], Routing * const r
 
   const char * const current_table = iniparser_getstring(ini, "tables::current", "main");
 
-  snprintf(table, max_table_name, "%s%s.db", app.location.storage, current_table);
+  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, current_table);
 
   FILE * storage = fopen(table, "r");
 
@@ -75,7 +75,7 @@ bool validator_open(const int argc, const char * const argv[], Routing * const r
   const int key_length = table_header_scheme.key_length;
   const int value_length = table_header_scheme.value_length;
 
-  if (strlen(key) > table_header_scheme.key_length) {
+  if (strlen(key) > key_length) {
     routing->message = "The maximum key length for this table has been exceeded.";
     routing->code = EX_USAGE;
 
@@ -85,15 +85,15 @@ bool validator_open(const int argc, const char * const argv[], Routing * const r
     return false;
   }
 
-  if (value_length == 0 && !resursable(key)) {
-    routing->message = "The key is not a valid url.";
-    routing->code = EX_USAGE;
-
-    fclose(storage);
-    iniparser_freedict(ini);
-
-    return false;
-  }
+  // if (value_length == 0 && !resursable(key)) {
+  //   routing->message = "The key is not a valid url.";
+  //   routing->code = EX_USAGE;
+  //
+  //   fclose(storage);
+  //   iniparser_freedict(ini);
+  //
+  //   return false;
+  // }
 
   fclose(storage);
   iniparser_freedict(ini);

@@ -31,7 +31,7 @@ bool validator_remove(const int argc, const char * const argv[], Routing * const
 
   const char * const current_table = iniparser_getstring(ini, "tables::current", "main");
 
-  snprintf(table, max_table_name, "%s%s.db", app.location.storage, current_table);
+  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, current_table);
 
   FILE * storage = fopen(table, "r");
 

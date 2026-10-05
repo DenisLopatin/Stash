@@ -1,8 +1,10 @@
 #include "app_setup.h"
 
+#include <errno.h>
 #include <linux/limits.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <sysexits.h>
 
 #include "bootstrap.h"
@@ -46,6 +48,30 @@ App app_setup() {
   snprintf(app.location.app, PATH_MAX, "%s/", home);
   snprintf(app.location.storage, PATH_MAX, "%s/", home);
   snprintf(app.location.archive, PATH_MAX, "%s/", home);
+
+  if (mkdir(app.location.config, 0755) != 0) {
+    if (errno != EEXIST) {
+      app.error.code = EX_IOERR;
+    }
+  }
+
+  if (mkdir(app.location.app, 0755) != 0) {
+    if (errno != EEXIST) {
+      app.error.code = EX_IOERR;
+    }
+  }
+
+  if (mkdir(app.location.storage, 0755) != 0) {
+    if (errno != EEXIST) {
+      app.error.code = EX_IOERR;
+    }
+  }
+
+  if (mkdir(app.location.archive, 0755) != 0) {
+    if (errno != EEXIST) {
+      app.error.code = EX_IOERR;
+    }
+  }
 
   const int initialization_code = bootstrap(&app);
 

@@ -26,6 +26,7 @@ add_library(
     commands/command.remove.spec.c
     commands/command.rename.spec.c
     commands/command.restore.spec.c
+    commands/command.search.spec.c
     commands/command.show.spec.c
     commands/command.undo.spec.c
     commands/command.use.spec.c
@@ -45,13 +46,14 @@ add_library(
     validators/validator.info.spec.c
     validators/validator.inspire.spec.c
     validators/validator.migrate.spec.c
-    validators/validator.nullable.spec.c
+    validators/validator.open.spec.c
     validators/validator.optimize.spec.c
     validators/validator.put.spec.c
     validators/validator.redo.spec.c
     validators/validator.remove.spec.c
     validators/validator.rename.spec.c
     validators/validator.restore.spec.c
+    validators/validator.search.spec.c
     validators/validator.show.spec.c
     validators/validator.undo.spec.c
     validators/validator.use.spec.c
