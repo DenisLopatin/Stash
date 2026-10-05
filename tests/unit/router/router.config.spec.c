@@ -9,7 +9,7 @@
 void config_route_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
   const char * const argv[100] = {"/home/user/desktop/stash", "config", "name", "username"};
-  const App app = {.location = nullptr, .environment = nullptr, .error = {}};
+  const App app = {};
 
   const Routing routing = router(argc - 1, argv + 1, app);
 
