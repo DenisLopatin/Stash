@@ -16,13 +16,7 @@
 #include "producer/root/producer_root.h"
 #include "producer/tables/producer_main_migration.h"
 
-int bootstrap(const char * home, App * const app) {
-  if (home == nullptr) {
-    app->error.message = "Home directory doesn't exists.";
-
-    return EX_OSFILE;
-  }
-
+int bootstrap(App * const app) {
   char app_config_folder[PATH_MAX];
   char app_share_folder[PATH_MAX];
   char config_path[PATH_MAX];
@@ -32,14 +26,14 @@ int bootstrap(const char * home, App * const app) {
   char archive_path[PATH_MAX];
   char main_table[PATH_MAX];
 
-  snprintf(app_config_folder, PATH_MAX, "%s/%s", home, app->location.config);
-  snprintf(app_share_folder, PATH_MAX, "%s/%s", home, app->location.app);
-  snprintf(config_path, PATH_MAX, "%s/%s/stash.ini", home, app->location.config);
-  snprintf(logging_path, PATH_MAX, "%s/%s/stash.log", home, app->location.app);
-  snprintf(history_path, PATH_MAX, "%s/%s/.history", home, app->location.app);
-  snprintf(tables_path, PATH_MAX, "%s/%s/", home, app->location.storage);
-  snprintf(archive_path, PATH_MAX, "%s/%s/", home, app->location.archive);
-  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, app->location.storage);
+  snprintf(app_config_folder, PATH_MAX, "%s", app->location.config);
+  snprintf(app_share_folder, PATH_MAX, "%s", app->location.app);
+  snprintf(tables_path, PATH_MAX, "%s", app->location.storage);
+  snprintf(archive_path, PATH_MAX, "%s", app->location.archive);
+  snprintf(config_path, PATH_MAX, "%s/stash.ini", app->location.config);
+  snprintf(logging_path, PATH_MAX, "%s/stash.log", app->location.app);
+  snprintf(history_path, PATH_MAX, "%s/.history", app->location.app);
+  snprintf(main_table, PATH_MAX, "%s/main.db", app->location.storage);
 
   if (!measure(8, app_config_folder, app_share_folder, config_path, logging_path, history_path, tables_path,
                archive_path, main_table)) {

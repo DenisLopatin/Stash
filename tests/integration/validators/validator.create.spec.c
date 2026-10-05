@@ -10,7 +10,7 @@ void validator_create_table_success_test([[maybe_unused]] void ** state) {
   constexpr char argc = 3;
   const char * const argv[] = {"/home/user/desktop/stash", "create", "table"};
   Routing routing = {.code = 0, .command = nullptr, .message = nullptr};
-  const App app = {.location = nullptr, .environment = nullptr, .error = {}};
+  const App app = {};
 
   const int status = validator_create(argc - 1, argv + 1, &routing, app);
 
@@ -43,7 +43,7 @@ void validator_create_table_varchar_0_success_test([[maybe_unused]] void ** stat
   constexpr char argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "create", "table", "--varchar=0"};
   Routing routing = {.code = 0, .command = nullptr, .message = nullptr};
-  const App app = {.location = nullptr, .environment = nullptr, .error = {}};
+  const App app = {};
 
   const int status = validator_create(argc - 1, argv + 1, &routing, app);
 
@@ -55,7 +55,7 @@ void validator_create_table_varchar_0_failed_test([[maybe_unused]] void ** state
   constexpr char argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "create", "table", "--varchar="};
   Routing routing = {.code = 0, .command = nullptr, .message = nullptr};
-  const App app = {.location = nullptr, .environment = nullptr, .error = {}};
+  const App app = {};
 
   const int status = validator_create(argc - 1, argv + 1, &routing, app);
 
@@ -67,7 +67,7 @@ void validator_create_table_varchar_64_success_test([[maybe_unused]] void ** sta
   constexpr char argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "create", "table", "--varchar=64"};
   Routing routing = {.code = 0, .command = nullptr, .message = nullptr};
-  const App app = {.location = nullptr, .environment = nullptr, .error = {}};
+  const App app = {};
 
   const int status = validator_create(argc - 1, argv + 1, &routing, app);
 
@@ -79,7 +79,7 @@ void validator_create_table_varchar_64_failed_test([[maybe_unused]] void ** stat
   constexpr char argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "create", "table", "--varchar = 64"};
   Routing routing = {.code = 0, .command = nullptr, .message = nullptr};
-  const App app = {.location = nullptr, .environment = nullptr, .error = {}};
+  const App app = {};
 
   const int status = validator_create(argc - 1, argv + 1, &routing, app);
 
@@ -91,7 +91,7 @@ void validator_create_table_varchar_128_success_test([[maybe_unused]] void ** st
   constexpr char argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "create", "table", "--varchar=128"};
   Routing routing = {.code = 0, .command = nullptr, .message = nullptr};
-  const App app = {.location = nullptr, .environment = nullptr, .error = {}};
+  const App app = {};
 
   const int status = validator_create(argc - 1, argv + 1, &routing, app);
 
@@ -103,7 +103,7 @@ void validator_create_table_varchar_128_failed_test([[maybe_unused]] void ** sta
   constexpr char argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "create", "table", "--varchar = 128"};
   Routing routing = {.code = 0, .command = nullptr, .message = nullptr};
-  const App app = {.location = nullptr, .environment = nullptr, .error = {}};
+  const App app = {};
 
   const int status = validator_create(argc - 1, argv + 1, &routing, app);
 
@@ -115,7 +115,7 @@ void validator_create_table_varchar_256_success_test([[maybe_unused]] void ** st
   constexpr char argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "create", "table", "--varchar=256"};
   Routing routing = {.code = 0, .command = nullptr, .message = nullptr};
-  const App app = {.location = nullptr, .environment = nullptr, .error = {}};
+  const App app = {};
 
   const int status = validator_create(argc - 1, argv + 1, &routing, app);
 
@@ -127,7 +127,7 @@ void validator_create_table_varchar_256_failed_test([[maybe_unused]] void ** sta
   constexpr char argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "create", "table", "--varchar = 256"};
   Routing routing = {.code = 0, .command = nullptr, .message = nullptr};
-  const App app = {.location = nullptr, .environment = nullptr, .error = {}};
+  const App app = {};
 
   const int status = validator_create(argc - 1, argv + 1, &routing, app);
 

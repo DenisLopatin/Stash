@@ -12,7 +12,6 @@
 
 void bootstrap_initialization_app_success(void ** state) {
   char * error = nullptr;
-  const char * home = "app";
   const auto app = (App *)*state;
 
   char configuration[PATH_MAX];
@@ -21,11 +20,11 @@ void bootstrap_initialization_app_success(void ** state) {
   char archive[PATH_MAX];
   char main_table[PATH_MAX];
 
-  snprintf(configuration, PATH_MAX, "%s/%s/stash.ini", home, app->location.config);
-  snprintf(logging, PATH_MAX, "%s/%s/stash.log", home, app->location.app);
-  snprintf(history, PATH_MAX, "%s/%s/.history", home, app->location.app);
-  snprintf(archive, PATH_MAX, "%s/%s", home, app->location.archive);
-  snprintf(main_table, PATH_MAX, "%s/%s/main.db", home, app->location.storage);
+  snprintf(configuration, PATH_MAX, "%s/stash.ini", app->location.config);
+  snprintf(logging, PATH_MAX, "%s/stash.log", app->location.app);
+  snprintf(history, PATH_MAX, "%s/.history", app->location.app);
+  snprintf(archive, PATH_MAX, "%s", app->location.archive);
+  snprintf(main_table, PATH_MAX, "%s/main.db", app->location.storage);
 
   assert_null(error);
   assert_non_null(app->environment.config);
@@ -84,7 +83,7 @@ void bootstrap_initialization_app_success(void ** state) {
   assert_string_equal((char *) table_scheme.key, "documentation");
   assert_string_equal((char *) table_scheme.value, "https://github.com/DenisLopatin.github.io/stash");
 
-  const int application_ready_code = bootstrap(home, app);
+  const int application_ready_code = bootstrap(app);
 
   assert_int_equal(application_ready_code, EX_OK);
 

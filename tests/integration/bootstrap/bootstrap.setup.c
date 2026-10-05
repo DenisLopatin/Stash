@@ -8,6 +8,8 @@
 #include "bootstrap.spec.h"
 
 int bootstrap_setup(void ** state) {
+  const char * home = "app";
+
   const Error error = {
       .code = EX_OK,
       .message = nullptr,
@@ -66,7 +68,12 @@ int bootstrap_setup(void ** state) {
 
   creat("app/.local/share/stash/tables/dummy.db", S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
 
-  const int initialization_code = bootstrap("app", &app);
+  snprintf(app.location.config, PATH_MAX, "%s/%s", home, location.config);
+  snprintf(app.location.app, PATH_MAX, "%s/%s", home, location.app);
+  snprintf(app.location.storage, PATH_MAX, "%s/%s", home, location.storage);
+  snprintf(app.location.archive, PATH_MAX, "%s/%s", home, location.archive);
+
+  const int initialization_code = bootstrap(&app);
 
   if (initialization_code != 0) {
     return EX_USAGE;

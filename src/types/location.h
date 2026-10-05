@@ -1,8 +1,9 @@
 #pragma once
+#include <linux/limits.h>
 
 typedef struct {
-  const char * config;
-  const char * app;
-  const char * storage;
-  const char * archive;
+  char config[PATH_MAX];
+  char app[PATH_MAX];
+  char storage[PATH_MAX];
+  char archive[PATH_MAX];
 } Location;

@@ -12,27 +12,27 @@ App app_setup() {
   const char * home = getenv("HOME");
 
   const Error error = {
-    .code = EX_OK,
-    .message = nullptr,
+      .code = EX_OK,
+      .message = nullptr,
   };
 
   const Environment environment = {
-    .config = nullptr,
-    .history = nullptr,
-    .logging = nullptr,
+      .config = nullptr,
+      .history = nullptr,
+      .logging = nullptr,
   };
 
   const Location location = {
-    .config = "/.config/stash/",
-    .app = "/.local/share/stash/",
-    .storage = "/.local/share/stash/tables/",
-    .archive = "/.local/share/stash/archive/",
+      .config = ".config/stash/",
+      .app = ".local/share/stash/",
+      .storage = ".local/share/stash/tables/",
+      .archive = ".local/share/stash/archive/",
   };
 
   App app = {
-    .location = location,
-    .environment = environment,
-    .error = error,
+      .location = location,
+      .environment = environment,
+      .error = error,
   };
 
   if (home == nullptr || strlen(home) >= PATH_MAX) {
@@ -42,7 +42,12 @@ App app_setup() {
     return app;
   }
 
-  const int initialization_code = bootstrap(home, &app);
+  snprintf(app.location.config, PATH_MAX, "%s/", home);
+  snprintf(app.location.app, PATH_MAX, "%s/", home);
+  snprintf(app.location.storage, PATH_MAX, "%s/", home);
+  snprintf(app.location.archive, PATH_MAX, "%s/", home);
+
+  const int initialization_code = bootstrap(&app);
 
   if (initialization_code != EX_OK) {
     app.error.code = initialization_code;

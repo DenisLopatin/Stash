@@ -2,4 +2,4 @@
 
 #include "app.h"
 
-int bootstrap(const char * home, App * app);
+int bootstrap(App * app);
