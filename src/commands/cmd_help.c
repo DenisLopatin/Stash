@@ -34,10 +34,10 @@ int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv
 
                          "\t\t\t\texamples:\n"
 
-                         "\t\t\t\tstash create private\n"
-                         "\t\t\t\tstash use private\n"
+                         "\t\t\t\tstash create workspace\n"
+                         "\t\t\t\tstash use workspace\n"
                          "\t\t\t\tstash put token 12345\n"
-                         "\t\t\t\tstash delete token\n\n"
+                         "\t\t\t\tstash remove token\n\n"
 
                          "\t\t\t\tstash create logs --varchar=1024\n"
                          "\t\t\t\tstash use logs\n"

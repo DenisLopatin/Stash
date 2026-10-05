@@ -19,8 +19,8 @@ void validator_delete_table_success_test(void ** state) {
 }
 
 void validator_delete_table_failed_test([[maybe_unused]] void ** state) {
-  constexpr char argc = 3;
-  const char * const argv[] = {"/home/user/desktop/stash", "delete", "main"};
+  constexpr char argc = 4;
+  const char * const argv[] = {"/home/user/desktop/stash", "delete", "main", "table"};
   const auto app = (App *)*state;
   Routing routing = {};
 

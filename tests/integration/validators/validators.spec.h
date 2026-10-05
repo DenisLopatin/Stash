@@ -29,4 +29,12 @@ void validator_create_table_varchar_256_failed_test(void ** state);
 void validator_delete_table_success_test(void ** state);
 void validator_delete_table_failed_test(void ** state);
 
+void validator_drop_table_success_test(void ** state);
+void validator_drop_table_failed_test(void ** state);
+void validator_drop_force_table_success_test(void ** state);
+void validator_drop_force_table_failed_test(void ** state);
 
+void validator_export_json_table_success_test(void ** state);
+void validator_export_json_table_failed_test(void ** state);
+void validator_export_tar_table_success_test(void ** state);
+void validator_export_tar_table_failed_test(void ** state);
