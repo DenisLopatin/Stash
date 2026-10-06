@@ -1,6 +1,8 @@
 #include "bootstrap.h"
 
+#include <dictionary.h>
 #include <dirent.h>
+#include <iniparser.h>
 #include <stdio.h>
 #include <sysexits.h>
 
@@ -38,6 +40,7 @@ int bootstrap(App * const app) {
   if (!measure(8, app_config_folder, app_share_folder, config_path, logging_path, history_path, tables_path,
                archive_path, main_table)) {
     app->error.message = "The directory location is longer than the maximum possible string length.";
+    app->error.code = EX_IOERR;
 
     return EX_IOERR;
   }
@@ -77,6 +80,27 @@ int bootstrap(App * const app) {
   app->environment.config = config;
   app->environment.logging = logging;
   app->environment.history = history;
+
+  dictionary * const ini = iniparser_load(app->location.config);
+
+  if (ini == nullptr) {
+    app->error.message = "The ini file is not found, check the path `/.config/stash/stash.ini`.";
+    app->error.code = EX_USAGE;
+
+    return EX_USAGE;
+  }
+
+  app->ini.user_name = (char *)iniparser_getstring(ini, "user::name", "Guest");
+  app->ini.history_history = (char *)iniparser_getstring(ini, "history::history", "enable");
+  app->ini.history_max_commands = (size_t)iniparser_getstring(ini, "history::max_commands", "500");
+  app->ini.database_max_tables = (size_t)iniparser_getstring(ini, "database::max_tables", "10");
+  app->ini.tables_current = (char *)iniparser_getstring(ini, "tables::current", "main");
+  app->ini.tables_primary = (char *)iniparser_getstring(ini, "tables::primary", "main");
+  app->ini.tables_max_size = (char *)iniparser_getstring(ini, "tables::max_size", "10MiB");
+  app->ini.location_config_path = (char *)iniparser_getstring(ini, "location::config_path", "/.config/stash/");
+  app->ini.location_storage_path = (char *)iniparser_getstring(ini, "location::storage_path", "/.local/share/stash/");
+
+  iniparser_freedict(ini);
 
   return EX_OK;
 }

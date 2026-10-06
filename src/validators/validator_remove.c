@@ -1,6 +1,5 @@
 #include "validator_remove.h"
 
-#include <iniparser.h>
 #include <string.h>
 #include <sysexits.h>
 
@@ -20,16 +19,7 @@ bool validator_remove(const int argc, const char * const argv[], Routing * const
   const char * const key = argv[1];
   char table[max_table_name];
 
-  dictionary * const ini = iniparser_load(app.location.config);
-
-  if (ini == nullptr) {
-    routing->message = "The ini file is not found, check the path `/.config/stash/stash.ini`.";
-    routing->code = EX_USAGE;
-
-    return false;
-  }
-
-  const char * const current_table = iniparser_getstring(ini, "tables::current", "main");
+  const char * const current_table = app.ini.tables_current;
 
   snprintf(table, max_table_name, "%s/%s.db", app.location.storage, current_table);
 
@@ -38,8 +28,6 @@ bool validator_remove(const int argc, const char * const argv[], Routing * const
   if (storage == nullptr) {
     routing->message = "Can't open the table file";
     routing->code = EX_IOERR;
-
-    iniparser_freedict(ini);
 
     return false;
   }
@@ -54,7 +42,6 @@ bool validator_remove(const int argc, const char * const argv[], Routing * const
     routing->code = EX_IOERR;
 
     fclose(storage);
-    iniparser_freedict(ini);
 
     return false;
   }
@@ -66,7 +53,6 @@ bool validator_remove(const int argc, const char * const argv[], Routing * const
     routing->code = EX_IOERR;
 
     fclose(storage);
-    iniparser_freedict(ini);
 
     return false;
   }
@@ -78,13 +64,11 @@ bool validator_remove(const int argc, const char * const argv[], Routing * const
     routing->code = EX_USAGE;
 
     fclose(storage);
-    iniparser_freedict(ini);
 
     return false;
   }
 
   fclose(storage);
-  iniparser_freedict(ini);
 
   return true;
 }

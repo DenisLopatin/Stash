@@ -1,6 +1,5 @@
 #include "validator_delete.h"
 
-#include <dictionary.h>
 #include <linux/limits.h>
 #include <sysexits.h>
 #include <unistd.h>

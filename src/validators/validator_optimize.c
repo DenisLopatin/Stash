@@ -1,6 +1,5 @@
 #include "validator_optimize.h"
 
-#include <iniparser.h>
 #include <sysexits.h>
 
 bool validator_optimize(const int argc, [[maybe_unused]] const char * const argv[], Routing * routing, const App app) {

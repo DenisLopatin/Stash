@@ -10,7 +10,7 @@ add_library(
     validators/validator_view.c
     validators/validator_migrate.c
     validators/validator_info.c
-        validators/validator_get.c
+    validators/validator_get.c
     validators/validator_put.c
     validators/validator_remove.c
     validators/validator_search.c
@@ -18,20 +18,14 @@ add_library(
     validators/validator_show.c
     validators/validator_redo.c
     validators/validator_undo.c
-        validators/validator_optimize.c
-        validators/validator_optimize.h
-        validators/validator_export.c
-        validators/validator_export.h
-        validators/validator_config.c
-        validators/validator_config.h
-        validators/validator_help.c
-        validators/validator_help.h
-        validators/validator_version.c
-        validators/validator_version.h
-        validators/validator_inspire.c
-        validators/validator_inspire.h
+    validators/validator_optimize.c
+    validators/validator_export.c
+    validators/validator_config.c
+    validators/validator_help.c
+    validators/validator_version.c
+    validators/validator_inspire.c
 )
-add_library(app STATIC app/app_setup.c app/app_exec.c app/app_exec.h)
+add_library(app STATIC app/app_setup.c app/app_exec.c)
 add_library(archivist STATIC archivist/json.c archivist/tar.c)
 add_library(router STATIC router/router.c router/routes.c)
 add_library(autocomplete STATIC autocomplete/autocomplete.c)
@@ -78,10 +72,10 @@ add_library(
 )
 
 target_link_libraries(app PRIVATE bootstrap router types)
-target_link_libraries(validators PRIVATE iniparser-static bootstrap tools types)
-target_link_libraries(commands PRIVATE types)
+target_link_libraries(validators PRIVATE bootstrap tools types)
+target_link_libraries(commands PRIVATE bootstrap tools types)
 target_link_libraries(router PRIVATE commands validators types)
-target_link_libraries(bootstrap PRIVATE tools types)
+target_link_libraries(bootstrap PRIVATE iniparser-static tools types)
 target_link_libraries(tools PRIVATE bootstrap types)
 
 target_include_directories(app PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/app)
