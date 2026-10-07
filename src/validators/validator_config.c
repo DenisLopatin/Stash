@@ -1,10 +1,8 @@
 #include "validator_config.h"
 
-#include <linux/limits.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sysexits.h>
-#include <unistd.h>
 
 bool validator_config(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 3) {

@@ -16,6 +16,7 @@ bool validator_put(const int argc, const char * const argv[], Routing * const ro
 
   constexpr int max_table_name = 255;
 
+  const char * const key = argv[1];
   const char * const value = argv[2];
   char table[max_table_name];
 
@@ -57,7 +58,17 @@ bool validator_put(const int argc, const char * const argv[], Routing * const ro
     return false;
   }
 
+  const int key_length = table_header_scheme.key_length;
   const int value_length = table_header_scheme.value_length;
+
+  if (strlen(key) > key_length) {
+    routing->message = "The maximum key length for this table has been exceeded.";
+    routing->code = EX_USAGE;
+
+    fclose(storage);
+
+    return false;
+  }
 
   if (strlen(value) > value_length) {
     routing->message = "The maximum value length for this table has been exceeded.";

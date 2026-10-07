@@ -65,7 +65,8 @@ void validator_optimize_table_success_test(void ** state);
 void validator_optimize_table_failed_test(void ** state);
 
 void validator_put_success_test(void ** state);
-void validator_put_failed_test(void ** state);
+void validator_put_key_failed_test(void ** state);
+void validator_put_value_failed_test(void ** state);
 
 void validator_redo_success_test(void ** state);
 void validator_redo_failed_test(void ** state);
