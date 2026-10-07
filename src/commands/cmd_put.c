@@ -23,8 +23,13 @@ int cmd_put([[maybe_unused]] const int argc, const char * const argv[], App app)
 
   const int value_length = table_header_scheme.value_length;
 
+  void * record_ptr = nullptr;
+  TableScheme table_scheme = {};
+  Table64Scheme table64_scheme = {};
+  Table128Scheme table128_scheme = {};
+  Table256Scheme table256_scheme = {};
+
   if (value_length == 0) {
-    TableScheme table_scheme = {};
     const char * key = argv[1];
     const size_t key_len = strlen(key);
 
@@ -39,26 +44,75 @@ int cmd_put([[maybe_unused]] const int argc, const char * const argv[], App app)
     const uint32_t crc = crc32(&table_scheme.status, size);
     table_scheme.CRC32 = crc;
 
-    if (write(fd, &table_scheme, sizeof(table_scheme)) == -1) {
-      app.error.message = STASH_COMMAND_MSG_PUT_WRITE_FAILED;
-      app.error.code = EX_IOERR;
+    record_ptr = &table_scheme;
 
-      return EX_IOERR;
-    }
-
-    return EX_OK;
+    goto commit_record;
   }
 
   if (value_length == 40) {
-    int row = 128;
+    const char * key = argv[1];
+    const size_t key_len = strlen(key);
+
+    table64_scheme.status = 1;
+    table64_scheme.reserved = 0;
+    table64_scheme.k_len = key_len;
+    table64_scheme.v_len = 0;
+    memcpy(table64_scheme.key, key, key_len);
+    memcpy(table64_scheme.value, "", 0);
+
+    constexpr int size = sizeof(table64_scheme) - offsetof(Table64Scheme, status);
+    const uint32_t crc = crc32(&table64_scheme.status, size);
+    table64_scheme.CRC32 = crc;
+
+    record_ptr = &table64_scheme;
+
+    goto commit_record;
   }
 
   if (value_length == 64) {
-    int row = 128;
+    const char * key = argv[1];
+    const size_t key_len = strlen(key);
+
+    table128_scheme.status = 1;
+    table128_scheme.reserved = 0;
+    table128_scheme.k_len = key_len;
+    table128_scheme.v_len = 0;
+    memcpy(table128_scheme.key, key, key_len);
+    memcpy(table128_scheme.value, "", 0);
+
+    constexpr int size = sizeof(table128_scheme) - offsetof(Table128Scheme, status);
+    const uint32_t crc = crc32(&table128_scheme.status, size);
+    table128_scheme.CRC32 = crc;
+
+    record_ptr = &table128_scheme;
+
+    goto commit_record;
   }
 
   if (value_length == 192) {
-    int row = 256;
+    const char * key = argv[1];
+    const size_t key_len = strlen(key);
+
+    table256_scheme.status = 1;
+    table256_scheme.reserved = 0;
+    table256_scheme.k_len = key_len;
+    table256_scheme.v_len = 0;
+    memcpy(table256_scheme.key, key, key_len);
+    memcpy(table256_scheme.value, "", 0);
+
+    constexpr int size = sizeof(table256_scheme) - offsetof(Table256Scheme, status);
+    const uint32_t crc = crc32(&table256_scheme.status, size);
+    table256_scheme.CRC32 = crc;
+
+    record_ptr = &table256_scheme;
+  }
+
+commit_record:
+  if (write(fd, record_ptr, sizeof(record_ptr)) == -1) {
+    app.error.message = STASH_COMMAND_MSG_PUT_WRITE_FAILED;
+    app.error.code = EX_IOERR;
+
+    return EX_IOERR;
   }
 
   return EX_OK;
