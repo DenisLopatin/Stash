@@ -14,6 +14,8 @@ void validator_config_tables_size_success_test(void ** state);
 void validator_config_tables_size_failed_test(void ** state);
 void validator_config_main_success_test(void ** state);
 void validator_config_main_failed_test(void ** state);
+void validator_config_argc_failed_test(void ** state);
+void validator_config_directive_failed_test(void ** state);
 
 void validator_create_table_success_test(void ** state);
 void validator_create_table_failed_test(void ** state);
@@ -28,6 +30,7 @@ void validator_create_table_varchar_256_failed_test(void ** state);
 
 void validator_delete_table_success_test(void ** state);
 void validator_delete_table_failed_test(void ** state);
+void validator_delete_table_noperm_failed_test(void ** state);
 
 void validator_drop_table_success_test(void ** state);
 void validator_drop_table_failed_test(void ** state);
@@ -41,6 +44,7 @@ void validator_export_tar_table_failed_test(void ** state);
 
 void validator_get_success_test(void ** state);
 void validator_get_failed_test(void ** state);
+void validator_get_crc_failed_test(void ** state);
 
 void validator_help_success_test(void ** state);
 void validator_help_failed_test(void ** state);

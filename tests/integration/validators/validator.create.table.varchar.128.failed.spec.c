@@ -5,10 +5,11 @@
 #include "routing.h"
 #include "validator_create.h"
 #include "validators.spec.h"
+#include "stash_messages.h"
 
 void validator_create_table_varchar_128_failed_test([[maybe_unused]] void ** state) {
   constexpr char argc = 4;
-  const char * const argv[] = {"/home/user/desktop/stash", "create", "table", "--varchar = 128"};
+  const char * const argv[] = {"/home/user/desktop/stash", "create", "table", "--varchar=512"};
   const App app = {};
   Routing routing = {};
 
@@ -16,4 +17,5 @@ void validator_create_table_varchar_128_failed_test([[maybe_unused]] void ** sta
 
   assert_false(status);
   assert_int_equal(routing.code, EX_USAGE);
+  assert_string_equal(routing.message, STASH_VALIDATOR_MSG_CREATE_VARCHAR_ALLOWED);
 }

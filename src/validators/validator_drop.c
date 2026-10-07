@@ -5,9 +5,11 @@
 #include <sysexits.h>
 #include <unistd.h>
 
+#include "validator_messages.h"
+
 bool validator_drop(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc == 1 || argc > 3) {
-    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
 
     return false;
@@ -18,7 +20,7 @@ bool validator_drop(const int argc, const char * const argv[], Routing * const r
     const char * const force = "--force";
 
     if (strncmp(argv[2], force, force_length) != 0) {
-      routing->message = "Incorrect argument was passed, expected `--force`";
+      routing->message = STASH_VALIDATOR_MSG_DROP_FORCE_EXPECTED;
       routing->code = EX_USAGE;
 
       return false;
@@ -33,21 +35,21 @@ bool validator_drop(const int argc, const char * const argv[], Routing * const r
   const char * const current_table = app.ini.tables_primary;
 
   if (strcmp(table, current_table) == 0) {
-    routing->message = "The primary table cannot be dropped.";
+    routing->message = STASH_VALIDATOR_MSG_DROP_PRIMARY;
     routing->code = EX_USAGE;
 
     return false;
   }
 
   if (access(path, F_OK) != 0) {
-    routing->message = "The table is not exists.";
+    routing->message = STASH_MSG_TABLE_NOT_EXISTS;
     routing->code = EX_CANTCREAT;
 
     return false;
   }
 
   if (access(path, W_OK) != 0) {
-    routing->message = "You do not have permission to manipulate this table.";
+    routing->message = STASH_MSG_NOPERM;
     routing->code = EX_NOPERM;
 
     return false;

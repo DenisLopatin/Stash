@@ -5,6 +5,7 @@
 #include "routing.h"
 #include "validator_open.h"
 #include "validators.spec.h"
+#include "stash_messages.h"
 
 void validator_open_failed_test(void ** state) {
   constexpr char argc = 3;
@@ -19,4 +20,5 @@ void validator_open_failed_test(void ** state) {
 
   assert_false(status);
   assert_int_equal(routing.code, EX_USAGE);
+  assert_string_equal(routing.message, STASH_MSG_KEY_LENGTH_EXCEEDED);
 }

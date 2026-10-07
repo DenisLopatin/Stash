@@ -4,9 +4,11 @@
 #include <string.h>
 #include <sysexits.h>
 
+#include "validator_messages.h"
+
 bool validator_export(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 4) {
-    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
 
     return false;
@@ -22,14 +24,14 @@ bool validator_export(const int argc, const char * const argv[], Routing * const
   DIR * path = opendir(export_path);
 
   if (path == nullptr) {
-    routing->message = "Export directory is not exists.";
+    routing->message = STASH_VALIDATOR_MSG_EXPORT_DIR_NOT_EXISTS;
     routing->code = EX_USAGE;
 
     return false;
   }
 
   if (strcmp(export_ext, "--tar") != 0 && strcmp(export_ext, "--json") != 0) {
-    routing->message = "Incorrect extension, available: --tar, --json.";
+    routing->message = STASH_VALIDATOR_MSG_EXPORT_EXTENSION_INVALID;
     routing->code = EX_USAGE;
 
     return false;
@@ -40,7 +42,7 @@ bool validator_export(const int argc, const char * const argv[], Routing * const
   FILE * storage = fopen(table, "r");
 
   if (storage == nullptr) {
-    routing->message = "Can't open the table file";
+    routing->message = STASH_MSG_CANT_OPEN_TABLE;
     routing->code = EX_IOERR;
 
     return false;

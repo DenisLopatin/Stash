@@ -3,10 +3,12 @@
 #include <sys/stat.h>
 #include <sysexits.h>
 
+#include "validator_messages.h"
+
 bool validator_redo(const int argc, [[maybe_unused]] const char * const argv[], Routing * const routing,
                     const App app) {
   if (argc != 1) {
-    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
 
     return false;
@@ -15,14 +17,14 @@ bool validator_redo(const int argc, [[maybe_unused]] const char * const argv[], 
   struct stat st;
 
   if (fstat(fileno(app.environment.history), &st) != 0) {
-    routing->message = "Error reading command history file metadata: `/.config/stash/.history`.";
+    routing->message = STASH_VALIDATOR_MSG_HISTORY_METADATA_ERROR;
     routing->code = EX_USAGE;
 
     return false;
   }
 
   if (st.st_size == 0) {
-    routing->message = "You don't have any commands in your history.";
+    routing->message = STASH_VALIDATOR_MSG_HISTORY_EMPTY;
     routing->code = EX_USAGE;
 
     return false;

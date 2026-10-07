@@ -5,10 +5,11 @@
 
 #include "crc32.h"
 #include "data/storage.h"
+#include "validator_messages.h"
 
 bool validator_open(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 2) {
-    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
 
     return false;
@@ -26,7 +27,7 @@ bool validator_open(const int argc, const char * const argv[], Routing * const r
   FILE * storage = fopen(table, "r");
 
   if (storage == nullptr) {
-    routing->message = "Can't open the table file";
+    routing->message = STASH_MSG_CANT_OPEN_TABLE;
     routing->code = EX_IOERR;
 
     return false;
@@ -38,7 +39,7 @@ bool validator_open(const int argc, const char * const argv[], Routing * const r
   const size_t count = fread(&table_header_scheme, sizeof(table_header_scheme), 1, storage);
 
   if (count != 1) {
-    routing->message = "The file may have been corrupted.";
+    routing->message = STASH_MSG_FILE_CORRUPTED;
     routing->code = EX_IOERR;
 
     fclose(storage);
@@ -49,7 +50,7 @@ bool validator_open(const int argc, const char * const argv[], Routing * const r
   const uint32_t crc = crc32(&table_header_scheme.is_protected, size);
 
   if (table_header_scheme.CRC32 != crc) {
-    routing->message = "The table header has been corrupted, migrate the data to another table.";
+    routing->message = STASH_MSG_HEADER_CORRUPTED;
     routing->code = EX_IOERR;
 
     fclose(storage);
@@ -61,7 +62,7 @@ bool validator_open(const int argc, const char * const argv[], Routing * const r
   const int value_length = table_header_scheme.value_length;
 
   if (strlen(key) > key_length) {
-    routing->message = "The maximum key length for this table has been exceeded.";
+    routing->message = STASH_MSG_KEY_LENGTH_EXCEEDED;
     routing->code = EX_USAGE;
 
     fclose(storage);

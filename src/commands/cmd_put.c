@@ -6,6 +6,7 @@
 #include <sysexits.h>
 #include <unistd.h>
 
+#include "command_messages.h"
 #include "crc32.h"
 #include "data/storage.h"
 
@@ -39,7 +40,7 @@ int cmd_put([[maybe_unused]] const int argc, const char * const argv[], App app)
     table_scheme.CRC32 = crc;
 
     if (write(fd, &table_scheme, sizeof(table_scheme)) == -1) {
-      app.error.message = "An unexpected error occurred while writing the data.";
+      app.error.message = STASH_COMMAND_MSG_PUT_WRITE_FAILED;
       app.error.code = EX_IOERR;
 
       return EX_IOERR;

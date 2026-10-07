@@ -5,6 +5,7 @@
 #include "routing.h"
 #include "validator_migrate.h"
 #include "validators.spec.h"
+#include "stash_messages.h"
 
 void validator_migrate_failed_test(void ** state) {
   constexpr char argc = 4;
@@ -16,4 +17,5 @@ void validator_migrate_failed_test(void ** state) {
 
   assert_false(status);
   assert_int_equal(routing.code, EX_CANTCREAT);
+  assert_string_equal(routing.message, STASH_VALIDATOR_MSG_MIGRATE_DEST_NOT_EXISTS);
 }

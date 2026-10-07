@@ -7,7 +7,7 @@
 #include "validators.spec.h"
 
 void validator_put_success_test(void ** state) {
-  constexpr char argc = 4;
+  constexpr int argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "put", "key", "value"};
   const auto app = (App *)*state;
   Routing routing = {};

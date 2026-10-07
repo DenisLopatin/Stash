@@ -6,13 +6,13 @@
 #include "validator_create.h"
 #include "validators.spec.h"
 
-void validator_create_table_success_test([[maybe_unused]] void ** state) {
-  constexpr char argc = 3;
-  const char * const argv[] = {"/home/user/desktop/stash", "create", "table"};
-  const App app = {};
+void validator_create_table_success_test(void ** state) {
+  constexpr int argc = 3;
+  const char * const argv[] = {"/home/user/desktop/stash", "create", "fixture"};
+  const auto app = (App *)*state;
   Routing routing = {};
 
-  const int status = validator_create(argc - 1, argv + 1, &routing, app);
+  const int status = validator_create(argc - 1, argv + 1, &routing, *app);
 
   assert_true(status);
   assert_int_equal(routing.code, EX_OK);

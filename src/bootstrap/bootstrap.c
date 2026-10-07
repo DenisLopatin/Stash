@@ -1,4 +1,5 @@
 #include "bootstrap.h"
+#include "bootstrap_messages.h"
 
 #include <dictionary.h>
 #include <dirent.h>
@@ -39,7 +40,7 @@ int bootstrap(App * const app) {
 
   if (!measure(8, app_config_folder, app_share_folder, config_path, logging_path, history_path, tables_path,
                archive_path, main_table)) {
-    app->error.message = "The directory location is longer than the maximum possible string length.";
+    app->error.message = STASH_BOOTSTRAP_MSG_LOCATION_TOO_LONG;
     app->error.code = EX_IOERR;
 
     return EX_IOERR;
@@ -68,7 +69,7 @@ int bootstrap(App * const app) {
   FILE * history = fopen(history_path, "a");
 
   if (nullable(3, config, logging, history)) {
-    const char * const message = "Can't open application file via initialization: %s, %s, %s";
+    const char * const message = STASH_BOOTSTRAP_MSG_OPEN_FILES_FORMAT;
 
     if (asprintf(&app->error.message, message, config_path, logging_path, history_path) == -1) {
       return EX_OSERR;
@@ -84,7 +85,7 @@ int bootstrap(App * const app) {
   dictionary * const ini = iniparser_load(app->location.config);
 
   if (ini == nullptr) {
-    app->error.message = "The ini file is not found, check the path `/.config/stash/stash.ini`.";
+    app->error.message = STASH_BOOTSTRAP_MSG_INI_NOT_FOUND;
     app->error.code = EX_USAGE;
 
     return EX_USAGE;

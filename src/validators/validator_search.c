@@ -6,10 +6,11 @@
 
 #include "crc32.h"
 #include "data/storage.h"
+#include "validator_messages.h"
 
 bool validator_search(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 2) {
-    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
 
     return false;
@@ -25,7 +26,7 @@ bool validator_search(const int argc, const char * const argv[], Routing * const
   const int status = regcomp(&regex, pattern, REG_EXTENDED | REG_NOSUB);
 
   if (status != 0) {
-    routing->message = "The regular expression is not valid.";
+    routing->message = STASH_VALIDATOR_MSG_SEARCH_REGEX_INVALID;
     routing->code = EX_USAGE;
 
     regfree(&regex);
@@ -40,7 +41,7 @@ bool validator_search(const int argc, const char * const argv[], Routing * const
   FILE * storage = fopen(table, "rb");
 
   if (storage == nullptr) {
-    routing->message = "Can't open the table file";
+    routing->message = STASH_MSG_CANT_OPEN_TABLE;
     routing->code = EX_IOERR;
 
     return false;
@@ -52,7 +53,7 @@ bool validator_search(const int argc, const char * const argv[], Routing * const
   const size_t count = fread(&table_header_scheme, sizeof(table_header_scheme), 1, storage);
 
   if (count != 1) {
-    routing->message = "The file may have been corrupted.";
+    routing->message = STASH_MSG_FILE_CORRUPTED;
     routing->code = EX_IOERR;
 
     fclose(storage);
@@ -63,7 +64,7 @@ bool validator_search(const int argc, const char * const argv[], Routing * const
   const uint32_t crc = crc32(&table_header_scheme.is_protected, size);
 
   if (table_header_scheme.CRC32 != crc) {
-    routing->message = "The table header has been corrupted, migrate the data to another table.";
+    routing->message = STASH_MSG_HEADER_CORRUPTED;
     routing->code = EX_IOERR;
 
     fclose(storage);
@@ -76,7 +77,7 @@ bool validator_search(const int argc, const char * const argv[], Routing * const
   const int length = key_length > value_length ? key_length : value_length;
 
   if (strlen(key_or_value) > length || strlen(pattern) > length) {
-    routing->message = "The maximum length for this table has been exceeded.";
+    routing->message = STASH_MSG_SEARCH_LENGTH_EXCEEDED;
     routing->code = EX_USAGE;
 
     fclose(storage);

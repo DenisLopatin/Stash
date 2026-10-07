@@ -4,9 +4,11 @@
 #include <sysexits.h>
 #include <unistd.h>
 
+#include "validator_messages.h"
+
 bool validator_migrate(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 3) {
-    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
 
     return false;
@@ -21,21 +23,21 @@ bool validator_migrate(const int argc, const char * const argv[], Routing * cons
   snprintf(new_table_path, PATH_MAX, "%s/%s.db", app.location.storage, new_table);
 
   if (access(old_table_path, F_OK) != 0) {
-    routing->message = "The origin table is not exists.";
+    routing->message = STASH_VALIDATOR_MSG_MIGRATE_ORIGIN_NOT_EXISTS;
     routing->code = EX_CANTCREAT;
 
     return false;
   }
 
   if (access(new_table_path, F_OK) != 0) {
-    routing->message = "The destination table is not exists.";
+    routing->message = STASH_VALIDATOR_MSG_MIGRATE_DEST_NOT_EXISTS;
     routing->code = EX_CANTCREAT;
 
     return false;
   }
 
   if (access(old_table_path, R_OK) != 0 || access(old_table_path, W_OK) != 0) {
-    routing->message = "You do not have permission to manipulate this table.";
+    routing->message = STASH_MSG_NOPERM;
     routing->code = EX_NOPERM;
 
     return false;

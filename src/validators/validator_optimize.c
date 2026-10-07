@@ -2,9 +2,11 @@
 
 #include <sysexits.h>
 
+#include "validator_messages.h"
+
 bool validator_optimize(const int argc, [[maybe_unused]] const char * const argv[], Routing * routing, const App app) {
   if (argc < 1 || argc > 2) {
-    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
 
     return false;
@@ -23,7 +25,7 @@ bool validator_optimize(const int argc, [[maybe_unused]] const char * const argv
   FILE * storage = fopen(table, "rb");
 
   if (storage == nullptr) {
-    routing->message = "Can't open the table file";
+    routing->message = STASH_MSG_CANT_OPEN_TABLE;
     routing->code = EX_IOERR;
 
     return false;

@@ -5,6 +5,7 @@
 #include "routing.h"
 #include "validator_rename.h"
 #include "validators.spec.h"
+#include "stash_messages.h"
 
 void validator_rename_failed_test(void ** state) {
   constexpr char argc = 4;
@@ -16,4 +17,5 @@ void validator_rename_failed_test(void ** state) {
 
   assert_false(status);
   assert_int_equal(routing.code, EX_CANTCREAT);
+  assert_string_equal(routing.message, STASH_MSG_TABLE_NOT_EXISTS);
 }

@@ -8,6 +8,7 @@
 #include <sysexits.h>
 
 #include "bootstrap.h"
+#include "bootstrap_messages.h"
 #include "environment.h"
 
 App app_setup() {
@@ -38,7 +39,7 @@ App app_setup() {
   };
 
   if (home == nullptr || strlen(home) >= PATH_MAX) {
-    app.error.message = "Can't get the home directory";
+    app.error.message = STASH_BOOTSTRAP_MSG_HOME_DIRECTORY;
     app.error.code = EX_IOERR;
 
     return app;

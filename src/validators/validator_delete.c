@@ -4,9 +4,11 @@
 #include <sysexits.h>
 #include <unistd.h>
 
+#include "validator_messages.h"
+
 bool validator_delete(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 2) {
-    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
 
     return false;
@@ -18,14 +20,14 @@ bool validator_delete(const int argc, const char * const argv[], Routing * const
   snprintf(path, PATH_MAX, "%s/%s.db", app.location.storage, table);
 
   if (access(path, F_OK) != 0) {
-    routing->message = "The table is not exists.";
+    routing->message = STASH_MSG_TABLE_NOT_EXISTS;
     routing->code = EX_CANTCREAT;
 
     return false;
   }
 
   if (access(path, W_OK) != 0) {
-    routing->message = "You do not have permission to manipulate this table.";
+    routing->message = STASH_MSG_NOPERM;
     routing->code = EX_NOPERM;
 
     return false;

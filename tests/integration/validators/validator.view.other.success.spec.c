@@ -7,7 +7,7 @@
 #include "validators.spec.h"
 
 void validator_view_other_success_test(void ** state) {
-  constexpr char argc = 2;
+  constexpr int argc = 3;
   const char * const argv[] = {"/home/user/desktop/stash", "view", "dummy"};
   const auto app = (App *)*state;
   Routing routing = {};

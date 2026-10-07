@@ -5,6 +5,7 @@
 #include "routing.h"
 #include "validator_export.h"
 #include "validators.spec.h"
+#include "stash_messages.h"
 
 void validator_export_json_table_failed_test(void ** state) {
   constexpr char argc = 5;
@@ -16,4 +17,5 @@ void validator_export_json_table_failed_test(void ** state) {
 
   assert_false(status);
   assert_int_equal(routing.code, EX_USAGE);
+  assert_string_equal(routing.message, STASH_VALIDATOR_MSG_EXPORT_DIR_NOT_EXISTS);
 }

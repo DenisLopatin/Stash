@@ -5,6 +5,7 @@
 #include "routing.h"
 #include "validator_search.h"
 #include "validators.spec.h"
+#include "stash_messages.h"
 
 void validator_search_failed_test(void ** state) {
   constexpr char argc = 3;
@@ -16,4 +17,5 @@ void validator_search_failed_test(void ** state) {
 
   assert_false(status);
   assert_int_equal(routing.code, EX_USAGE);
+  assert_string_equal(routing.message, STASH_VALIDATOR_MSG_SEARCH_REGEX_INVALID);
 }

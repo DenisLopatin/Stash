@@ -36,6 +36,8 @@ add_library(
 
 add_library(
   validators_tests
+    validators/validator.config.argc.failed.spec.c
+    validators/validator.config.directive.failed.spec.c
     validators/validator.config.history.disable.failed.spec.c
     validators/validator.config.history.disable.success.spec.c
     validators/validator.config.history.enable.failed.spec.c
@@ -61,6 +63,7 @@ add_library(
     validators/validator.create.table.varchar.64.failed.spec.c
     validators/validator.create.table.varchar.64.success.spec.c
     validators/validator.delete.table.failed.spec.c
+    validators/validator.delete.table.noperm.failed.spec.c
     validators/validator.delete.table.success.spec.c
     validators/validator.drop.force.table.failed.spec.c
     validators/validator.drop.force.table.success.spec.c
@@ -70,6 +73,7 @@ add_library(
     validators/validator.export.json.table.success.spec.c
     validators/validator.export.tar.table.failed.spec.c
     validators/validator.export.tar.table.success.spec.c
+    validators/validator.get.crc.failed.spec.c
     validators/validator.get.failed.spec.c
     validators/validator.get.success.spec.c
     validators/validator.help.failed.spec.c
@@ -121,7 +125,7 @@ add_library(
 
 target_link_libraries(integration_tests PRIVATE bootstrap_tests commands_tests validators_tests)
 target_link_libraries(bootstrap_tests PUBLIC cmocka::cmocka bootstrap types)
-target_link_libraries(commands_tests PUBLIC cmocka::cmocka commands types)
-target_link_libraries(validators_tests PUBLIC cmocka::cmocka validators types)
+target_link_libraries(commands_tests PUBLIC cmocka::cmocka commands messages types)
+target_link_libraries(validators_tests PUBLIC bootstrap cmocka::cmocka messages validators types)
 
 target_include_directories(bootstrap_tests INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/bootstrap)

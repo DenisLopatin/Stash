@@ -4,9 +4,11 @@
 #include <string.h>
 #include <sysexits.h>
 
+#include "validator_messages.h"
+
 bool validator_config(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 3) {
-    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
 
     return false;
@@ -20,7 +22,7 @@ bool validator_config(const int argc, const char * const argv[], Routing * const
     constexpr int max_name_length = 50;
 
     if (value_length > max_name_length) {
-      routing->message = "The maximum length of a user name cannot exceed 50 bytes.";
+      routing->message = STASH_VALIDATOR_MSG_CONFIG_NAME_TOO_LONG;
       routing->code = EX_USAGE;
 
       return false;
@@ -41,9 +43,7 @@ bool validator_config(const int argc, const char * const argv[], Routing * const
       return true;
     }
 
-    routing->message =
-        "Incorrect `history` argument has been passed. Expected `enable`, `disable` or numeric value"
-        "greater than 0 and less than 100000";
+    routing->message = STASH_VALIDATOR_MSG_CONFIG_HISTORY_INVALID;
     routing->code = EX_USAGE;
 
     return false;
@@ -54,7 +54,7 @@ bool validator_config(const int argc, const char * const argv[], Routing * const
     const long numeric = strtol(value, &end_ptr, 10);
 
     if (numeric <= 0 || numeric > 100) {
-      routing->message = "The maximum size of tables is 100MiB, and the maximum number of tables is 100.";
+      routing->message = STASH_VALIDATOR_MSG_CONFIG_TABLES_LIMIT;
       routing->code = EX_USAGE;
 
       return false;
@@ -65,7 +65,7 @@ bool validator_config(const int argc, const char * const argv[], Routing * const
     }
 
     if (strcmp(end_ptr, "MiB") != 0 && strcmp(end_ptr, "MB") != 0) {
-      routing->message = "The correct designations for setting the table size are mebibytes: MiB or MB";
+      routing->message = STASH_VALIDATOR_MSG_CONFIG_TABLES_SIZE_SUFFIX;
       routing->code = EX_USAGE;
 
       return false;
@@ -83,7 +83,7 @@ bool validator_config(const int argc, const char * const argv[], Routing * const
     FILE * storage = fopen(table, "r");
 
     if (storage == nullptr) {
-      routing->message = "The table is not exists";
+      routing->message = STASH_MSG_TABLE_NOT_EXISTS;
       routing->code = EX_IOERR;
 
       return false;
@@ -94,7 +94,7 @@ bool validator_config(const int argc, const char * const argv[], Routing * const
     return true;
   }
 
-  routing->message = "Incorrect command provided. Please see `stash help` for more details";
+  routing->message = STASH_VALIDATOR_MSG_CONFIG_UNKNOWN_DIRECTIVE;
   routing->code = EX_USAGE;
 
   return false;

@@ -5,8 +5,9 @@
 #include "routing.h"
 #include "validator_delete.h"
 #include "validators.spec.h"
+#include "stash_messages.h"
 
-void validator_delete_table_failed_test([[maybe_unused]] void ** state) {
+void validator_delete_table_failed_test(void ** state) {
   constexpr char argc = 4;
   const char * const argv[] = {"/home/user/desktop/stash", "delete", "main", "table"};
   const auto app = (App *)*state;
@@ -16,4 +17,5 @@ void validator_delete_table_failed_test([[maybe_unused]] void ** state) {
 
   assert_false(status);
   assert_int_equal(routing.code, EX_USAGE);
+  assert_string_equal(routing.message, STASH_MSG_INCORRECT_ARGC);
 }

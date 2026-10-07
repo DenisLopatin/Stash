@@ -69,6 +69,8 @@ int main() {
   };
 
   const struct CMUnitTest validators_failed_test_cases[] = {
+      cmocka_unit_test(validator_config_argc_failed_test),
+      cmocka_unit_test(validator_config_directive_failed_test),
       cmocka_unit_test(validator_config_name_failed_test),
       cmocka_unit_test(validator_config_history_enable_failed_test),
       cmocka_unit_test(validator_config_history_disable_failed_test),
@@ -82,11 +84,13 @@ int main() {
       cmocka_unit_test(validator_create_table_varchar_128_failed_test),
       cmocka_unit_test(validator_create_table_varchar_256_failed_test),
       cmocka_unit_test(validator_delete_table_failed_test),
+      cmocka_unit_test(validator_delete_table_noperm_failed_test),
       cmocka_unit_test(validator_drop_table_failed_test),
       cmocka_unit_test(validator_drop_force_table_failed_test),
       cmocka_unit_test(validator_export_json_table_failed_test),
       cmocka_unit_test(validator_export_tar_table_failed_test),
       cmocka_unit_test(validator_get_failed_test),
+      cmocka_unit_test(validator_get_crc_failed_test),
       cmocka_unit_test(validator_help_failed_test),
       cmocka_unit_test(validator_info_failed_test),
       cmocka_unit_test(validator_info_table_failed_test),

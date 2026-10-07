@@ -5,10 +5,11 @@
 #include "routing.h"
 #include "validator_config.h"
 #include "validators.spec.h"
+#include "stash_messages.h"
 
 void validator_config_tables_size_failed_test([[maybe_unused]] void ** state) {
   constexpr int argc = 4;
-  const char * const argv[] = {"/home/user/desktop/stash", "config", "tables", "0MiB"};
+  const char * const argv[] = {"/home/user/desktop/stash", "config", "tables", "50GiB"};
   const App app = {};
   Routing routing = {};
 
@@ -16,4 +17,5 @@ void validator_config_tables_size_failed_test([[maybe_unused]] void ** state) {
 
   assert_false(status);
   assert_int_equal(routing.code, EX_USAGE);
+  assert_string_equal(routing.message, STASH_VALIDATOR_MSG_CONFIG_TABLES_SIZE_SUFFIX);
 }

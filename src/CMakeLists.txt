@@ -1,4 +1,6 @@
 add_library(types INTERFACE)
+add_library(messages INTERFACE)
+target_include_directories(messages INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/messages)
 add_library(
   validators STATIC
     validators/validator_use.c
@@ -71,11 +73,11 @@ add_library(
     commands/cmd_open.c
 )
 
-target_link_libraries(app PRIVATE bootstrap router types)
-target_link_libraries(validators PRIVATE bootstrap tools types)
-target_link_libraries(commands PRIVATE bootstrap tools types)
+target_link_libraries(app PUBLIC messages PRIVATE bootstrap router types)
+target_link_libraries(validators PUBLIC messages PRIVATE bootstrap tools types)
+target_link_libraries(commands PUBLIC messages PRIVATE bootstrap tools types)
 target_link_libraries(router PRIVATE commands validators types)
-target_link_libraries(bootstrap PRIVATE iniparser-static tools types)
+target_link_libraries(bootstrap PUBLIC messages PRIVATE iniparser-static tools types)
 target_link_libraries(tools PRIVATE bootstrap types)
 
 target_include_directories(app PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/app)

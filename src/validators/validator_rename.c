@@ -5,9 +5,11 @@
 #include <sysexits.h>
 #include <unistd.h>
 
+#include "validator_messages.h"
+
 bool validator_rename(const int argc, const char * const argv[], Routing * const routing, const App app) {
   if (argc != 3) {
-    routing->message = "Incorrect number of arguments passed for the command.";
+    routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
 
     return false;
@@ -20,7 +22,7 @@ bool validator_rename(const int argc, const char * const argv[], Routing * const
   const char * const new_name = argv[2];
 
   if (strlen(new_name) > max_table_length) {
-    routing->message = "The table exceed the maximum possible length.";
+    routing->message = STASH_VALIDATOR_MSG_CREATE_TABLE_LENGTH_EXCEEDED;
     routing->code = EX_USAGE;
 
     return false;
@@ -29,14 +31,14 @@ bool validator_rename(const int argc, const char * const argv[], Routing * const
   snprintf(path, PATH_MAX, "%s/%s.db", app.location.storage, table);
 
   if (access(path, F_OK) != 0) {
-    routing->message = "The table is not exists.";
+    routing->message = STASH_MSG_TABLE_NOT_EXISTS;
     routing->code = EX_CANTCREAT;
 
     return false;
   }
 
   if (access(path, R_OK) != 0) {
-    routing->message = "You do not have permission to manipulate this table.";
+    routing->message = STASH_MSG_NOPERM;
     routing->code = EX_NOPERM;
 
     return false;
