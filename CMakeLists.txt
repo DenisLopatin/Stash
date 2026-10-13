@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.28)
 project(stash C)
 set(CMAKE_C_STANDARD 23)
 
-if (DCMAKE_BUILD_TYPE STREQUAL "Debug")
+if (CMAKE_BUILD_TYPE STREQUAL "Debug")
   add_compile_options(
     -fsanitize=address
     -Wall                   # Включает базовый набор важных предупреждений

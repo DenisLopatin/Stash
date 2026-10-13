@@ -11,12 +11,15 @@
 ===================================================================================================================== */
 
 #include <cmocka.h>
+#include <stdlib.h>
 
 #include "measure.spec.h"
 #include "nullable.spec.h"
 #include "router.spec.h"
 
 int main() {
+  int failed = 0;
+
   const struct CMUnitTest router_test_cases[] = {
       cmocka_unit_test(inspire_route_test_success),  cmocka_unit_test(show_route_test_success),
       cmocka_unit_test(search_route_test_success),   cmocka_unit_test(config_route_test_success),
@@ -47,11 +50,13 @@ int main() {
       cmocka_unit_test(measure_nullptr),
   };
 
-  cmocka_run_group_tests_name("When the router receives the command [router]", router_test_cases, nullptr, nullptr);
-  cmocka_run_group_tests_name("Routes boundary cases [router]", router_test_boundary_cases, nullptr, nullptr);
+  failed +=
+      cmocka_run_group_tests_name("When the router receives the command [router]", router_test_cases, nullptr, nullptr);
+  failed += cmocka_run_group_tests_name("Routes boundary cases [router]", router_test_boundary_cases, nullptr, nullptr);
 
-  cmocka_run_group_tests_name("When nullable util check pointers [tools]", nullable_test_cases, nullptr, nullptr);
-  cmocka_run_group_tests_name("When measure util check path [tools]", measure_test_cases, nullptr, nullptr);
+  failed +=
+      cmocka_run_group_tests_name("When nullable util check pointers [tools]", nullable_test_cases, nullptr, nullptr);
+  failed += cmocka_run_group_tests_name("When measure util check path [tools]", measure_test_cases, nullptr, nullptr);
 
-  return 0;
+  return failed == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }
