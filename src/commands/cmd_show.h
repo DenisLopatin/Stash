@@ -2,4 +2,4 @@
 
 #include "app.h"
 
-int cmd_show(int argc, const char * const argv[], App app);
+int cmd_show(int argc, const char * const argv[], App * app);

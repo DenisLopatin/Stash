@@ -2,4 +2,4 @@
 
 #include "app.h"
 
-int cmd_not_found(int argc, const char * const argv[], App app);
+int cmd_not_found(int argc, const char * const argv[], App * app);

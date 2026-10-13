@@ -3,7 +3,8 @@
 
 #include "cmd_inspire.h"
 
-int cmd_inspire([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] const App app) {
+int cmd_inspire([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[],
+                [[maybe_unused]] App * const app) {
   constexpr size_t size = 20;
 
   const char * const quotes[size] = {

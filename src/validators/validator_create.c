@@ -8,7 +8,7 @@
 
 #include "validator_messages.h"
 
-bool validator_create(const int argc, const char * const argv[], Routing * const routing, const App app) {
+bool validator_create(const int argc, const char * const argv[], Routing * const routing, const App * const app) {
   if (argc == 1 || argc > 3) {
     routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
@@ -66,7 +66,7 @@ bool validator_create(const int argc, const char * const argv[], Routing * const
     return false;
   }
 
-  const int characters = snprintf(path, PATH_MAX, "%s/%s.db", app.location.storage, table);
+  const int characters = snprintf(path, PATH_MAX, "%s/%s.db", app->location.storage, table);
 
   if (characters >= PATH_MAX) {
     routing->message = STASH_VALIDATOR_MSG_CREATE_PATH_LENGTH_EXCEEDED;

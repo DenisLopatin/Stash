@@ -13,7 +13,7 @@ void validator_config_tables_limit_failed_test([[maybe_unused]] void ** state) {
   const App app = {};
   Routing routing = {};
 
-  const int status = validator_config(argc - 1, argv + 1, &routing, app);
+  const int status = validator_config(argc - 1, argv + 1, &routing, &app);
 
   assert_false(status);
   assert_int_equal(routing.code, EX_USAGE);

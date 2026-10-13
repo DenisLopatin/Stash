@@ -13,7 +13,7 @@ void validator_export_json_table_failed_test(void ** state) {
   const auto app = (App *)*state;
   Routing routing = {};
 
-  const int status = validator_export(argc - 1, argv + 1, &routing, *app);
+  const int status = validator_export(argc - 1, argv + 1, &routing, app);
 
   assert_false(status);
   assert_int_equal(routing.code, EX_USAGE);

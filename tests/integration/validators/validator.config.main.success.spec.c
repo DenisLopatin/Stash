@@ -12,7 +12,7 @@ void validator_config_main_success_test(void ** state) {
   const auto app = (App *)*state;
   Routing routing = {.code = 0, .command = nullptr, .message = nullptr};
 
-  const int status = validator_config(argc - 1, argv + 1, &routing, *app);
+  const int status = validator_config(argc - 1, argv + 1, &routing, app);
 
   assert_true(status);
   assert_int_equal(routing.code, EX_OK);

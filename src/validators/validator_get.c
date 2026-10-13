@@ -7,7 +7,7 @@
 #include "data/storage.h"
 #include "validator_messages.h"
 
-bool validator_get(const int argc, const char * const argv[], Routing * routing, const App app) {
+bool validator_get(const int argc, const char * const argv[], Routing * routing, const App * const app) {
   if (argc != 2) {
     routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
@@ -20,9 +20,9 @@ bool validator_get(const int argc, const char * const argv[], Routing * routing,
   const char * const key = argv[1];
   char table[max_table_name];
 
-  const char * const current_table = app.ini.tables_current;
+  const char * const current_table = app->ini.tables_current;
 
-  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, current_table);
+  snprintf(table, max_table_name, "%s/%s.db", app->location.storage, current_table);
 
   FILE * storage = fopen(table, "rb");
 

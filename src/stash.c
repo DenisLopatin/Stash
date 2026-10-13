@@ -13,7 +13,7 @@ int main(int const argc, const char * const argv[]) {
     exit(app.error.code);
   }
 
-  app = app_exec(app, argc, argv);
+  app_exec(&app, argc, argv);
 
   if (app.error.code != EX_OK) {
     puts(app.error.message);

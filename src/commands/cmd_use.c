@@ -1,5 +1,5 @@
 #include "cmd_use.h"
 
-int cmd_use(int argc, const char * const argv[], const App app) {
+int cmd_use(int argc, const char * const argv[], App * const app) {
   return 0;
 }

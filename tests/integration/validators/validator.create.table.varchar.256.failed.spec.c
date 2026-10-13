@@ -13,7 +13,7 @@ void validator_create_table_varchar_256_failed_test([[maybe_unused]] void ** sta
   const App app = {};
   Routing routing = {};
 
-  const int status = validator_create(argc - 1, argv + 1, &routing, app);
+  const int status = validator_create(argc - 1, argv + 1, &routing, &app);
 
   assert_false(status);
   assert_int_equal(routing.code, EX_USAGE);

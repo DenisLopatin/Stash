@@ -2,4 +2,4 @@
 
 #include "routing.h"
 
-typedef bool (*validator)(int, const char * const[], Routing *, App);
+typedef bool (*validator)(int, const char * const[], Routing *, const App *);

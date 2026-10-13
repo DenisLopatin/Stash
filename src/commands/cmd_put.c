@@ -10,12 +10,12 @@
 #include "crc32.h"
 #include "data/storage.h"
 
-int cmd_put([[maybe_unused]] const int argc, const char * const argv[], App app) {
+int cmd_put([[maybe_unused]] const int argc, const char * const argv[], App * app) {
   constexpr int max_table_name = 255;
   char table[max_table_name];
 
-  const char * const current_table = app.ini.tables_current;
-  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, current_table);
+  const char * const current_table = app->ini.tables_current;
+  snprintf(table, max_table_name, "%s/%s.db", app->location.storage, current_table);
 
   TableHeaderScheme table_header_scheme = {};
   const int fd = open(table, O_RDWR | O_APPEND);
@@ -109,8 +109,8 @@ int cmd_put([[maybe_unused]] const int argc, const char * const argv[], App app)
 
 commit_record:
   if (write(fd, record_ptr, sizeof(record_ptr)) == -1) {
-    app.error.message = STASH_COMMAND_MSG_PUT_WRITE_FAILED;
-    app.error.code = EX_IOERR;
+    app->error.message = STASH_COMMAND_MSG_PUT_WRITE_FAILED;
+    app->error.code = EX_IOERR;
 
     return EX_IOERR;
   }

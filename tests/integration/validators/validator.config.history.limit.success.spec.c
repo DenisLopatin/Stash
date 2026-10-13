@@ -12,7 +12,7 @@ void validator_config_history_limit_success_test([[maybe_unused]] void ** state)
   const App app = {};
   Routing routing = {};
 
-  const int status = validator_config(argc - 1, argv + 1, &routing, app);
+  const int status = validator_config(argc - 1, argv + 1, &routing, &app);
 
   assert_true(status);
   assert_int_equal(routing.code, EX_OK);

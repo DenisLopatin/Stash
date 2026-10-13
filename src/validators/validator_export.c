@@ -6,7 +6,7 @@
 
 #include "validator_messages.h"
 
-bool validator_export(const int argc, const char * const argv[], Routing * const routing, const App app) {
+bool validator_export(const int argc, const char * const argv[], Routing * const routing, const App * const app) {
   if (argc != 4) {
     routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
@@ -37,7 +37,7 @@ bool validator_export(const int argc, const char * const argv[], Routing * const
     return false;
   }
 
-  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, export_table);
+  snprintf(table, max_table_name, "%s/%s.db", app->location.storage, export_table);
 
   FILE * storage = fopen(table, "r");
 

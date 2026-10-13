@@ -7,7 +7,7 @@
 
 #include "validator_messages.h"
 
-bool validator_rename(const int argc, const char * const argv[], Routing * const routing, const App app) {
+bool validator_rename(const int argc, const char * const argv[], Routing * const routing, const App * const app) {
   if (argc != 3) {
     routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
@@ -28,7 +28,7 @@ bool validator_rename(const int argc, const char * const argv[], Routing * const
     return false;
   }
 
-  snprintf(path, PATH_MAX, "%s/%s.db", app.location.storage, table);
+  snprintf(path, PATH_MAX, "%s/%s.db", app->location.storage, table);
 
   if (access(path, F_OK) != 0) {
     routing->message = STASH_MSG_TABLE_NOT_EXISTS;

@@ -7,7 +7,7 @@
 #include "routes.h"
 #include "routing.h"
 
-Routing router(const int argc, const char * const argv[], const App app) {
+Routing router(const int argc, const char * const argv[], const App * const app) {
   Routing routing = {
       .command = nullptr,
       .message = nullptr,

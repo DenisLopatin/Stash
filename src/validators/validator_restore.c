@@ -6,7 +6,7 @@
 
 #include "validator_messages.h"
 
-bool validator_restore(const int argc, const char * const argv[], Routing * const routing, const App app) {
+bool validator_restore(const int argc, const char * const argv[], Routing * const routing, const App * const app) {
   if (argc != 2) {
     routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
@@ -18,8 +18,8 @@ bool validator_restore(const int argc, const char * const argv[], Routing * cons
   char table_path[PATH_MAX];
   const char * const archive = argv[1];
 
-  snprintf(archive_path, PATH_MAX, "%s/%s.tar.gz", app.location.archive, archive);
-  snprintf(table_path, PATH_MAX, "%s/%s.db", app.location.storage, archive);
+  snprintf(archive_path, PATH_MAX, "%s/%s.tar.gz", app->location.archive, archive);
+  snprintf(table_path, PATH_MAX, "%s/%s.db", app->location.storage, archive);
 
   if (access(table_path, F_OK) == 0) {
     routing->message = STASH_MSG_TABLE_ALREADY_EXISTS;

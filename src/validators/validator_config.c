@@ -6,7 +6,7 @@
 
 #include "validator_messages.h"
 
-bool validator_config(const int argc, const char * const argv[], Routing * const routing, const App app) {
+bool validator_config(const int argc, const char * const argv[], Routing * const routing, const App * const app) {
   if (argc != 3) {
     routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
@@ -78,7 +78,7 @@ bool validator_config(const int argc, const char * const argv[], Routing * const
     constexpr int max_table_name = 255;
     char table[max_table_name];
 
-    snprintf(table, max_table_name, "%s/%s.db", app.location.storage, value);
+    snprintf(table, max_table_name, "%s/%s.db", app->location.storage, value);
 
     FILE * storage = fopen(table, "r");
 

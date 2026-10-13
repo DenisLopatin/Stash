@@ -7,7 +7,7 @@
 
 #include "validator_messages.h"
 
-bool validator_drop(const int argc, const char * const argv[], Routing * const routing, const App app) {
+bool validator_drop(const int argc, const char * const argv[], Routing * const routing, const App * const app) {
   if (argc == 1 || argc > 3) {
     routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
@@ -30,9 +30,9 @@ bool validator_drop(const int argc, const char * const argv[], Routing * const r
   char path[PATH_MAX];
   const char * const table = argv[1];
 
-  snprintf(path, PATH_MAX, "%s/%s.db", app.location.storage, table);
+  snprintf(path, PATH_MAX, "%s/%s.db", app->location.storage, table);
 
-  const char * const current_table = app.ini.tables_primary;
+  const char * const current_table = app->ini.tables_primary;
 
   if (strcmp(table, current_table) == 0) {
     routing->message = STASH_VALIDATOR_MSG_DROP_PRIMARY;

@@ -7,14 +7,14 @@
 
 #include "data/storage.h"
 
-int cmd_get(const int argc [[maybe_unused]], const char * const argv[], const App app) {
+int cmd_get(const int argc [[maybe_unused]], const char * const argv[], App * const app) {
   const char * const value = argv[1];
 
   constexpr int max_table_name = 255;
   char table[max_table_name];
 
-  const char * const current_table = app.ini.tables_current;
-  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, current_table);
+  const char * const current_table = app->ini.tables_current;
+  snprintf(table, max_table_name, "%s/%s.db", app->location.storage, current_table);
 
   TableHeaderScheme table_header_scheme;
   const int fd = open(table, O_APPEND);
@@ -50,4 +50,3 @@ int cmd_get(const int argc [[maybe_unused]], const char * const argv[], const Ap
 
   return EX_OK;
 }
-

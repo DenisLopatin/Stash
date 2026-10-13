@@ -11,7 +11,7 @@ void rename_route_test_success([[maybe_unused]] void ** state) {
   const char * const argv[100] = {"/home/user/desktop/stash", "rename", "table_old_name", "table_new_name"};
   const App app = {};
 
-  const Routing routing = router(argc - 1, argv + 1, app);
+  const Routing routing = router(argc - 1, argv + 1, &app);
 
   assert_ptr_equal(routing.command, cmd_rename);
 }

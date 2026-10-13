@@ -7,7 +7,7 @@
 #include "validator_messages.h"
 
 bool validator_info(const int argc, [[maybe_unused]] const char * const argv[], Routing * const routing,
-                    [[maybe_unused]] const App app) {
+                    [[maybe_unused]] const App * const app) {
   if (argc == 1) {
     return true;
   }
@@ -22,7 +22,7 @@ bool validator_info(const int argc, [[maybe_unused]] const char * const argv[], 
   char path[PATH_MAX];
   const char * const table = argv[1];
 
-  snprintf(path, PATH_MAX, "%s/%s.db", app.location.storage, table);
+  snprintf(path, PATH_MAX, "%s/%s.db", app->location.storage, table);
 
   if (access(path, F_OK) != 0) {
     routing->message = STASH_MSG_TABLE_NOT_EXISTS;

@@ -18,7 +18,7 @@ void validator_redo_success_test(void ** state) {
   fflush(app->environment.history);
   rewind(app->environment.history);
 
-  const int status = validator_redo(argc - 1, argv + 1, &routing, *app);
+  const int status = validator_redo(argc - 1, argv + 1, &routing, app);
 
   fflush(app->environment.history);
   ftruncate(fileno(app->environment.history), 0);

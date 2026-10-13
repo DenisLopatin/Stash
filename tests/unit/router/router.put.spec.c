@@ -11,7 +11,7 @@ void put_route_test_success([[maybe_unused]] void ** state) {
   const char * const argv[100] = {"/home/user/desktop/stash", "put", "key", "value"};
   const App app = {};
 
-  const Routing routing = router(argc - 1, argv + 1, app);
+  const Routing routing = router(argc - 1, argv + 1, &app);
 
   assert_ptr_equal(routing.command, cmd_put);
 }

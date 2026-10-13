@@ -12,7 +12,7 @@ void validator_remove_success_test(void ** state) {
   const auto app = (App *)*state;
   Routing routing = {};
 
-  const int status = validator_remove(argc - 1, argv + 1, &routing, *app);
+  const int status = validator_remove(argc - 1, argv + 1, &routing, app);
 
   assert_true(status);
   assert_int_equal(routing.code, EX_OK);

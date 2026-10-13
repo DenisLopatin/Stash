@@ -30,7 +30,7 @@ void validator_get_crc_failed_test(void ** state) {
   fflush(table);
   fclose(table);
 
-  const int status = validator_get(argc - 1, argv + 1, &routing, *app);
+  const int status = validator_get(argc - 1, argv + 1, &routing, app);
 
   table = fopen(path, "r+b");
   rewind(table);

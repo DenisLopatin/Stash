@@ -21,7 +21,7 @@ void validator_delete_table_noperm_failed_test(void ** state) {
 
   chmod(path, S_IRUSR | S_IRGRP | S_IROTH);
 
-  const int status = validator_delete(argc - 1, argv + 1, &routing, *app);
+  const int status = validator_delete(argc - 1, argv + 1, &routing, app);
 
   chmod(path, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
 

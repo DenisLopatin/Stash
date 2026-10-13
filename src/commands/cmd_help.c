@@ -5,7 +5,7 @@
 
 #include "colors.h"
 
-int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] const App app) {
+int cmd_help([[maybe_unused]] int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] App * const app) {
   const char * const message =
       ANSI_COLOR_MAGENTA "Example usage:\n\n" ANSI_COLOR_RESET
 

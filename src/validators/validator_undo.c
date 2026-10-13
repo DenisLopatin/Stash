@@ -6,7 +6,7 @@
 #include "validator_messages.h"
 
 bool validator_undo(const int argc, [[maybe_unused]] const char * const argv[], Routing * const routing,
-                    const App app) {
+                    const App * const app) {
   if (argc != 1) {
     routing->message = STASH_MSG_INCORRECT_ARGC;
     routing->code = EX_USAGE;
@@ -16,7 +16,7 @@ bool validator_undo(const int argc, [[maybe_unused]] const char * const argv[], 
 
   struct stat st;
 
-  if (fstat(fileno(app.environment.history), &st) != 0) {
+  if (fstat(fileno(app->environment.history), &st) != 0) {
     routing->message = STASH_VALIDATOR_MSG_HISTORY_METADATA_ERROR;
     routing->code = EX_USAGE;
 
