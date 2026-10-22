@@ -7,4 +7,4 @@
  *
  * @file ../../tests/unit/router/router.spec.h
  */
-Routing router(int argc, const char * const argv[], App app);
+Routing router(int argc, const char * const argv[]);

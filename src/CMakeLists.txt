@@ -1,6 +1,6 @@
 add_library(types INTERFACE)
+add_library(constants INTERFACE)
 add_library(messages INTERFACE)
-target_include_directories(messages INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/messages)
 add_library(
   validators STATIC
     validators/validator_use.c
@@ -26,8 +26,9 @@ add_library(
     validators/validator_help.c
     validators/validator_version.c
     validators/validator_inspire.c
+    validators/validator_empty.c
 )
-add_library(app STATIC app/app_setup.c app/app_exec.c)
+add_library(app STATIC app/app_setup.c app/app_exec.c app/app_teardown.c)
 add_library(archivist STATIC archivist/json.c archivist/tar.c)
 add_library(router STATIC router/router.c router/routes.c)
 add_library(autocomplete STATIC autocomplete/autocomplete.c)
@@ -42,9 +43,10 @@ add_library(
     bootstrap/producer/infrastructure/producer_storage.c
     bootstrap/producer/tables/producer_main_migration.c
     bootstrap/producer/infrastructure/producer_archive.c
+    bootstrap/producer/infrastructure/producer_state.c
 )
 add_library(spellchecking STATIC spellchecking/levenshtein.c)
-add_library(tools STATIC tools/nullable.c tools/measure.c tools/crc32.c tools/resursable.c)
+add_library(tools STATIC tools/nullable.c tools/measure.c tools/crc32.c tools/resursable.c tools/dirr.c)
 add_library(
   commands STATIC
     commands/cmd_config.c
@@ -73,13 +75,16 @@ add_library(
     commands/cmd_open.c
 )
 
-target_link_libraries(app PUBLIC messages PRIVATE bootstrap router types)
-target_link_libraries(validators PUBLIC messages PRIVATE bootstrap tools types)
-target_link_libraries(commands PUBLIC messages PRIVATE bootstrap tools types)
-target_link_libraries(router PRIVATE commands validators types)
-target_link_libraries(bootstrap PUBLIC messages PRIVATE iniparser-static tools types)
+target_link_libraries(app PUBLIC iniparser-static constants messages PRIVATE bootstrap router types)
+target_link_libraries(validators PUBLIC iniparser-static messages PRIVATE bootstrap tools types)
+target_link_libraries(commands PUBLIC messages PRIVATE iniparser-static bootstrap tools types)
+target_link_libraries(router PUBLIC iniparser-static PRIVATE commands validators types)
+target_link_libraries(bootstrap PUBLIC iniparser-static constants messages PRIVATE tools types)
 target_link_libraries(tools PRIVATE bootstrap types)
+target_link_libraries(types INTERFACE iniparser-static)
 
+target_include_directories(messages INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/messages)
+target_include_directories(constants INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/constants)
 target_include_directories(app PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/app)
 target_include_directories(validators PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/validators)
 target_include_directories(types INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/types)

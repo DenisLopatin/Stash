@@ -3,7 +3,6 @@
 #include <unistd.h>
 
 #include "app.h"
-#include "routing.h"
 #include "validator_undo.h"
 #include "validators.spec.h"
 
@@ -11,19 +10,18 @@ void validator_undo_success_test(void ** state) {
   constexpr char argc = 2;
   const char * const argv[] = {"/home/user/desktop/stash", "undo"};
   const auto app = (App *)*state;
-  Routing routing = {};
 
   constexpr char command[] = "put key value\n";
   fwrite(command, sizeof(command) - 1, 1, app->environment.history);
   fflush(app->environment.history);
   rewind(app->environment.history);
 
-  const int status = validator_undo(argc - 1, argv + 1, &routing, *app);
+  const int status = validator_undo(argc - 1, argv + 1, *app);
 
   fflush(app->environment.history);
   ftruncate(fileno(app->environment.history), 0);
   rewind(app->environment.history);
 
   assert_true(status);
-  assert_int_equal(routing.code, EX_OK);
+  assert_int_equal(app->error.code, EX_OK);
 }

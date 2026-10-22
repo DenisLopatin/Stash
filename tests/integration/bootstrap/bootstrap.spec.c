@@ -78,8 +78,8 @@ void bootstrap_initialization_app_success(void ** state) {
   assert_non_null(table_scheme.CRC32);
   assert_int_equal(table_scheme.status, 1);
   assert_int_equal(table_scheme.reserved, 0);
-  assert_int_equal(table_scheme.k_len, 13);
-  assert_int_equal(table_scheme.v_len, 47);
+  assert_int_equal(table_scheme.key_length, 13);
+  assert_int_equal(table_scheme.value_length, 47);
   assert_string_equal((char *) table_scheme.key, "documentation");
   assert_string_equal((char *) table_scheme.value, "https://github.com/DenisLopatin.github.io/stash");
 

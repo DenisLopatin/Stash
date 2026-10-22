@@ -1,5 +1,6 @@
 #include "cmd_put.h"
 
+#include <assert.h>
 #include <fcntl.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -11,11 +12,12 @@
 #include "data/storage.h"
 
 int cmd_put([[maybe_unused]] const int argc, const char * const argv[], App app) {
-  constexpr int max_table_name = 255;
-  char table[max_table_name];
+  char table[PATH_MAX];
 
   const char * const current_table = app.ini.tables_current;
-  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, current_table);
+  const int characters = snprintf(table, PATH_MAX, "%s/%s.db", app.location.storage, current_table);
+
+  assert(characters <= PATH_MAX && characters >= 0);
 
   TableHeaderScheme table_header_scheme = {};
   const int fd = open(table, O_RDWR | O_APPEND);
@@ -24,19 +26,17 @@ int cmd_put([[maybe_unused]] const int argc, const char * const argv[], App app)
   const int value_length = table_header_scheme.value_length;
 
   void * record_ptr = nullptr;
-  TableScheme table_scheme = {};
-  Table64Scheme table64_scheme = {};
-  Table128Scheme table128_scheme = {};
-  Table256Scheme table256_scheme = {};
 
   if (value_length == 0) {
+    TableScheme table_scheme = {};
+
     const char * key = argv[1];
     const size_t key_len = strlen(key);
 
     table_scheme.status = 1;
     table_scheme.reserved = 0;
-    table_scheme.k_len = key_len;
-    table_scheme.v_len = 0;
+    table_scheme.key_length = key_len;
+    table_scheme.value_length = 0;
     memcpy(table_scheme.key, key, key_len);
     memcpy(table_scheme.value, "", 0);
 
@@ -50,13 +50,15 @@ int cmd_put([[maybe_unused]] const int argc, const char * const argv[], App app)
   }
 
   if (value_length == 40) {
+    Table64Scheme table64_scheme = {};
+
     const char * key = argv[1];
     const size_t key_len = strlen(key);
 
     table64_scheme.status = 1;
     table64_scheme.reserved = 0;
-    table64_scheme.k_len = key_len;
-    table64_scheme.v_len = 0;
+    table64_scheme.key_length = key_len;
+    table64_scheme.value_length = 0;
     memcpy(table64_scheme.key, key, key_len);
     memcpy(table64_scheme.value, "", 0);
 
@@ -70,13 +72,15 @@ int cmd_put([[maybe_unused]] const int argc, const char * const argv[], App app)
   }
 
   if (value_length == 64) {
+    Table128Scheme table128_scheme = {};
+
     const char * key = argv[1];
     const size_t key_len = strlen(key);
 
     table128_scheme.status = 1;
     table128_scheme.reserved = 0;
-    table128_scheme.k_len = key_len;
-    table128_scheme.v_len = 0;
+    table128_scheme.key_length = key_len;
+    table128_scheme.value_length = 0;
     memcpy(table128_scheme.key, key, key_len);
     memcpy(table128_scheme.value, "", 0);
 
@@ -90,13 +94,15 @@ int cmd_put([[maybe_unused]] const int argc, const char * const argv[], App app)
   }
 
   if (value_length == 192) {
+    Table256Scheme table256_scheme = {};
+
     const char * key = argv[1];
     const size_t key_len = strlen(key);
 
     table256_scheme.status = 1;
     table256_scheme.reserved = 0;
-    table256_scheme.k_len = key_len;
-    table256_scheme.v_len = 0;
+    table256_scheme.key_length = key_len;
+    table256_scheme.value_length = 0;
     memcpy(table256_scheme.key, key, key_len);
     memcpy(table256_scheme.value, "", 0);
 

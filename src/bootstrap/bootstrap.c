@@ -1,5 +1,4 @@
 #include "bootstrap.h"
-#include "bootstrap_messages.h"
 
 #include <dictionary.h>
 #include <dirent.h>
@@ -7,6 +6,8 @@
 #include <stdio.h>
 #include <sysexits.h>
 
+#include "constants.h"
+#include "bootstrap_messages.h"
 #include "bootstrapper.h"
 #include "measure.h"
 #include "nullable.h"
@@ -14,6 +15,7 @@
 #include "producer/infrastructure/producer_config.h"
 #include "producer/infrastructure/producer_history.h"
 #include "producer/infrastructure/producer_logging.h"
+#include "producer/infrastructure/producer_state.h"
 #include "producer/infrastructure/producer_storage.h"
 #include "producer/producer.h"
 #include "producer/root/producer_root.h"
@@ -23,6 +25,7 @@ int bootstrap(App * const app) {
   char app_config_folder[PATH_MAX];
   char app_share_folder[PATH_MAX];
   char config_path[PATH_MAX];
+  char state_path[PATH_MAX];
   char history_path[PATH_MAX];
   char logging_path[PATH_MAX];
   char tables_path[PATH_MAX];
@@ -33,10 +36,19 @@ int bootstrap(App * const app) {
   snprintf(app_share_folder, PATH_MAX, "%s", app->location.app);
   snprintf(tables_path, PATH_MAX, "%s", app->location.storage);
   snprintf(archive_path, PATH_MAX, "%s", app->location.archive);
-  snprintf(config_path, PATH_MAX, "%s/stash.ini", app->location.config);
-  snprintf(logging_path, PATH_MAX, "%s/stash.log", app->location.app);
-  snprintf(history_path, PATH_MAX, "%s/.history", app->location.app);
-  snprintf(main_table, PATH_MAX, "%s/main.db", app->location.storage);
+  snprintf(state_path, PATH_MAX, "%s", app->location.state);
+
+  const int ini_chars = snprintf(config_path, PATH_MAX, "%s/stash.ini", app->location.config);
+  const int log_chars = snprintf(logging_path, PATH_MAX, "%s/stash.log", app->location.state);
+  const int history_chars = snprintf(history_path, PATH_MAX, "%s/.history", app->location.state);
+  const int main_db_chars = snprintf(main_table, PATH_MAX, "%s/main.db", app->location.storage);
+
+  if (ini_chars > PATH_MAX || log_chars > PATH_MAX || history_chars > PATH_MAX || main_db_chars > PATH_MAX) {
+    app->error.message = STASH_BOOTSTRAP_MSG_FILENAME_TOO_LONG;
+    app->error.code = EX_IOERR;
+
+    return EX_IOERR;
+  }
 
   if (!measure(8, app_config_folder, app_share_folder, config_path, logging_path, history_path, tables_path,
                archive_path, main_table)) {
@@ -50,6 +62,7 @@ int bootstrap(App * const app) {
       {.loader.builder = producer_root,           .loader.resource = app_config_folder},
       {.loader.builder = producer_root,           .loader.resource = app_share_folder },
       {.loader.builder = producer_config,         .loader.resource = config_path      },
+      {.loader.builder = producer_state,          .loader.resource = state_path       },
       {.loader.builder = producer_logging,        .loader.resource = logging_path     },
       {.loader.builder = producer_history,        .loader.resource = history_path     },
       {.loader.builder = producer_storage,        .loader.resource = tables_path      },
@@ -64,7 +77,7 @@ int bootstrap(App * const app) {
     return producer_code;
   }
 
-  FILE * config = fopen(config_path, "a");
+  FILE * config = fopen(config_path, "w");
   FILE * logging = fopen(logging_path, "a");
   FILE * history = fopen(history_path, "a");
 
@@ -78,11 +91,12 @@ int bootstrap(App * const app) {
     return EX_IOERR;
   }
 
+  dictionary * const ini = iniparser_load(config_path);
+
   app->environment.config = config;
   app->environment.logging = logging;
   app->environment.history = history;
-
-  dictionary * const ini = iniparser_load(app->location.config);
+  app->environment.ini = ini;
 
   if (ini == nullptr) {
     app->error.message = STASH_BOOTSTRAP_MSG_INI_NOT_FOUND;
@@ -91,17 +105,16 @@ int bootstrap(App * const app) {
     return EX_USAGE;
   }
 
-  app->ini.user_name = (char *)iniparser_getstring(ini, "user::name", "Guest");
-  app->ini.history_history = (char *)iniparser_getstring(ini, "history::history", "enable");
-  app->ini.history_max_commands = (size_t)iniparser_getstring(ini, "history::max_commands", "500");
-  app->ini.database_max_tables = (size_t)iniparser_getstring(ini, "database::max_tables", "10");
-  app->ini.tables_current = (char *)iniparser_getstring(ini, "tables::current", "main");
-  app->ini.tables_primary = (char *)iniparser_getstring(ini, "tables::primary", "main");
-  app->ini.tables_max_size = (char *)iniparser_getstring(ini, "tables::max_size", "10MiB");
-  app->ini.location_config_path = (char *)iniparser_getstring(ini, "location::config_path", "/.config/stash/");
-  app->ini.location_storage_path = (char *)iniparser_getstring(ini, "location::storage_path", "/.local/share/stash/");
-
-  iniparser_freedict(ini);
+  app->ini.user_name = (char *)iniparser_getstring(ini, INI_USER_NAME, "Guest");
+  app->ini.history_status = (char *)iniparser_getstring(ini, INI_HISTORY_STATUS, "enable");
+  app->ini.history_commands = (size_t)iniparser_getint(ini, INI_HISTORY_COMMANDS, 500);
+  app->ini.tables_limit = (size_t)iniparser_getint(ini, INI_TABLES_LIMIT, 10);
+  app->ini.tables_current = (char *)iniparser_getstring(ini, INI_TABLES_CURRENT, "main");
+  app->ini.tables_primary = (char *)iniparser_getstring(ini, INI_TABLES_PRIMARY, "main");
+  app->ini.tables_size = (char *)iniparser_getstring(ini, INI_TABLES_SIZE, "10MiB");
+  app->ini.location_config = (char *)iniparser_getstring(ini, INI_LOCATION_CONFIG, "/.config/stash/");
+  app->ini.location_storage = (char *)iniparser_getstring(ini, INI_LOCATION_STORAGE, "/.local/share/stash/");
+  app->ini.location_storage = (char *)iniparser_getstring(ini, INI_LOCATION_STATE, "/.local/share/stash/");
 
   return EX_OK;
 }

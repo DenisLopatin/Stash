@@ -5,11 +5,10 @@
 
 #include "validator_messages.h"
 
-bool validator_redo(const int argc, [[maybe_unused]] const char * const argv[], Routing * const routing,
-                    const App app) {
+bool validator_redo(const int argc, [[maybe_unused]] const char * const argv[], App app) {
   if (argc != 1) {
-    routing->message = STASH_MSG_INCORRECT_ARGC;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_MSG_INCORRECT_ARGC;
+    app.error.code = EX_USAGE;
 
     return false;
   }
@@ -17,15 +16,15 @@ bool validator_redo(const int argc, [[maybe_unused]] const char * const argv[], 
   struct stat st;
 
   if (fstat(fileno(app.environment.history), &st) != 0) {
-    routing->message = STASH_VALIDATOR_MSG_HISTORY_METADATA_ERROR;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_VALIDATOR_MSG_HISTORY_METADATA_ERROR;
+    app.error.code = EX_USAGE;
 
     return false;
   }
 
   if (st.st_size == 0) {
-    routing->message = STASH_VALIDATOR_MSG_HISTORY_EMPTY;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_VALIDATOR_MSG_HISTORY_EMPTY;
+    app.error.code = EX_USAGE;
 
     return false;
   }

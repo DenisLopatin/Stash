@@ -4,10 +4,10 @@
 
 #include "validator_messages.h"
 
-bool validator_optimize(const int argc, [[maybe_unused]] const char * const argv[], Routing * routing, const App app) {
+bool validator_optimize(const int argc, [[maybe_unused]] const char * const argv[], App app) {
   if (argc < 1 || argc > 2) {
-    routing->message = STASH_MSG_INCORRECT_ARGC;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_MSG_INCORRECT_ARGC;
+    app.error.code = EX_USAGE;
 
     return false;
   }
@@ -16,17 +16,23 @@ bool validator_optimize(const int argc, [[maybe_unused]] const char * const argv
     return true;
   }
 
-  constexpr int max_table_name = 255;
-  char table[max_table_name];
+  char table[PATH_MAX];
   const char * const passed_table = argv[1];
 
-  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, passed_table);
+  const int characters = snprintf(table, PATH_MAX, "%s/%s.db", app.location.storage, passed_table);
+
+  if (characters >= PATH_MAX) {
+    app.error.message = STASH_VALIDATOR_MSG_CREATE_PATH_LENGTH_EXCEEDED;
+    app.error.code = EX_USAGE;
+
+    return false;
+  }
 
   FILE * storage = fopen(table, "rb");
 
   if (storage == nullptr) {
-    routing->message = STASH_MSG_CANT_OPEN_TABLE;
-    routing->code = EX_IOERR;
+    app.error.message = STASH_MSG_CANT_OPEN_TABLE;
+    app.error.code = EX_IOERR;
 
     return false;
   }

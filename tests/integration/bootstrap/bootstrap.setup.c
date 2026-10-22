@@ -27,6 +27,7 @@ int bootstrap_setup(void ** state) {
       .app = ".local/share/stash",
       .storage = ".local/share/stash/tables",
       .archive = ".local/share/stash/archive",
+      .state = ".local/state/",
   };
 
   static App app = {
@@ -36,36 +37,57 @@ int bootstrap_setup(void ** state) {
   };
 
   if (mkdir("app", 0755) != 0) {
-      return EX_IOERR;
-  }
-
-  if (mkdir("app/.config", 0755) != 0) {
-      return EX_IOERR;
-  }
-
-  if (mkdir("app/.config/stash", 0755) != 0) {
     return EX_IOERR;
   }
 
-  if (mkdir("app/.local", 0755) != 0) {
-    return EX_IOERR;
-  }
+  // if (mkdir("app/.config", 0755) != 0) {
+  //   return EX_IOERR;
+  // }
+  //
+  // if (mkdir("app/.config/stash", 0755) != 0) {
+  //   return EX_IOERR;
+  // }
+  //
+  // if (mkdir("app/.local", 0755) != 0) {
+  //   return EX_IOERR;
+  // }
+  //
+  // if (mkdir("app/.local/state", 0755) != 0) {
+  //   return EX_IOERR;
+  // }
+  //
+  // if (mkdir("app/.local/share", 0755) != 0) {
+  //   return EX_IOERR;
+  // }
+  //
+  // if (mkdir("app/.local/share/stash", 0755) != 0) {
+  //   return EX_IOERR;
+  // }
+  //
+  // if (mkdir("app/.local/share/stash/archive", 0755) != 0) {
+  //   return EX_IOERR;
+  // }
+  //
+  // if (mkdir("app/.local/share/stash/tables", 0755) != 0) {
+  //   return EX_IOERR;
+  // }
 
-  if (mkdir("app/.local/share", 0755) != 0) {
-    return EX_IOERR;
-  }
+  // if (mkdir("app/.local/share/stash/tables/dummy.db", 0644) != 0) {
+  //   return EX_IOERR;
+  // }
+  //
+  // creat("app/.local/share/stash/tables/dummy.db", S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+  // creat("app/.local/share/stash/archive/archive.tar.gz", S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
 
-  if (mkdir("app/.local/share/stash", 0755) != 0) {
-    return EX_IOERR;
-  }
+  snprintf(app.location.config, PATH_MAX, "%s/%s", home, location.config);
+  snprintf(app.location.app, PATH_MAX, "%s/%s", home, location.app);
+  snprintf(app.location.storage, PATH_MAX, "%s/%s", home, location.storage);
+  snprintf(app.location.archive, PATH_MAX, "%s/%s", home, location.archive);
+  snprintf(app.location.state, PATH_MAX, "%s/%s", home, app.location.state);
 
-  if (mkdir("app/.local/share/stash/archive", 0755) != 0) {
-    return EX_IOERR;
-  }
+  const int initialization_code = bootstrap(&app);
 
-  if (mkdir("app/.local/share/stash/tables", 0755) != 0) {
-    return EX_IOERR;
-  }
+  puts(app.error.message);
 
   if (mkdir("app/.local/share/stash/tables/dummy.db", 0644) != 0) {
     return EX_IOERR;
@@ -73,13 +95,7 @@ int bootstrap_setup(void ** state) {
 
   creat("app/.local/share/stash/tables/dummy.db", S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
   creat("app/.local/share/stash/archive/archive.tar.gz", S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
-
-  snprintf(app.location.config, PATH_MAX, "%s/%s", home, location.config);
-  snprintf(app.location.app, PATH_MAX, "%s/%s", home, location.app);
-  snprintf(app.location.storage, PATH_MAX, "%s/%s", home, location.storage);
-  snprintf(app.location.archive, PATH_MAX, "%s/%s", home, location.archive);
-
-  const int initialization_code = bootstrap(&app);
+  printf("%d", initialization_code);
 
   if (initialization_code != 0) {
     return EX_USAGE;

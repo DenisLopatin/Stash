@@ -2,7 +2,7 @@
 
 #define STASH_MSG_INCORRECT_ARGC "Incorrect number of arguments passed for the command."
 
-#define STASH_MSG_TABLE_NOT_EXISTS "The table is not exists."
+#define STASH_MSG_TABLE_NOT_EXISTS "The table does not exists."
 #define STASH_MSG_TABLE_ALREADY_EXISTS "The table is already exists."
 #define STASH_MSG_NOPERM "You do not have permission to manipulate this table."
 

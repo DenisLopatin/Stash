@@ -2,4 +2,4 @@
 
 #include "routing.h"
 
-bool validator_info(int argc, const char * const argv[], Routing * routing, App app);
+bool validator_info(int argc, const char * const argv[], App app);

@@ -2,7 +2,7 @@
 
 #include "resursable.h"
 
-void resursable_failed([[maybe_unused]] void ** state) {
+void resursable_nullptr([[maybe_unused]] void ** state) {
   const char * const url = nullptr;
   
   const bool result = resursable(url);

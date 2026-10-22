@@ -3,6 +3,7 @@ cmake_minimum_required(VERSION 3.28)
 project(stash C)
 set(CMAKE_C_STANDARD 23)
 
+# TODO: check DCMAKE_BUILD_TYPE add flags
 if (DCMAKE_BUILD_TYPE STREQUAL "Debug")
   add_compile_options(
     -fsanitize=address
@@ -32,11 +33,10 @@ target_link_libraries(
     router
     autocomplete
     bootstrap
-    environment
     types
     commands
-    fs
-    memory
     spellchecking
     tools
+    messages
+    validators
 )

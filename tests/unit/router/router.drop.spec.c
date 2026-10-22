@@ -9,9 +9,8 @@
 void drop_route_test_success([[maybe_unused]] void ** state) {
   constexpr int argc = 3;
   const char * const argv[100] = {"/home/user/desktop/stash", "drop", "table"};
-  const App app = {};
 
-  const Routing routing = router(argc - 1, argv + 1, app);
+  const Routing routing = router(argc - 1, argv + 1);
 
   assert_ptr_equal(routing.command, cmd_drop);
 }

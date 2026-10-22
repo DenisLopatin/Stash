@@ -1,20 +1,26 @@
 #include "app_exec.h"
 
+#include <sysexits.h>
+
 #include "executor.h"
 #include "router.h"
 #include "routing.h"
+#include "validator_messages.h"
 
 App app_exec(App app, const int argc, const char * const argv[]) {
-  const Routing routing = router(argc - 1, argv + 1, app);
+  const Routing routing = router(argc - 1, argv + 1);
+  const validator validator = routing.validator;
 
-  const uint8_t code = routing.code;
-  char * const message = routing.message;
+  if (!validator(argc, argv, app)) {
+    app.error.message = STASH_VALIDATOR_VALIDATION_ERROR;
+    app.error.code = EX_USAGE;
+
+    return app;
+  }
+
   const executor command = routing.command;
 
-  if (code != 0) {
-    app.error.code = code;
-    app.error.message = message;
-
+  if (app.error.code != 0) {
     return app;
   }
 

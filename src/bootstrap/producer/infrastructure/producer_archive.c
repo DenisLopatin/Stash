@@ -15,8 +15,6 @@ int producer_archive(const char * const path, char ** error) {
 
       return EX_IOERR;
     }
-
-    return EX_OK;
   }
 
   closedir(is_archive_dir_exists);

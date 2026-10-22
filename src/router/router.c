@@ -6,12 +6,12 @@
 #include "cmd_version.h"
 #include "routes.h"
 #include "routing.h"
+#include "validator_empty.h"
 
-Routing router(const int argc, const char * const argv[], const App app) {
+Routing router(const int argc, const char * const argv[]) {
   Routing routing = {
       .command = nullptr,
-      .message = nullptr,
-      .code = 0,
+      .validator = nullptr,
   };
 
   if (argc == 0) {
@@ -28,17 +28,15 @@ Routing router(const int argc, const char * const argv[], const App app) {
     const validator validator = routes[i].validator;
 
     if (strcmp(command, route) == 0) {
-      if (!validator(argc, argv, &routing, app)) {
-        return routing;
-      }
-
       routing.command = routes[i].executor;
+      routing.validator = validator;
 
       return routing;
     }
   }
 
   routing.command = cmd_not_found;
+  routing.validator = validator_empty;
 
   return routing;
 }

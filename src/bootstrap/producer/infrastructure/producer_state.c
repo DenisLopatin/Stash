@@ -1,0 +1,26 @@
+#include "producer/infrastructure/producer_state.h"
+
+#include <dirent.h>
+#include <sys/stat.h>
+#include <sysexits.h>
+
+int producer_state(const char * const path, char ** error) {
+  DIR * is_tables_dir_exists = opendir(path);
+
+  if (is_tables_dir_exists == nullptr) {
+    const int status = mkdir(path, 0755);
+
+    if (status == -1) {
+      *error = "The standard configuration path `/.local` not exists";
+
+      return EX_IOERR;
+    }
+
+    return EX_OK;
+  }
+
+  closedir(is_tables_dir_exists);
+
+  return EX_OK;
+}
+

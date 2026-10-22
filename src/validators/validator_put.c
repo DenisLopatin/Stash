@@ -7,29 +7,34 @@
 #include "data/storage.h"
 #include "validator_messages.h"
 
-bool validator_put(const int argc, const char * const argv[], Routing * const routing, const App app) {
+bool validator_put(const int argc, const char * const argv[], App app) {
   if (argc != 3) {
-    routing->message = STASH_MSG_INCORRECT_ARGC;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_MSG_INCORRECT_ARGC;
+    app.error.code = EX_USAGE;
 
     return false;
   }
 
-  constexpr int max_table_name = 255;
-
   const char * const key = argv[1];
   const char * const value = argv[2];
-  char table[max_table_name];
+  char table[PATH_MAX];
 
   const char * const current_table = app.ini.tables_current;
 
-  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, current_table);
+  const int characters = snprintf(table, PATH_MAX, "%s/%s.db", app.location.storage, current_table);
+
+  if (characters >= PATH_MAX) {
+    app.error.message = STASH_VALIDATOR_MSG_CREATE_PATH_LENGTH_EXCEEDED;
+    app.error.code = EX_USAGE;
+
+    return false;
+  }
 
   FILE * storage = fopen(table, "rb");
 
   if (storage == nullptr) {
-    routing->message = STASH_MSG_CANT_OPEN_TABLE;
-    routing->code = EX_IOERR;
+    app.error.message = STASH_MSG_CANT_OPEN_TABLE;
+    app.error.code = EX_IOERR;
 
     return false;
   }
@@ -40,8 +45,8 @@ bool validator_put(const int argc, const char * const argv[], Routing * const ro
   const size_t count = fread(&table_header_scheme, sizeof(table_header_scheme), 1, storage);
 
   if (count != 1) {
-    routing->message = STASH_MSG_FILE_CORRUPTED;
-    routing->code = EX_IOERR;
+    app.error.message = STASH_MSG_FILE_CORRUPTED;
+    app.error.code = EX_IOERR;
 
     fclose(storage);
 
@@ -51,8 +56,8 @@ bool validator_put(const int argc, const char * const argv[], Routing * const ro
   const uint32_t crc = crc32(&table_header_scheme.is_protected, size);
 
   if (table_header_scheme.CRC32 != crc) {
-    routing->message = STASH_MSG_HEADER_CORRUPTED;
-    routing->code = EX_IOERR;
+    app.error.message = STASH_MSG_HEADER_CORRUPTED;
+    app.error.code = EX_IOERR;
 
     fclose(storage);
 
@@ -63,8 +68,8 @@ bool validator_put(const int argc, const char * const argv[], Routing * const ro
   const int value_length = table_header_scheme.value_length;
 
   if (strlen(key) > key_length) {
-    routing->message = STASH_MSG_KEY_LENGTH_EXCEEDED;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_MSG_KEY_LENGTH_EXCEEDED;
+    app.error.code = EX_USAGE;
 
     fclose(storage);
 
@@ -72,8 +77,8 @@ bool validator_put(const int argc, const char * const argv[], Routing * const ro
   }
 
   if (strlen(value) > value_length) {
-    routing->message = STASH_MSG_VALUE_LENGTH_EXCEEDED;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_MSG_VALUE_LENGTH_EXCEEDED;
+    app.error.code = EX_USAGE;
 
     fclose(storage);
 

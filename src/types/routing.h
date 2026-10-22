@@ -1,11 +1,9 @@
 #pragma once
 
-#include <stdint.h>
-
 #include "executor.h"
+#include "validator.h"
 
 typedef struct {
   executor command;
-  char * message;
-  uint8_t code;
+  validator validator;
 } Routing;

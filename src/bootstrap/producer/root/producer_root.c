@@ -1,17 +1,27 @@
 #include "producer_root.h"
 
-#include <sysexits.h>
+#include <asm-generic/errno-base.h>
 #include <dirent.h>
-#include <sys/stat.h>
+#include <errno.h>
+#include <stdio.h>
+#include <sysexits.h>
+
+#include "dirr.h"
 
 int producer_root(const char * path, char ** error) {
-  if (opendir(path) == nullptr) {
-    if (mkdir(path, 0755) != 0) {
-      *error = "Can't create 'stash' root folder.";
+  DIR * is_root_dir_exists = opendir(path);
 
-      return EX_IOERR;
+  if (is_root_dir_exists == nullptr) {
+    if (!dirr(path, 0700)) {
+      if (errno != EEXIST) {
+        *error = "Error when creating the '.local/share/stash' root folder.";
+
+        return EX_IOERR;
+      }
     }
   }
+  
+  closedir(is_root_dir_exists);
 
   return EX_OK;
 }

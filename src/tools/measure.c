@@ -5,7 +5,7 @@
 #include <string.h>
 
 bool measure(const size_t count, ...) {
-  va_list args;
+  va_list args = {};
   va_start(args);
 
   for (size_t i = 0; i < count; i++) {

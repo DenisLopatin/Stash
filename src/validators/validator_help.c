@@ -5,11 +5,10 @@
 
 #include "validator_messages.h"
 
-bool validator_help(const int argc, [[maybe_unused]] const char * const argv[], Routing * const routing,
-                    [[maybe_unused]] const App app) {
+bool validator_help(const int argc, [[maybe_unused]] const char * const argv[], [[maybe_unused]] App app) {
   if (argc != 1) {
-    routing->message = STASH_MSG_INCORRECT_ARGC;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_MSG_INCORRECT_ARGC;
+    app.error.code = EX_USAGE;
 
     return false;
   }
@@ -18,8 +17,8 @@ bool validator_help(const int argc, [[maybe_unused]] const char * const argv[], 
 
   if (strncmp(arg, "help", strlen(arg)) != 0 && strncmp(arg, "--help", strlen(arg)) != 0 &&
       strncmp(arg, "-h", strlen(arg)) != 0) {
-    routing->message = STASH_VALIDATOR_MSG_HELP_INVALID;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_VALIDATOR_MSG_HELP_INVALID;
+    app.error.code = EX_USAGE;
 
     return false;
   }

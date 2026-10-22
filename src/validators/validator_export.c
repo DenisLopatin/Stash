@@ -6,44 +6,55 @@
 
 #include "validator_messages.h"
 
-bool validator_export(const int argc, const char * const argv[], Routing * const routing, const App app) {
+bool validator_export(const int argc, const char * const argv[], App app) {
   if (argc != 4) {
-    routing->message = STASH_MSG_INCORRECT_ARGC;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_MSG_INCORRECT_ARGC;
+    app.error.code = EX_USAGE;
 
     return false;
   }
 
-  constexpr int max_table_name = 255;
-
   const char * const export_table = argv[1];
   const char * const export_path = argv[2];
   const char * const export_ext = argv[3];
-  char table[max_table_name];
+  char table[PATH_MAX];
 
   DIR * path = opendir(export_path);
 
   if (path == nullptr) {
-    routing->message = STASH_VALIDATOR_MSG_EXPORT_DIR_NOT_EXISTS;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_VALIDATOR_MSG_EXPORT_DIR_NOT_EXISTS;
+    app.error.code = EX_USAGE;
 
     return false;
   }
 
   if (strcmp(export_ext, "--tar") != 0 && strcmp(export_ext, "--json") != 0) {
-    routing->message = STASH_VALIDATOR_MSG_EXPORT_EXTENSION_INVALID;
-    routing->code = EX_USAGE;
+    app.error.message = STASH_VALIDATOR_MSG_EXPORT_EXTENSION_INVALID;
+    app.error.code = EX_USAGE;
+
+    closedir(path);
 
     return false;
   }
 
-  snprintf(table, max_table_name, "%s/%s.db", app.location.storage, export_table);
+  const int characters = snprintf(table, PATH_MAX, "%s/%s.db", app.location.storage, export_table);
+
+  if (characters >= PATH_MAX) {
+    app.error.message = STASH_VALIDATOR_MSG_CREATE_PATH_LENGTH_EXCEEDED;
+    app.error.code = EX_USAGE;
+
+    closedir(path);
+
+    return false;
+  }
 
   FILE * storage = fopen(table, "r");
 
   if (storage == nullptr) {
-    routing->message = STASH_MSG_CANT_OPEN_TABLE;
-    routing->code = EX_IOERR;
+    app.error.message = STASH_MSG_CANT_OPEN_TABLE;
+    app.error.code = EX_IOERR;
+
+    closedir(path);
 
     return false;
   }

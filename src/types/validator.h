@@ -1,5 +1,5 @@
 #pragma once
 
-#include "routing.h"
+#include "app.h"
 
-typedef bool (*validator)(int, const char * const[], Routing *, App);
+typedef bool (*validator)(int, const char * const[], App);
